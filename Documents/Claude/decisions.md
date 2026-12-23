@@ -23,3 +23,22 @@ Source: relayed by the Kit's session at 00:59; Sean clicked the answer in the Ki
 Limits, from the same message: no template work and no functions received yet; BoundedAStar's move plan is a draft, and Sean has its first step on hold. The goals (Q001) are not confirmed.
 Why: not stated.
 Affects: W003, W006, CLAUDE.md (Purpose, Related repos).
+
+## D003 · 2026-12-23 05:08 ET · Sean Brennan
+"Please use unattended mode prepare demo menu, demo items, documentation, README updates, and card updates. As well, please make sure repo format is matched to latest template".
+This is the go-ahead for W003. It also confirms D002 in this repo's own chat.
+Affects: W001-W004, the whole repo.
+
+## D004 · 2026-12-23, between 05:09 and 05:19 ET · Sean Brennan
+Answers to Claude's questions before the unattended work:
+- Goals: "For G1, add condition that it is done when a clear demonstration of each core capability exists within the demo menu."  ← Q001 (G2 was shown with it and not objected to)
+- Reading Templates, VGraph and BoundedAStar, read only: yes.  ← Q004 A
+- Downloads: "All the repos are already local. Just ask for folders of the ones you need now."  ← Q005 (so: no downloads)
+- The missing helper functions: "A for now, but add W item to move to B when VGraph is ready": small functions of AStar's own now, VGraph as a library later.  ← Q006
+- The planner becomes `fcn_AStar_planPathAroundPolytopes`; the old name stays as a short function that calls it and says it is deprecated.  ← Q007 A
+- Demos: the basic one, the search spreading, special cases, two equal routes, why the heuristic helps.  ← Q008
+- The planner's logic: fix all three problems found (ties, the unused result, the oversized table).  ← Q009 A
+- Units: any length unit, the same one throughout; examples in meters.  ← Q010 A
+- Branch: the kit's branch, one merge.  ← Q011 A
+- Finish: commit, push, and prepare a merge request; nothing goes onto main.  ← Q012 A
+Affects: W001-W004, W007, CLAUDE.md, README.md, `style_exceptions.md` (the old name).

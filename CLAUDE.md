@@ -16,7 +16,7 @@
 - File sizes: under 20 MB may be committed; over 20 MB goes to `LargeData/` (never committed) unless the repo owner approves an exception, recorded in `Documents/Claude/style_exceptions.md` (KIT-D030). (GitHub warns at 50 MB and refuses 100 MB.) `LargeData/` is backed up by the repo owner, by hand: no LargeData/ yet; Claude reminds them after major data changes and weekly.
 
 ## Purpose
-Grid-free path planning with the A* algorithm, first started by Seth Tau in 2018 (from README.md). It holds one MATLAB function, `fcn_Astar_path_plan`, which finds the shortest route from a start point to a finish point around polygon obstacles ("polytopes"), using the obstacles' corner points instead of a grid (from fcn_Astar_path_plan.m:1-25). Who uses it, and whether it is still developed here: waiting on Sean (Q002).
+Grid-free path planning with the A* algorithm, first started by Seth Tau in 2018. It finds the shortest route from a start point to a finish point around polygon obstacles ("polytopes"), from obstacle corner to obstacle corner instead of over a grid. It is still developed: AStar is the home for plain A* functions, including those that will move here from BoundedAStar (D002). How the planner works: `Documents/Documentation_AStar_planner.md`.
 
 ## Start here
 - State: `Documents/Claude/handoff.md`, `work_queue.md`, `decisions.md` (the kit's start-up hook, installed on each computer, shows Claude the top of the handoff and the open work at session start).
@@ -25,30 +25,36 @@ Grid-free path planning with the A* algorithm, first started by Seth Tau in 2018
 - Using the Claude app instead of Claude Code: paste `Documents/Claude/claude_app_project_instructions.md` into the app project's instructions.
 
 ## Commands
-- Demo: none in the repo (from `git ls-files`, 2026-12-23; W003).
-- Test suite: none in the repo (from `git ls-files`, 2026-12-23; W003).
-- Main call: `[cost,route] = fcn_Astar_path_plan(start,finish,polytopes,all_pts)` (from fcn_Astar_path_plan.m:1). It cannot run from this repo alone: four functions it calls are missing (W001).
+- Demo: `script_demo_AStar` in the repo root; it opens a menu of six demos. Under `matlab -batch` the menu is skipped, unless `MATLABFLAG_ASTAR_DEMO_MENU_RESPONSES` holds answers, such as `1|2|q`.
+- Test suite: every `Functions/script_test_fcn_*.m`, with `Functions/` on the path. All 8 take about 70 s one after another, 45 s of it `demoPanels`: run that one on its own, beside the others.
+- Hidden demo runs play in real time. `setappdata(groot,'demoPanelsSessionSpeed',1000)` first draws every step with almost no pause.
 
 ## Layout (only what differs from the profile's standard)
-- Repo root: the one function file, `fcn_Astar_path_plan.m`; there is no `Functions/` folder, demo script, test script or installer (from `git ls-files`, 2026-12-23).
+- IVSG template release v1.8 (2026-12-23), with no differences. The one exception to its rules, the planner's old name, is in `Documents/Claude/style_exceptions.md`.
+
+## Single sources ("one list in one place")
+- The demos in the menu: `demoList` in `script_demo_AStar.m`, marked EDIT HERE.
 
 ## Conventions for this repo
-- Units and coordinates: UNCONFIRMED. The code uses plain 2D x and y with straight-line distance and names no unit (from fcn_Astar_path_plan.m:9, :45).
-- A point is one row of 5 numbers: x, y, point ID, obstacle ID, and 1 or 0 for the beginning or end of an obstacle (from fcn_Astar_path_plan.m:8-10).
-- Point IDs must be row numbers: a point's ID is its row in `all_pts` (p rows), `start` has ID p+1 and `finish` p+2. The code relies on this; its header does not say so (from fcn_Astar_path_plan.m:45, :62, :68).
+- Units and coordinates: any length unit, the same one for every input; demos in meters, x to the right and y up (Q010).
+- A point is one row of 5 numbers: x, y, point ID, obstacle ID (-1 for the start and finish), and 1 for an obstacle's first or last corner, else 0.
+- Point IDs must be row numbers: corners 1 to P, the start P+1, the finish P+2. `fcn_AStar_makePointsTable` makes them; the planner checks them.
+- No libraries: `dependencies.json` is `[]`. New code uses MATLAB only, until VGraph is used (W007).
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
-- The repo that holds the four missing functions (listed under Gotchas): waiting on Sean (Q003).
-- BoundedAStar: has sent this repo a change request (answered 2026-12-23, W005). How the two repos divide the work: waiting on Sean (Q002).
+- BoundedAStar: its plain A* functions will move here once Sean approves the move plan (D002, W006). Read only from here.
+- VGraph: will replace `fcn_AStar_findVisiblePoints` when it is ready (W007). Read only from here.
+- Templates (Errata_MATLAB_Templates): the layout, the demo menu, panels and icons, and the bootstrap come from it. Fix those there, not here. Read only from here.
 
 ## Glossary
-- polytope: one polygon obstacle, a structure with fields `vertices`, `xv`, `yv`, `distances`, `mean`, `area` (from fcn_Astar_path_plan.m:15-24).
-- shrunken polytopes: the form of obstacles the function expects; how they are shrunk is not in this repo (from fcn_Astar_path_plan.m:15).
-- open set / closed set: point IDs still to be explored / already explored (from fcn_Astar_path_plan.m:38-39).
-- cost: distance along the shortest path; `inf`, with an empty `route`, when no path is found (from fcn_Astar_path_plan.m:7, :35-36).
+- polytope: one polygon obstacle, a structure with fields `vertices`, `xv`, `yv`, `distances`, `mean`, `area`, `max_radius`.
+- visible: reachable in a straight line that does not pass through the inside of an obstacle. Touching a corner or a side is allowed.
+- open / closed points: found and waiting to be explored / already explored.
+- cost: the length of the shortest route; `Inf`, with an empty `route`, when there is none.
 
 ## Gotchas
-- W001: four functions are called but not in this repo: `fcn_euclidean_point_to_point_distance`, `fcn_find_polytopes_near_the_line`, `fcn_find_clear_and_blocked_points`, `fcn_find_intersections` (from fcn_Astar_path_plan.m:45, :75, :79, :80). Not read.
-- B001: a tie for the lowest cost may cause an index error or skip the finish check (from fcn_Astar_path_plan.m:52-68; read, not run).
-- Files changed by running: no file-writing call in `fcn_Astar_path_plan.m`; the four missing functions are not read.
+- `fcn_Astar_...` (lower-case s) is only the planner's old name; everything else is `fcn_AStar_...`.
+- Two obstacles that only touch leave a zero-width gap a route can use: let walls overlap.
+- VGraph's visibility function blocks a line that touches a corner; this repo's does not. Route lengths are the same, but the points along a route may differ.
+- Files changed by running: the main demo writes only `Data/answersSoFar_AStar_demo.mat` (git-ignored).
