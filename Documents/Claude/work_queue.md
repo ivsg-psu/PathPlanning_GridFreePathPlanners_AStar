@@ -1,5 +1,5 @@
 # Work queue: AStar   (updated 2026-12-23)
-Next IDs: Q004 · S001 · W005 · D002 · T001 · B002 · L001 · R001
+Next IDs: Q004 · S001 · W006 · D002 · T001 · B002 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -110,4 +110,5 @@ Next IDs: Q004 · S001 · W005 · D002 · T001 · B002 · L001 · R001
 *Longer records of cards, by ID, when a card would grow too long.*
 
 ## Finished (newest first)
+- 2026-12-23 W005 Answered REQ_BoundedAStar_W005 (read-only check of a draft plan to move functions between repos): this repo holds none of the functions asked about and calls none of them; a receipt was sent. No code changed; any move waits for Sean's decision (see Q002).
 - 2026-12-23 Project set up from Claude_BrennanStarterKit (core, matlab).

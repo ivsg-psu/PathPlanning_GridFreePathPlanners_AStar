@@ -40,7 +40,7 @@ Grid-free path planning with the A* algorithm, first started by Seth Tau in 2018
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
 - The repo that holds the four missing functions (listed under Gotchas): waiting on Sean (Q003).
-- BoundedAStar: has sent this repo a change request (from the start-up hook's list, 2026-12-23; the request is not read yet). How the two repos divide the work: waiting on Sean (Q002).
+- BoundedAStar: has sent this repo a change request (answered 2026-12-23, W005). How the two repos divide the work: waiting on Sean (Q002).
 
 ## Glossary
 - polytope: one polygon obstacle, a structure with fields `vertices`, `xv`, `yv`, `distances`, `mean`, `area` (from fcn_Astar_path_plan.m:15-24).
