@@ -1,0 +1,113 @@
+# Work queue: AStar   (updated 2026-12-23)
+Next IDs: Q004 · S001 · W005 · D002 · T001 · B002 · L001 · R001
+<!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
+
+## Goals
+*Two to five goals: what will be true, for whom, and what shows it is reached. Every card names one. Claude drafts them marked (draft); the user confirms.*
+- **G1 (draft) Anyone who downloads this repo can run the A* planner on an example.** Done when: a demo script runs start to finish on a fresh copy, with every function it needs found.
+- **G2 (draft) The planner's answers can be trusted.** Done when: automated tests pass for a clear path, a blocked path, tied costs and no path.
+
+## Names
+*Names a cold reader (who knows the user's projects but not this session) would not know.*
+- **the planner**: `fcn_Astar_path_plan.m`, the repo's only function; finds the shortest route around polygon obstacles.
+- **polytope**: one polygon obstacle.
+- **the four helper functions**: `fcn_euclidean_point_to_point_distance`, `fcn_find_polytopes_near_the_line`, `fcn_find_clear_and_blocked_points`, `fcn_find_intersections`; the planner calls them, and they are not in this repo.
+- **BoundedAStar**: another path-planning repo, which has sent this one a change request.
+
+## Priorities
+*As of: 2026-12-23 00:38*
+*One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
+
+### #1 The planner finds every function it needs
+*The planner calls four helper functions that are not in this repo, and nothing says where they come from. Found by reading the code on 2026-12-23.*
+- **Status:** Waiting
+- **Goal:** G1
+- **What:** Say where the four helper functions come from, and make them available to this repo.
+- **Why:** Without them the planner stops at its first distance calculation (line 45), so nobody can run it from this repo alone.
+- **How:** By the route Sean picks: a listed library dependency, or copies kept here.
+- **Then:** Claude writes the demo and the tests.
+- **Next by:** Sean
+- **Next:** Answer Q003 (which repo holds the four helper functions).
+- **Sean's part:** Light: one answer
+- **Duration:** Sean 2 min; Claude's part not estimated until the source is known
+- **Can start:** when Q003 is answered
+- **Waits on:** Q003
+- **As of:** 2026-12-23 00:38
+- **ID:** W001
+
+### #2 The planner handles two points with the same lowest cost
+*Reading the code suggests that a tie can stop the planner with an error. It has not been run, so this is a suspicion with a line number, not a confirmed bug.*
+- **Status:** Waiting
+- **Goal:** G2
+- **What:** Settle whether a tie for the lowest cost breaks the planner, and fix it if so (bug B001).
+- **Why:** Symmetric obstacle layouts can produce equal costs, and an error there would look random to the user.
+- **How:** Build a small layout with a tie, run it, and only then change lines 52-68.
+- **Then:** The layout becomes a permanent test.
+- **Next by:** Claude
+- **Next:** Write the failing example once the helper functions are available.
+- **Sean's part:** Light: review the fix
+- **Duration:** Claude 10 min, Sean 5 min
+- **Can start:** when the helper functions are available
+- **Waits on:** the helper functions (W001)
+- **As of:** 2026-12-23 00:38
+- **ID:** W002
+
+### #3 The repo has a demo and automated tests
+*The repo holds one function, a README and a licence. There is no example to run and no test.*
+- **Status:** Waiting
+- **Goal:** G1
+- **What:** Add a demo script and a test script for the planner.
+- **Why:** A new user cannot see it work, and a change to it cannot be checked.
+- **How:** In the lab's usual layout (skills matlab-ivsg-style and repo-migration).
+- **Then:** Sean reviews and merges.
+- **Next by:** Sean
+- **Next:** Answer Q002 (is this repo still developed), since a repo kept only as a record needs neither.
+- **Sean's part:** Light: one answer, then a review
+- **Duration:** Claude 20 min, Sean 10 min
+- **Can start:** when Q002 is answered and the helper functions are available
+- **Waits on:** Q002, and the helper functions (W001)
+- **As of:** 2026-12-23 00:38
+- **ID:** W003
+
+### #4 The planner's header tells a user how to call it
+*The header promises seven obstacle fields and lists six, has an empty Examples section, and leaves out a numbering rule the code depends on.*
+- **Status:** Waiting
+- **Goal:** G1
+- **What:** Correct the field count (lines 15-24), add an example (line 27), and state that a point's ID must be its row number, with start and finish numbered after the last row.
+- **Why:** A caller who numbers points another way gets a wrong route or an error, with no hint why.
+- **How:** Edit comments only; check the seventh field against the helper functions first.
+- **Then:** Sean reviews and merges, together with the demo.
+- **Next by:** Claude
+- **Next:** Look for a seventh obstacle field in the helper functions once they are available.
+- **Sean's part:** Light: review
+- **Duration:** Claude 5 min, Sean 5 min
+- **Can start:** when the helper functions are available
+- **Waits on:** the helper functions (W001)
+- **As of:** 2026-12-23 00:38
+- **ID:** W004
+
+## Waiting on the user
+*Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
+### Questions
+*Self-contained: files, items, options (recommended first), what each leads to.*
+- **Q001** Are these the right goals for the AStar repo: G1, anyone who downloads it can run the A* planner on an example; G2, the planner's answers are checked by automated tests? (A) Yes, both: the "(draft)" marks come off. (B) Only G1: the test and tie-bug cards are dropped to Someday. (C) Other goals: Sean names them.
+- **Q002** What is the AStar repo's role, given that BoundedAStar is a separate repo? It holds one function from 2018, `fcn_Astar_path_plan.m`, with no demo or tests. (A) Still developed: it gets a demo, tests and the current lab layout. (B) Kept as a record of the 2018 work: only its documentation is corrected. (C) To be replaced by BoundedAStar: a note in the README points there.
+- **Q003** Which repo holds the four functions that `fcn_Astar_path_plan.m` calls but the AStar repo lacks (`fcn_euclidean_point_to_point_distance`, `fcn_find_polytopes_near_the_line`, `fcn_find_clear_and_blocked_points`, `fcn_find_intersections`)? (A) An existing library repo, which Sean names: AStar lists it as a dependency and Claude may read it. (B) BoundedAStar: the same, with that repo. (C) Not known: Sean approves the folders Claude may search.
+
+### Tests to run
+*T-step ranges and the design file they are in.*
+- 
+
+## Bugs (open)
+*Full B-items are kept here until closed (skill debugging).*
+- **B001** (suspected from reading, not reproduced; card W002) `fcn_Astar_path_plan.m:52-68`: `find(open_cost_guesses == lowest_guess)` returns several positions on a tie, and the `if` tests on lines 54 and 56 are then true only if every tied point matches. Expected: one tied point is picked and handled. Possible result: with the finish first among the tied points, line 68 reads row p+2 of `all_pts`, which has p rows, and stops with an index error. Repro: needs the four helper functions.
+
+## Rules learned (to place into the kit)
+*`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
+- 
+
+## Item notes
+*Longer records of cards, by ID, when a card would grow too long.*
+
+## Finished (newest first)
+- 2026-12-23 Project set up from Claude_BrennanStarterKit (core, matlab).
