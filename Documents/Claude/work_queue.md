@@ -1,5 +1,5 @@
 # Work queue: AStar   (updated 2026-12-23)
-Next IDs: Q004 · S001 · W006 · D002 · T001 · B002 · L001 · R001
+Next IDs: Q004 · S001 · W007 · D003 · T001 · B002 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -13,9 +13,10 @@ Next IDs: Q004 · S001 · W006 · D002 · T001 · B002 · L001 · R001
 - **polytope**: one polygon obstacle.
 - **the four helper functions**: `fcn_euclidean_point_to_point_distance`, `fcn_find_polytopes_near_the_line`, `fcn_find_clear_and_blocked_points`, `fcn_find_intersections`; the planner calls them, and they are not in this repo.
 - **BoundedAStar**: another path-planning repo, which has sent this one a change request.
+- **VGraph**: another path-planning repo, asked whether it holds the helper functions.
 
 ## Priorities
-*As of: 2026-12-23 00:38*
+*As of: 2026-12-23 01:00*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The planner finds every function it needs
@@ -24,15 +25,15 @@ Next IDs: Q004 · S001 · W006 · D002 · T001 · B002 · L001 · R001
 - **Goal:** G1
 - **What:** Say where the four helper functions come from, and make them available to this repo.
 - **Why:** Without them the planner stops at its first distance calculation (line 45), so nobody can run it from this repo alone.
-- **How:** By the route Sean picks: a listed library dependency, or copies kept here.
-- **Then:** Claude writes the demo and the tests.
-- **Next by:** Sean
-- **Next:** Answer Q003 (which repo holds the four helper functions).
-- **Sean's part:** Light: one answer
+- **How:** Ask BoundedAStar and VGraph, whose sessions can search their own repos; then Sean picks the route: a listed library dependency, or copies kept here.
+- **Then:** Claude proposes the route to Sean, with what each repo answered.
+- **Next by:** BoundedAStar
+- **Next:** BoundedAStar and VGraph each answer REQ_AStar_W001 with a receipt (this replaces question Q003 to Sean).
+- **Sean's part:** Light: pick the route once the source is known
 - **Duration:** Sean 2 min; Claude's part not estimated until the source is known
-- **Can start:** when Q003 is answered
-- **Waits on:** Q003
-- **As of:** 2026-12-23 00:38
+- **Can start:** when both receipts are in
+- **Waits on:** BoundedAStar and VGraph: REQ_AStar_W001
+- **As of:** 2026-12-23 01:00
 - **ID:** W001
 
 ### #2 The planner handles two points with the same lowest cost
@@ -52,21 +53,21 @@ Next IDs: Q004 · S001 · W006 · D002 · T001 · B002 · L001 · R001
 - **As of:** 2026-12-23 00:38
 - **ID:** W002
 
-### #3 The repo has a demo and automated tests
-*The repo holds one function, a README and a licence. There is no example to run and no test.*
-- **Status:** Waiting
+### #3 The repo has a demo, automated tests and the current template
+*The repo holds one function, a README and a licence. Sean decided on 2026-12-23 that it is still developed and gets all three (decision D002), but the work is not to start yet.*
+- **Status:** Paused
 - **Goal:** G1
-- **What:** Add a demo script and a test script for the planner.
+- **What:** Move the repo to the current lab template, and add a demo script and a test script for the planner.
 - **Why:** A new user cannot see it work, and a change to it cannot be checked.
 - **How:** In the lab's usual layout (skills matlab-ivsg-style and repo-migration).
 - **Then:** Sean reviews and merges.
 - **Next by:** Sean
-- **Next:** Answer Q002 (is this repo still developed), since a repo kept only as a record needs neither.
-- **Sean's part:** Light: one answer, then a review
+- **Next:** Say when the template work may start.
+- **Sean's part:** Light: the go-ahead, then a review
 - **Duration:** Claude 20 min, Sean 10 min
-- **Can start:** when Q002 is answered and the helper functions are available
-- **Waits on:** Q002, and the helper functions (W001)
-- **As of:** 2026-12-23 00:38
+- **Can start:** on Sean's go-ahead, with the helper functions available
+- **Waits on:** Sean's go-ahead, and the helper functions (W001)
+- **As of:** 2026-12-23 01:00
 - **ID:** W003
 
 ### #4 The planner's header tells a user how to call it
@@ -86,13 +87,28 @@ Next IDs: Q004 · S001 · W006 · D002 · T001 · B002 · L001 · R001
 - **As of:** 2026-12-23 00:38
 - **ID:** W004
 
+### #5 AStar holds the plain A* functions that now live in BoundedAStar
+*Sean decided on 2026-12-23 that AStar becomes their home (decision D002). The plan for which functions move is a draft in BoundedAStar, and Sean has its first step on hold.*
+- **Status:** Paused
+- **Goal:** G1
+- **What:** Receive the functions that the approved plan assigns to AStar, with their tests.
+- **Why:** One home for A* code, so other repos do not keep their own copies.
+- **How:** By the approved plan; the 2018 planner is renamed or retired in the same plan, since its name would be easy to confuse with a new one.
+- **Then:** BoundedAStar uses AStar's release instead of its own copies.
+- **Next by:** Sean
+- **Next:** Approve the move plan and take its first step off hold.
+- **Sean's part:** Light: approve the plan, then review
+- **Duration:** not estimated until the plan is approved
+- **Can start:** when Sean approves the plan and AStar has its template and tests (W003)
+- **Waits on:** Sean's approval of BoundedAStar's plan, and W003
+- **As of:** 2026-12-23 01:00
+- **ID:** W006
+
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
 - **Q001** Are these the right goals for the AStar repo: G1, anyone who downloads it can run the A* planner on an example; G2, the planner's answers are checked by automated tests? (A) Yes, both: the "(draft)" marks come off. (B) Only G1: the test and tie-bug cards are dropped to Someday. (C) Other goals: Sean names them.
-- **Q002** What is the AStar repo's role, given that BoundedAStar is a separate repo? It holds one function from 2018, `fcn_Astar_path_plan.m`, with no demo or tests. (A) Still developed: it gets a demo, tests and the current lab layout. (B) Kept as a record of the 2018 work: only its documentation is corrected. (C) To be replaced by BoundedAStar: a note in the README points there.
-- **Q003** Which repo holds the four functions that `fcn_Astar_path_plan.m` calls but the AStar repo lacks (`fcn_euclidean_point_to_point_distance`, `fcn_find_polytopes_near_the_line`, `fcn_find_clear_and_blocked_points`, `fcn_find_intersections`)? (A) An existing library repo, which Sean names: AStar lists it as a dependency and Claude may read it. (B) BoundedAStar: the same, with that repo. (C) Not known: Sean approves the folders Claude may search.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
