@@ -16,7 +16,7 @@ Next IDs: Q004 · S001 · W007 · D003 · T001 · B002 · L001 · R001
 - **VGraph**: another path-planning repo, asked whether it holds the helper functions.
 
 ## Priorities
-*As of: 2026-12-23 01:00*
+*As of: 2026-12-23 01:03*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The planner finds every function it needs
@@ -27,13 +27,13 @@ Next IDs: Q004 · S001 · W007 · D003 · T001 · B002 · L001 · R001
 - **Why:** Without them the planner stops at its first distance calculation (line 45), so nobody can run it from this repo alone.
 - **How:** Ask BoundedAStar and VGraph, whose sessions can search their own repos; then Sean picks the route: a listed library dependency, or copies kept here.
 - **Then:** Claude proposes the route to Sean, with what each repo answered.
-- **Next by:** BoundedAStar
-- **Next:** BoundedAStar and VGraph each answer REQ_AStar_W001 with a receipt (this replaces question Q003 to Sean).
+- **Next by:** VGraph
+- **Next:** VGraph answers REQ_AStar_W001. BoundedAStar has answered: newer versions of all four exist, in BoundedAStar or VGraph, with the same argument order (read there, not run; details in its receipt and in Item notes).
 - **Sean's part:** Light: pick the route once the source is known
 - **Duration:** Sean 2 min; Claude's part not estimated until the source is known
-- **Can start:** when both receipts are in
-- **Waits on:** BoundedAStar and VGraph: REQ_AStar_W001
-- **As of:** 2026-12-23 01:00
+- **Can start:** when VGraph's receipt is in
+- **Waits on:** VGraph: REQ_AStar_W001
+- **As of:** 2026-12-23 01:03
 - **ID:** W001
 
 ### #2 The planner handles two points with the same lowest cost
@@ -74,17 +74,17 @@ Next IDs: Q004 · S001 · W007 · D003 · T001 · B002 · L001 · R001
 *The header promises seven obstacle fields and lists six, has an empty Examples section, and leaves out a numbering rule the code depends on.*
 - **Status:** Waiting
 - **Goal:** G1
-- **What:** Correct the field count (lines 15-24), add an example (line 27), and state that a point's ID must be its row number, with start and finish numbered after the last row.
+- **What:** Add the missing seventh field, `max_radius`, the distance from the mean to the furthest vertex (lines 15-24; reported by BoundedAStar), add an example (line 27), and state that a point's ID must be its row number, with start and finish numbered after the last row.
 - **Why:** A caller who numbers points another way gets a wrong route or an error, with no hint why.
-- **How:** Edit comments only; check the seventh field against the helper functions first.
+- **How:** Edit comments only; the example must run before it goes in.
 - **Then:** Sean reviews and merges, together with the demo.
 - **Next by:** Claude
-- **Next:** Look for a seventh obstacle field in the helper functions once they are available.
+- **Next:** Write the header changes together with a working example.
 - **Sean's part:** Light: review
 - **Duration:** Claude 5 min, Sean 5 min
-- **Can start:** when the helper functions are available
+- **Can start:** when the helper functions are available, so the example can be run
 - **Waits on:** the helper functions (W001)
-- **As of:** 2026-12-23 00:38
+- **As of:** 2026-12-23 01:03
 - **ID:** W004
 
 ### #5 AStar holds the plain A* functions that now live in BoundedAStar
@@ -124,6 +124,10 @@ Next IDs: Q004 · S001 · W007 · D003 · T001 · B002 · L001 · R001
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
+- **W001**, from BoundedAStar's receipt (2026-12-23 01:01; its functions were read there, not run) compared with the planner's calls:
+  - The planner's calls fit the reported inputs. The distance function needs both inputs to have the same number of rows, and lines 45, 87 and 108 give it that.
+  - Only two helpers need a source: the obstacles-near-the-line one and the clear-and-blocked-points one. The distance one can be one line of plain code. The intersections one could go: its result, `xings` (line 80), is never used.
+  - Matching inputs do not show right answers. BoundedAStar reports that its own planner, which uses three of these helpers, returned a route straight through obstacles in a test on 2026-12-22, cause unknown. So the first test here (W003) checks that no route crosses an obstacle.
 
 ## Finished (newest first)
 - 2026-12-23 W005 Answered REQ_BoundedAStar_W005 (read-only check of a draft plan to move functions between repos): this repo holds none of the functions asked about and calls none of them; a receipt was sent. No code changed; any move waits for Sean's decision (see Q002).
