@@ -6,7 +6,7 @@
 
 ## Review now
 
-- T001, below: play the demos and judge them.
+- Nothing waiting: T001 passed (2026-12-24; see the Change log).
 
 ## 1. What it is for
 
@@ -74,14 +74,7 @@ Not checked: maps much larger than the test maps (9 obstacles), and obstacles wh
 
 ## Tests for the user
 
-**T001.** Play the demos from the menu, and judge what code cannot: pacing, clarity, colors, and whether each demo shows its idea.
-```matlab
-close all; clear functions; clc
-cd('<where this repo is>')
-script_demo_AStar
-```
-- (A) All six are clear, at a comfortable pace.
-- (B) Something should change: say which demo and panel.
+(none open: T001 passed 2026-12-24; see the Change log)
 
 ## Open questions
 
@@ -92,6 +85,7 @@ script_demo_AStar
 ## Change log
 
 - 2026-12-23, Sean Brennan (answers Q006, Q007, Q009, Q010; decision D004): own small helper functions for now, VGraph later; the planner renamed with the old name kept; all three problems fixed; any unit, examples in meters. Built by Claude, unattended, the same morning.
+- 2026-12-24 02:56, Sean Brennan, T001 (play the six demos from the menu; judge pacing, clarity, colors, and whether each shows its idea), passed: "All clear".
 
 ## Sources
 

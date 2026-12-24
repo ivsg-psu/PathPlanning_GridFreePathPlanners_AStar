@@ -1,5 +1,5 @@
-# Work queue: AStar   (updated 2026-12-23)
-Next IDs: Q013 · S001 · W008 · D005 · T002 · B002 · L001 · R001
+# Work queue: AStar   (updated 2026-12-24)
+Next IDs: Q013 · S001 · W009 · D006 · T002 · B002 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,24 +15,24 @@ Next IDs: Q013 · S001 · W008 · D005 · T002 · B002 · L001 · R001
 - **VGraph**: another path-planning repo, the lab's home for "which points can see each other".
 
 ## Priorities
-*As of: 2026-12-23 05:50*
+*As of: 2026-12-24 03:05*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 The demos are clear to a person, and the new code is on main
-*The repo now follows the lab's current template, with a menu of six demos, tests and documentation. All of it passed its hidden checks. No one has watched the demos on a screen yet.*
+### #1 Other repos can install AStar from its first release
+*The repo is ready: the release notes are in the README, and the template's release check passes. Sean publishes the release on GitHub, because Claude never does.*
 - **Status:** Now
 - **Goal:** G1
-- **What:** Sean plays the six demos and judges them, then merges the branch.
-- **Why:** Code can check that a demo runs, not that it is clear or well paced.
-- **How:** T001 in `Documents/Documentation_AStar_planner.md` gives the commands and what to judge.
-- **Then:** Claude fixes what Sean points out. After the merge, Sean may publish the repo's first release.
+- **What:** Merge the release branch, then publish the release AStar_2026_12_24.
+- **Why:** The lab's installer fetches only GitHub releases, so no other repo can use AStar until there is one.
+- **How:** Merge the pull request first, then GitHub's "Draft a new release" on main, with the notes Claude gave in the chat (the same text is in the README).
+- **Then:** BoundedAStar can list AStar in its dependencies when functions move here.
 - **Next by:** Sean
-- **Next:** Run T001, then merge the pull request.
-- **Sean's part:** Light: watch six demos of 10 to 25 s, then review and merge
-- **Duration:** Sean 15 min
+- **Next:** Merge, then publish.
+- **Sean's part:** Light: one merge and one paste
+- **Duration:** Sean 5 min
 - **Can start:** now
-- **As of:** 2026-12-23 05:50
-- **ID:** T001
+- **As of:** 2026-12-24 03:05
+- **ID:** W008
 
 ### #2 AStar holds the plain A* functions that now live in BoundedAStar
 *Sean decided on 2026-12-23 that AStar becomes their home. The plan for which functions move is a draft in BoundedAStar, and Sean has its first step on hold. AStar now has the template and tests it needed first.*
@@ -46,9 +46,9 @@ Next IDs: Q013 · S001 · W008 · D005 · T002 · B002 · L001 · R001
 - **Next:** Approve the move plan and take its first step off hold.
 - **Sean's part:** Light: approve the plan, then review
 - **Duration:** not estimated until the plan is approved
-- **Can start:** when Sean approves the plan and this branch is merged
+- **Can start:** when Sean approves the plan
 - **Waits on:** Sean's approval of BoundedAStar's plan
-- **As of:** 2026-12-23 05:50
+- **As of:** 2026-12-24 02:56
 - **ID:** W006
 
 ### #3 AStar uses VGraph to find which points can see each other
@@ -76,7 +76,7 @@ Next IDs: Q013 · S001 · W008 · D005 · T002 · B002 · L001 · R001
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- T001: play the six demos and judge pacing, clarity and colors (`Documents/Documentation_AStar_planner.md`, "Tests for the user").
+- (none)
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
@@ -91,6 +91,7 @@ Next IDs: Q013 · S001 · W008 · D005 · T002 · B002 · L001 · R001
 - **W001**: BoundedAStar and VGraph answered REQ_AStar_W001 on 2026-12-23. Newer versions of the four missing helpers exist there, with the same argument order. BoundedAStar also reported that its own planner returned a route through obstacles in a test on 2026-12-22, cause unknown; AStar's test case 20005 checks for exactly that, and passes.
 
 ## Finished (newest first)
+- 2026-12-24 T001 Sean on the six demos: "All clear". The branch is merged into main (pull request 1, 7511725). Goal G1 is reached for what the repo holds now.
 - 2026-12-23 W003 The repo follows IVSG template release v1.8, with a menu of six demos, an explanation file for each, tests for every function, and a new README. A fresh copy ran the whole menu with nothing installed (commit: see git log).
 - 2026-12-23 W004 The planner's header lists all seven obstacle fields (in `fcn_AStar_definePolytopes`), has an example, and states the point-numbering rule, which the code now also checks.
 - 2026-12-23 W002, B001 Fixed: a tie between the finish and a corner found later stopped the 2018 planner with an index error. Reproduced with the original file first; kept as test case 90001.

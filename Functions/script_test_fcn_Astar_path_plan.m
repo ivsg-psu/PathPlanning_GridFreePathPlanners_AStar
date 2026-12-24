@@ -7,6 +7,10 @@
 %
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - first write of the code
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Each section now makes its own inputs: MATLAB's test runner, which the
+%   % release check uses, runs every section on its own
 
 % TO-DO:
 %
@@ -102,6 +106,9 @@ figNum = 20002;
 titleString = sprintf('TEST case: It warns once per session, not on every call');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 figure(figNum); close(figNum);
+
+polytopes = fcn_AStar_definePolytopes({[4 -3; 8 -3; 8 6; 4 6]});
+[allPoints, startPoint, finishPoint] = fcn_AStar_makePointsTable(polytopes, [0 0], [12 0]);
 
 % Clearing only this function starts its "session" again
 clear fcn_Astar_path_plan

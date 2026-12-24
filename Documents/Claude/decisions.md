@@ -42,3 +42,7 @@ Answers to Claude's questions before the unattended work:
 - Branch: the kit's branch, one merge.  ← Q011 A
 - Finish: commit, push, and prepare a merge request; nothing goes onto main.  ← Q012 A
 Affects: W001-W004, W007, CLAUDE.md, README.md, `style_exceptions.md` (the old name).
+
+## D005 · 2026-12-24 02:57 ET · Sean Brennan
+"Prepare release": AStar gets its first release now, AStar_2026_12_24, before the functions from BoundedAStar move in. Reading the local DebugTools, read only, was granted for the release check.
+Affects: W008, README.md ("Release notes"), script_demo_AStar.m.
