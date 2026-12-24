@@ -83,10 +83,29 @@ Not checked: an obstacle whose outline crosses itself exactly at one of its own 
 
 A* is this quick when the way to the finish is fairly direct. When there is no route, it must explore every point it can reach, so it takes about as long as Dijkstra's method.
 
-## 8. Plan
+## 8. A trial with VGraph
 
-1. Use the VGraph library for visibility, in place of `fcn_AStar_findVisiblePoints`, together with step 2 (W007; Sean, Q013 A). VGraph's releases since 2026-12-23 hold the fix this waited for.
-2. Receive the plain A* functions that now live in BoundedAStar (W006).
+On 2026-12-24 a copy of the planner was run with VGraph's `fcn_VGraph_clearAndBlockedPoints` in place of `fcn_AStar_findVisiblePoints` (W011), on 750 random maps: 150 of each kind. VGraph's function has two modes.
+
+| Obstacles | VGraph's concave mode | VGraph's convex mode (its default) |
+|---|---|---|
+| convex, with gaps | same length, same points | same length, same points |
+| concave | same length, same points | not for these maps |
+| overlapping | same length, same points | not tried |
+| whole-number boxes, corners in line | same length; more points on 72 routes | the same as concave mode |
+| touching | same length; more points on 86 routes | **27 routes go through an obstacle** |
+
+- **Use concave mode.** In convex mode a line can cross an obstacle from corner to corner, if the far corner is listed as a neighbor's that touches there. Confirmed with `polyshape`, and with two squares that share one corner. VGraph has been told (request REQ_AStar_W013).
+- **The extra points** are corners the route only touches: VGraph blocks a line that touches a corner, so the route stops there and goes on. Its length is the same.
+- **It is faster.** With VGraph's concave mode, planning 9 to 196 obstacles took between a third and three quarters of the time (52 ms against 140 ms with 196 obstacles; the middle of 5 maps).
+- **A map with no obstacles** given as `[]` stops VGraph's function with an error, so the planner must handle that case itself.
+
+Not checked: this repo's own test scripts with VGraph in place. Tests that name the exact points of a route may need changing.
+
+## 9. Plan
+
+1. Use the VGraph library for visibility, in concave mode, in place of `fcn_AStar_findVisiblePoints`, together with step 2 (W007; Sean, Q013 A).
+2. Receive the plain A* functions that now live in BoundedAStar (W006); the design is in `Documentation_AStar_graphPlanner.md`.
 
 ## Tests for the user
 
@@ -104,6 +123,7 @@ A* is this quick when the way to the finish is fairly direct. When there is no r
 - 2026-12-24 02:56, Sean Brennan, T001 (play the six demos from the menu; judge pacing, clarity, colors, and whether each shows its idea), passed: "All clear".
 - 2026-12-24 03:16, Claude (W009, unattended; Sean, Q014 A): the test gaps of section 7 closed, with test cases 20008 and 20009. No planner error was found, so no function changed. Planning times added.
 - 2026-12-24 13:52, Claude (W010): the last gap of section 7, obstacles whose own sides cross, was a fault (B002): a bow tie of area 10 was accepted with area 6. `fcn_AStar_definePolytopes` now refuses such an obstacle.
+- 2026-12-24 14:02, Claude (W011; Sean, Q015 A): section 8 added, the trial with VGraph; the Plan is section 9 now.
 
 ## Sources
 

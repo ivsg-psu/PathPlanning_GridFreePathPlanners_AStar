@@ -1,5 +1,5 @@
 # Work queue: AStar   (updated 2026-12-24)
-Next IDs: Q016 · S001 · W013 · D007 · T002 · B003 · L002 · R001
+Next IDs: Q017 · S001 · W015 · D007 · T002 · B003 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,7 +15,7 @@ Next IDs: Q016 · S001 · W013 · D007 · T002 · B003 · L002 · R001
 - **VGraph**: another path-planning repo, the lab's home for "which points can see each other".
 
 ## Priorities
-*As of: 2026-12-24 13:58*
+*As of: 2026-12-24 14:02*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 AStar holds the plain A* functions that now live in BoundedAStar
@@ -24,15 +24,15 @@ Next IDs: Q016 · S001 · W013 · D007 · T002 · B003 · L002 · R001
 - **Goal:** G1
 - **What:** Receive the functions that the approved plan assigns to AStar, with their tests, and add each new core capability to the demo menu.
 - **Why:** One home for A* code, so other repos do not keep their own copies.
-- **How:** By the approved plan. The name `fcn_AStar_planPath` is free for the one that searches a ready-made graph.
+- **How:** By the approved plan and the design in `Documents/Documentation_AStar_graphPlanner.md`, which proposes one graph planner in place of three of the four functions (Q016).
 - **Then:** Sean publishes AStar's next release, which also carries the check that refuses bow-tie obstacles. BoundedAStar then uses that release instead of its own copies.
 - **Next by:** Sean
-- **Next:** Review the move plan, sections 4.2 and 5 (`Documents/Documentation_BoundedAStar_functionMoves.md` in BoundedAStar), then say go for its step 3, the A* functions.
+- **Next:** Answer Q016. Review the move plan, sections 4.2 and 5 (`Documents/Documentation_BoundedAStar_functionMoves.md` in BoundedAStar), then say go for its step 3, the A* functions.
 - **Sean's part:** Light: approve the plan, then review
 - **Duration:** not estimated until the plan is approved
 - **Can start:** when Sean approves the plan
 - **Waits on:** Sean's approval of BoundedAStar's plan
-- **As of:** 2026-12-24 13:58
+- **As of:** 2026-12-24 14:02
 - **ID:** W006
 
 ### #2 AStar uses VGraph to find which points can see each other
@@ -41,7 +41,7 @@ Next IDs: Q016 · S001 · W013 · D007 · T002 · B003 · L002 · R001
 - **Goal:** G2
 - **What:** Replace `fcn_AStar_findVisiblePoints` with the VGraph library.
 - **Why:** One home for this code, so a fix is made once.
-- **How:** List VGraph in `dependencies.json`, call it from the planner and demo 2, and check that the tests still pass. The two differ when a line only touches a corner (VGraph blocks it), so the points along a route may change, but not its length.
+- **How:** List VGraph in `dependencies.json`, call it in concave mode from the planner and demo 2, and check that the tests still pass. A trial on 750 maps gave the same lengths, faster; some routes list more points (planner documentation, section 8). VGraph's default mode must not be used: it can go through touching obstacles.
 - **Then:** The first run of the demo installs VGraph and the libraries it lists (five others on 2026-12-23), so the README's "nothing to install" changes too.
 - **Next by:** Claude
 - **Next:** Make the switch in the same batch as card #1, on VGraph's newest release, and run the planner's tests, whose random maps cover concave, touching and overlapping obstacles.
@@ -49,46 +49,48 @@ Next IDs: Q016 · S001 · W013 · D007 · T002 · B003 · L002 · R001
 - **Duration:** Claude 10 min, Sean 5 min
 - **Can start:** when card #1 (W006) starts
 - **Waits on:** W006
-- **As of:** 2026-12-24 13:58
+- **As of:** 2026-12-24 14:02
 - **ID:** W007
 
-### #3 What the switch to VGraph will change is known before it is made
-*The switch (card #2) is decided, but nobody has run the planner with VGraph's function. Known so far, from reading: VGraph blocks a line that touches a corner. Not known: whether planning gets slower.*
-- **Status:** Now
+### #3 VGraph knows that its default mode can let a line through an obstacle
+*Found in the trial of 2026-12-24: when two obstacles touch at a corner, VGraph's convex mode can call a line through one of them clear. VGraph was told in the request REQ_AStar_W013. AStar will use the other mode, so nothing here waits for a fix.*
+- **Status:** Waiting
 - **Goal:** G2
-- **What:** Run the planner with VGraph's function in a scratch copy, on the same random maps, and compare route lengths, route points and planning times.
-- **Why:** If it is much slower or gives a different length on some map, Sean should know before the switch, not after a release.
-- **How:** In Claude's work folder, with the VGraph copy on this PC, read only. Nothing in the repo's code changes, and nothing is downloaded.
-- **Then:** The results go into the planner's documentation. Sean decides on card #2 with numbers.
-- **Next by:** Claude
-- **Next:** Copy the planner to scratch, call `fcn_VGraph_clearAndBlockedPoints` from it, and run both on the same maps.
-- **Sean's part:** Unattended: only the go-ahead (Q015)
-- **Duration:** Claude 10 min
-- **Can start:** now
-- **As of:** 2026-12-24 13:58
-- **ID:** W011
+- **What:** Hear from VGraph whether it confirms the fault, and what it will do.
+- **Why:** Other planners use the default mode, and their routes could cross an obstacle.
+- **How:** VGraph's session answers with a receipt in the shared requests folder.
+- **Then:** Claude notes the answer in the planner's documentation and closes this card.
+- **Next by:** VGraph
+- **Next:** Answer the request.
+- **Sean's part:** Unattended: nothing, unless VGraph declines
+- **Duration:** Claude 2 min
+- **Can start:** when VGraph's receipt arrives
+- **Waits on:** VGraph's receipt
+- **As of:** 2026-12-24 14:02
+- **ID:** W013
 
-### #4 Sean can review the A* part of the move plan with facts from running the code
-*BoundedAStar's plan sends four functions here: a planner for a ready-made graph, one for moving obstacles, one that makes the cost graph, and one for several goals. AStar has only read about them.*
-- **Status:** Now
+### #4 BoundedAStar knows the faults found in the A* functions that will move here
+*Running them on 2026-12-24 showed four faults, among them a search that never ends when there is no route. BoundedAStar was told in the request REQ_AStar_W014, also that its move plan is out of date about AStar.*
+- **Status:** Waiting
 - **Goal:** G1
-- **What:** Run the four in a scratch copy, compare the first with AStar's own planner on the same maps, and write one design file: names, inputs, what overlaps, which tests and demos each needs, and any fault found.
-- **Why:** The plan says its weakest point is that nothing had been run. Two planners that disagree should not end up in one repo.
-- **How:** BoundedAStar is only read. Faults found are sent to it as a request, not fixed here.
-- **Then:** Sean reviews the design file together with the move plan (card #1).
-- **Next by:** Claude
-- **Next:** Read the four functions in BoundedAStar's `Functions/ToAstar/` and their tests.
-- **Sean's part:** Unattended: only the go-ahead (Q015), then the review in card #1
-- **Duration:** Claude 20 min
-- **Can start:** now
-- **As of:** 2026-12-24 13:58
-- **ID:** W012
+- **What:** Hear whether BoundedAStar repairs them now or leaves them for the move.
+- **Why:** Its scripts can hang until then, and Sean is to review a plan that says AStar has no tests.
+- **How:** BoundedAStar's session answers with a receipt in the shared requests folder.
+- **Then:** Claude updates the design in `Documents/Documentation_AStar_graphPlanner.md` and closes this card.
+- **Next by:** BoundedAStar
+- **Next:** Answer the request.
+- **Sean's part:** Unattended: nothing here
+- **Duration:** Claude 5 min
+- **Can start:** when BoundedAStar's receipt arrives
+- **Waits on:** BoundedAStar's receipt
+- **As of:** 2026-12-24 14:02
+- **ID:** W014
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q015** (2026-12-24) Which preparation should Claude do now, unattended? Neither changes published code. (A) *Recommended.* Both: the VGraph trial (W011) and the trial of the four functions planned to move here (W012). (B) Only the VGraph trial. (C) Neither: the cards wait.
+- **Q016** (2026-12-24) How should BoundedAStar's four A* functions arrive in AStar? (A) *Recommended.* As two: one graph planner that takes one or several finishes, with or without time, and the cost-graph maker. The faults found are gone, but some answers change, for the better. (B) As the four they are, with the plain faults repaired; two copies of the search stay. (C) As the four they are, unchanged. Facts: `Documents/Documentation_AStar_graphPlanner.md`, sections 3 and 4.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
@@ -107,6 +109,8 @@ Next IDs: Q016 · S001 · W013 · D007 · T002 · B003 · L002 · R001
 - **W001**: BoundedAStar and VGraph answered REQ_AStar_W001 on 2026-12-23. Newer versions of the four missing helpers exist there, with the same argument order. BoundedAStar also reported that its own planner returned a route through obstacles in a test on 2026-12-22, cause unknown; AStar's test case 20005 checks for exactly that, and passes.
 
 ## Finished (newest first)
+- 2026-12-24 W012 (Sean, Q015 A) The four functions planned to move here were run. They agree with AStar's planner wherever there is a route; five faults were found. Design and question Q016: `Documents/Documentation_AStar_graphPlanner.md`.
+- 2026-12-24 W011 (Sean, Q015 A) The planner was tried with VGraph: the same lengths on 750 maps in concave mode, and faster. In convex mode, 27 routes went through touching obstacles. Results: `Documents/Documentation_AStar_planner.md`, section 8.
 - 2026-12-24 W010, B002 Fixed: an obstacle whose own sides cross (a bow tie) was accepted with a wrong area and mean. `fcn_AStar_definePolytopes` now refuses it and names the two sides. Kept as its test case 90001, which failed before the fix.
 - 2026-12-24 W009 The planner's test gaps are closed: 555 random maps with concave, touching, overlapping and many obstacles showed no error. Two test cases are kept (20008, 20009), and planning times are in the planner's documentation.
 - 2026-12-24 W008 First release published by Sean: AStar_2026_12_24, a full release on main (pull request 2, 940f355). Other repos can now install AStar.
