@@ -227,7 +227,31 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 ## Release notes
 
-No release yet. The changes in progress are in the revision history of script_demo_AStar.m.
+Releases are listed newest first.
+
+### AStar_2026_12_24: First release
+
+The first release of the A* path planner: the shortest route around polygon obstacles, with nothing to install.
+
+**What's new**
+
+* **A planner that runs on its own.** The 2018 planner needed four functions that were never in this repo. It now needs only this repo and MATLAB.
+* **Three calls to a route.** `fcn_AStar_definePolytopes` makes the obstacles from their corners, `fcn_AStar_makePointsTable` numbers the points, and `fcn_AStar_planPathAroundPolytopes` finds the shortest route.
+* **What can be seen from here?** `fcn_AStar_findVisiblePoints` finds which points can be reached in a straight line.
+* **Six demos.** `script_demo_AStar` opens a menu of them. Each plays as panels you can step through, and has an explanation in Documents.
+* **See the search, or change it.** The planner's third output, `searchHistory`, records every step. `HeuristicWeight=0` turns A* into Dijkstra's method.
+* **Tests for every function.** Route lengths are checked against MATLAB's own `shortestpath` on random maps.
+
+**Fixed**
+
+* The planner could stop with "Index in position 1 exceeds array bounds" when the finish and an obstacle corner tied for the lowest cost.
+
+**What may break**
+
+* **The planner has a new name.** `fcn_Astar_path_plan` is now `fcn_AStar_planPathAroundPolytopes`, with the same first four inputs. The old name still works, and says once per MATLAB session that it is deprecated.
+* **Point numbers are now checked.** Each point's ID must be its row number, with the start and finish numbered after the last corner. The old planner relied on this without saying so. `fcn_AStar_makePointsTable` does it for you.
+
+This repo follows IVSG template release v1.8.
 
 <a href="#pathplanning_gridfreepathplanners_astar">Back to top</a>
 

@@ -7,6 +7,10 @@
 %
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - first write of the code
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Each section now makes its own inputs: MATLAB's test runner, which the
+%   % release check uses, runs every section on its own
 
 % TO-DO:
 %
@@ -246,8 +250,8 @@ fprintf(1,'Figure: %.0f: FAST mode, empty figNum\n',figNum);
 figure(figNum); close(figNum);
 
 polytopes = fcn_AStar_definePolytopes({[2 -1; 4 -1; 4 1; 2 1], [6 -1; 8 -1; 8 1; 6 1]});
-result = fcn_AStar_findVisiblePoints([0 0], [2 1; 6 1; 5 5], polytopes,FigNum=[]);
-resultNormal = result;
+result = fcn_AStar_findVisiblePoints([0 0], [2 1; 6 1; 5 5], polytopes, FigNum=[]);
+assert(~isempty(result));
 
 % Make sure plot did NOT open up
 figHandles = get(groot, 'Children');
@@ -259,9 +263,11 @@ figNum = 80002;
 fprintf(1,'Figure: %.0f: FAST mode, figNum=-1\n',figNum);
 figure(figNum); close(figNum);
 
-result = fcn_AStar_findVisiblePoints([0 0], [2 1; 6 1; 5 5], polytopes,FigNum=-1);
+polytopes = fcn_AStar_definePolytopes({[2 -1; 4 -1; 4 1; 2 1], [6 -1; 8 -1; 8 1; 6 1]});
+result = fcn_AStar_findVisiblePoints([0 0], [2 1; 6 1; 5 5], polytopes, FigNum=-1);
 
 % The same answer as in normal mode
+resultNormal = fcn_AStar_findVisiblePoints([0 0], [2 1; 6 1; 5 5], polytopes, FigNum=[]);
 assert(isequal(result,resultNormal));
 
 % Make sure plot did NOT open up
@@ -297,7 +303,7 @@ progressBar = waitbar(0, 'Timing normal mode...', 'Visible', waitbarVisible);
 % Normal mode
 tic;
 for ith_test = 1:Niterations
-    result = fcn_AStar_findVisiblePoints([0 0], [2 1; 6 1; 5 5], polytopes,FigNum=[]);
+    result = fcn_AStar_findVisiblePoints([0 0], [2 1; 6 1; 5 5], polytopes, FigNum=[]);
 end
 slow_method = toc;
 
@@ -305,7 +311,7 @@ slow_method = toc;
 waitbar(1/3, progressBar, 'Timing fast mode...');
 tic;
 for ith_test = 1:Niterations
-    result = fcn_AStar_findVisiblePoints([0 0], [2 1; 6 1; 5 5], polytopes,FigNum=-1);
+    result = fcn_AStar_findVisiblePoints([0 0], [2 1; 6 1; 5 5], polytopes, FigNum=-1);
 end
 fast_method = toc;
 waitbar(2/3, progressBar, 'Timing with input checks off...');
@@ -320,7 +326,7 @@ setenv("MATLABFLAG_ASTAR_FLAG_DO_DEBUG","0");
 try
     tic;
     for ith_test = 1:Niterations
-        result = fcn_AStar_findVisiblePoints([0 0], [2 1; 6 1; 5 5], polytopes,FigNum=[]);
+        result = fcn_AStar_findVisiblePoints([0 0], [2 1; 6 1; 5 5], polytopes, FigNum=[]);
     end
     env_method = toc;
 catch ME

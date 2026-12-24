@@ -27,20 +27,10 @@
 % full below. At release time, CUT its entry (not copy) into README.md,
 % "Release notes", and leave one line here in its place.
 %
-% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - First version of this script, with the repo moved to IVSG template
-%   % release v1.8:
-%   % * A menu of six demos, in DemoScripts
-%   % * The 2018 planner, fcn_Astar_path_plan, is now
-%   %   % fcn_AStar_planPathAroundPolytopes. The old name still works, and
-%   %   % says that it is deprecated
-%   % * Fixed: the planner could stop with an index error when the finish
-%   %   % and a corner tied for the lowest cost
-%   % * The planner runs from this repo alone: the four functions it called
-%   %   % that were never in the repo are replaced by
-%   %   % fcn_AStar_findVisiblePoints and by plain MATLAB
-%   % * New: fcn_AStar_definePolytopes and fcn_AStar_makePointsTable set up
-%   %   % the obstacles and the table of points the planner needs
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - First release, on IVSG template release v1.8: the 2018 planner corrected
+%   % and renamed, with six demos and tests; see README.md, "Release notes",
+%   % release AStar_2026_12_24
 
 % TO-DO:
 %

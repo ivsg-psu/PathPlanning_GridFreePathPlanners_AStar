@@ -1,5 +1,5 @@
 # Work queue: AStar   (updated 2026-12-24)
-Next IDs: Q013 · S001 · W008 · D005 · T002 · B002 · L001 · R001
+Next IDs: Q013 · S001 · W009 · D006 · T002 · B002 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,10 +15,26 @@ Next IDs: Q013 · S001 · W008 · D005 · T002 · B002 · L001 · R001
 - **VGraph**: another path-planning repo, the lab's home for "which points can see each other".
 
 ## Priorities
-*As of: 2026-12-24 02:56*
+*As of: 2026-12-24 03:05*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 AStar holds the plain A* functions that now live in BoundedAStar
+### #1 Other repos can install AStar from its first release
+*The repo is ready: the release notes are in the README, and the template's release check passes. Sean publishes the release on GitHub, because Claude never does.*
+- **Status:** Now
+- **Goal:** G1
+- **What:** Merge the release branch, then publish the release AStar_2026_12_24.
+- **Why:** The lab's installer fetches only GitHub releases, so no other repo can use AStar until there is one.
+- **How:** Merge the pull request first, then GitHub's "Draft a new release" on main, with the notes Claude gave in the chat (the same text is in the README).
+- **Then:** BoundedAStar can list AStar in its dependencies when functions move here.
+- **Next by:** Sean
+- **Next:** Merge, then publish.
+- **Sean's part:** Light: one merge and one paste
+- **Duration:** Sean 5 min
+- **Can start:** now
+- **As of:** 2026-12-24 03:05
+- **ID:** W008
+
+### #2 AStar holds the plain A* functions that now live in BoundedAStar
 *Sean decided on 2026-12-23 that AStar becomes their home. The plan for which functions move is a draft in BoundedAStar, and Sean has its first step on hold. AStar now has the template and tests it needed first.*
 - **Status:** Paused
 - **Goal:** G1
@@ -35,7 +51,7 @@ Next IDs: Q013 · S001 · W008 · D005 · T002 · B002 · L001 · R001
 - **As of:** 2026-12-24 02:56
 - **ID:** W006
 
-### #2 AStar uses VGraph to find which points can see each other
+### #3 AStar uses VGraph to find which points can see each other
 *AStar has its own small function for this now, so that it runs with no libraries. Sean wants it to use the VGraph library instead, when VGraph is ready.*
 - **Status:** Blocked
 - **Goal:** G2
