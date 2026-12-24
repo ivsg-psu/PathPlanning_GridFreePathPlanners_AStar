@@ -1,5 +1,5 @@
 # Work queue: AStar   (updated 2026-12-24)
-Next IDs: Q017 · S001 · W015 · D007 · T002 · B003 · L002 · R001
+Next IDs: Q018 · S001 · W015 · D008 · T002 · B003 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,7 +15,7 @@ Next IDs: Q017 · S001 · W015 · D007 · T002 · B003 · L002 · R001
 - **VGraph**: another path-planning repo, the lab's home for "which points can see each other".
 
 ## Priorities
-*As of: 2026-12-24 14:02*
+*As of: 2026-12-24 14:07*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 AStar holds the plain A* functions that now live in BoundedAStar
@@ -24,15 +24,15 @@ Next IDs: Q017 · S001 · W015 · D007 · T002 · B003 · L002 · R001
 - **Goal:** G1
 - **What:** Receive the functions that the approved plan assigns to AStar, with their tests, and add each new core capability to the demo menu.
 - **Why:** One home for A* code, so other repos do not keep their own copies.
-- **How:** By the approved plan and the design in `Documents/Documentation_AStar_graphPlanner.md`, which proposes one graph planner in place of three of the four functions (Q016).
+- **How:** By the approved plan and the design in `Documents/Documentation_AStar_graphPlanner.md`, one graph planner in place of three of the four functions (Sean, 2026-12-24).
 - **Then:** Sean publishes AStar's next release, which also carries the check that refuses bow-tie obstacles. BoundedAStar then uses that release instead of its own copies.
 - **Next by:** Sean
-- **Next:** Answer Q016. Review the move plan, sections 4.2 and 5 (`Documents/Documentation_BoundedAStar_functionMoves.md` in BoundedAStar), then say go for its step 3, the A* functions.
+- **Next:** Answer Q017 (build now?), or review the move plan first, sections 4.2 and 5 (`Documents/Documentation_BoundedAStar_functionMoves.md` in BoundedAStar), then say go for its step 3, the A* functions.
 - **Sean's part:** Light: approve the plan, then review
 - **Duration:** not estimated until the plan is approved
 - **Can start:** when Sean approves the plan
-- **Waits on:** Sean's approval of BoundedAStar's plan
-- **As of:** 2026-12-24 14:02
+- **Waits on:** Sean's go (Q017), or Sean's approval of BoundedAStar's plan
+- **As of:** 2026-12-24 14:07
 - **ID:** W006
 
 ### #2 AStar uses VGraph to find which points can see each other
@@ -90,7 +90,7 @@ Next IDs: Q017 · S001 · W015 · D007 · T002 · B003 · L002 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q016** (2026-12-24) How should BoundedAStar's four A* functions arrive in AStar? (A) *Recommended.* As two: one graph planner that takes one or several finishes, with or without time, and the cost-graph maker. The faults found are gone, but some answers change, for the better. (B) As the four they are, with the plain faults repaired; two copies of the search stay. (C) As the four they are, unchanged. Facts: `Documents/Documentation_AStar_graphPlanner.md`, sections 3 and 4.
+- **Q017** (2026-12-24) May Claude build the graph planner and the cost-graph maker in AStar now, before Sean has reviewed BoundedAStar's whole move plan? BoundedAStar is not changed. (A) *Recommended.* Yes, those two only, with tests and a demo; the switch to VGraph stays a separate step. (B) Yes, and the switch to VGraph in the same batch. (C) No, the move plan is reviewed first.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*

@@ -51,3 +51,9 @@ Affects: W008, README.md ("Release notes"), script_demo_AStar.m.
 - The switch to the VGraph library waits for W006, so that users see one change, not two.  ← Q013 A
 - Claude closes the planner's test gaps now, unattended.  ← Q014 A
 Affects: W007, W009.
+
+## D007 · 2026-12-24 14:07 ET · Sean Brennan
+"A: merge into two": BoundedAStar's four A* functions arrive in AStar as two. One graph planner, `fcn_AStar_planPath`, takes one or several finishes, with or without time; the other makes the cost graph, `fcn_AStar_generateCostGraph`. The phantom goal does not come.  ← Q016 A
+Accepted with it: some answers change where the old functions missed the cheapest route.
+This settles the design only. It does not approve BoundedAStar's move plan.
+Affects: W006, `Documents/Documentation_AStar_graphPlanner.md`.

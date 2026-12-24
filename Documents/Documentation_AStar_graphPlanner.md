@@ -6,7 +6,7 @@
 
 ## Review now
 
-1. Q016 (below): one graph planner, or the four functions as they are?
+- Nothing waiting: Q016 is answered (see the Change log).
 
 ## 1. What it is for
 
@@ -45,7 +45,7 @@ They were run from BoundedAStar's folder, in fast mode, on 2026-12-24.
 
 BoundedAStar has been told (request REQ_AStar_W014).
 
-## 4. Proposal: one graph planner
+## 4. The design: one graph planner (Sean, Q016 A)
 
 Faults 1 to 4 have one cure: **stop only when a finish is the best point waiting**, or when nothing waits. AStar's own planner already works that way. A search on a graph needs only point numbers, not coordinates, so the same function serves points with or without a time.
 
@@ -67,7 +67,7 @@ Faults 1 to 4 have one cure: **stop only when a finish is the best point waiting
 
 ## 5. Plan
 
-1. Sean answers Q016 and reviews the move plan.
+1. Sean reviews the move plan.
 2. BoundedAStar asks AStar to receive the functions (step 3 of its plan).
 3. Claude writes them on the IVSG template, tests first, and compares old and new on the same graphs (W006), together with the switch to VGraph (W007).
 
@@ -79,14 +79,12 @@ Faults 1 to 4 have one cure: **stop only when a finish is the best point waiting
 
 ### Question list
 
-**Q016.** How should BoundedAStar's four A\* functions arrive in AStar?
-- (A) *Recommended.* As two: one graph planner that takes one or several finishes, with or without time, and the cost-graph maker. The faults in section 3 are gone, and there is one search to maintain. Some answers change, for the better.
-- (B) As the four they are, with faults 1, 2 and 5 repaired. Answers change least; two copies of the search stay, and several finishes still need the phantom goal.
-- (C) As the four they are, unchanged. The faults come along, recorded as bugs.
+(none)
 
 ## Change log
 
 - 2026-12-24 14:02, Claude (W012; Sean, Q015 A): first draft, from running the four functions.
+- 2026-12-24 14:07, Sean Brennan, Q016 (how should the four functions arrive in AStar?), answered (A), "merge into two": one graph planner that takes one or several finishes, with or without time, and the cost-graph maker. Not chosen: (B) the four as they are, with faults 1, 2 and 5 repaired; (C) the four unchanged. Decision D007.
 
 ## Sources
 
