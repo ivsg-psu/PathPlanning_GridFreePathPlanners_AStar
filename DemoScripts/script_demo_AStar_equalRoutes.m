@@ -25,6 +25,9 @@
 %
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - First write of the script
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - The way not taken is a thin solid line, not dashed
 
 % TO-DO:
 %
@@ -156,7 +159,7 @@ for ith_point = 1:size(allPoints,1)
 end
 
 for ith_way = 1:numel(otherWays)
-	wayHandle = plot(demoAxes, otherWays{ith_way}(:,1), otherWays{ith_way}(:,2), '--', 'Color', [0.2 0.5 0.2], 'LineWidth', 2, 'DisplayName', 'Another way');
+	wayHandle = plot(demoAxes, otherWays{ith_way}(:,1), otherWays{ith_way}(:,2), '-', 'Color', [0.4 0.75 0.4], 'LineWidth', 1.5, 'DisplayName', 'Another way');
 	if ith_way > 1
 		set(wayHandle, 'HandleVisibility', 'off'); % one legend entry for both
 	end

@@ -38,7 +38,7 @@ polytopes = fcn_AStar_definePolytopes({[4 -3; 8 -3; 8 6; 4 6]});
 
 ## The last panel
 
-![The last panel of the demo: six grey obstacles, the blocked straight line dotted in red, and the shortest route in blue, touching three corners](../Images/DemoExplanation_shortestRoute_lastPanel.png)
+![The last panel of the demo: six grey obstacles, the blocked straight line as a thin red line, and the shortest route in blue, touching three corners](../Images/DemoExplanation_shortestRoute_lastPanel.png)
 
 ## Try this
 

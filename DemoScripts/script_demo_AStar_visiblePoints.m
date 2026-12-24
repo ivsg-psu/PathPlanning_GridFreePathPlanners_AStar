@@ -25,6 +25,9 @@
 %
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - First write of the script
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Blocked lines are thin, pale solid lines, not dotted
 
 % TO-DO:
 %
@@ -162,7 +165,7 @@ if 3 == stage || 4 == stage
 	otherIDs = setdiff(1:numCorners, lookFromID)';
 	isVisible = fcn_AStar_findVisiblePoints(pointTable(lookFromID,:), pointTable(otherIDs,:), sceneData.Polytopes);
 	[linesX, linesY] = fcn_INTERNAL_linesToPlot(pointTable(lookFromID,1:2), pointTable(otherIDs(~isVisible),1:2));
-	plot(demoAxes, linesX, linesY, ':', 'Color', [0.85 0.3 0.3], 'LineWidth', 1, 'DisplayName', 'Blocked');
+	plot(demoAxes, linesX, linesY, '-', 'Color', [0.95 0.6 0.6], 'LineWidth', 0.75, 'DisplayName', 'Blocked');
 	[linesX, linesY] = fcn_INTERNAL_linesToPlot(pointTable(lookFromID,1:2), pointTable(otherIDs(isVisible),1:2));
 	plot(demoAxes, linesX, linesY, '-', 'Color', [0 0.6 0], 'LineWidth', 2, 'DisplayName', 'Clear');
 	plot(demoAxes, pointTable(otherIDs(isVisible),1), pointTable(otherIDs(isVisible),2), '.', 'Color', [0 0.6 0], 'MarkerSize', 20, 'HandleVisibility', 'off');

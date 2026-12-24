@@ -38,7 +38,7 @@ Ties are where the 2018 planner had a bug: if the finish tied with a corner foun
 
 ## The last panel
 
-![The last panel of the demo: a grey diamond with its corners numbered 1 to 4, the planner's route over the top in blue, and the equal way under it dashed in green](../Images/DemoExplanation_equalRoutes_lastPanel.png)
+![The last panel of the demo: a grey diamond with its corners numbered 1 to 4, the planner's route over the top in blue, and the equal way under it as a thin green line](../Images/DemoExplanation_equalRoutes_lastPanel.png)
 
 ## Try this
 

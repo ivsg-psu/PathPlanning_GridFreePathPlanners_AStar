@@ -139,7 +139,7 @@ Here `cost` is 14, and the first two columns of `route` are the points (0,0), (4
 
 #### fcn_AStar_definePolytopes
 
-Makes the obstacle structure ("polytopes") from a list of the corners of each obstacle.
+Makes the obstacle structure ("polytopes") from a list of the corners of each obstacle. An obstacle's own sides may touch but not cross.
 
 #### fcn_AStar_makePointsTable
 
@@ -152,6 +152,23 @@ The planner. Returns the length of the shortest route and its points, or `Inf` a
 #### fcn_AStar_findVisiblePoints
 
 Finds which points can be reached from one point in a straight line without passing through an obstacle. The planner uses it at every step.
+
+#### fcn_AStar_planPath
+
+Plans on a graph made beforehand: which points can be reached from which, and what each leg costs. Use it for many routes on one map, for several finishes (it goes to the cheapest one), when a leg's cost is not its length, or when time is a coordinate. For one route around obstacles, fcn_AStar_planPathAroundPolytopes is simpler.
+
+```matlab
+points = [0 0; 3 4; 3 -1; 6 0];
+visibilityGraph = [1 1 1 0; 1 1 0 1; 1 0 1 1; 0 1 1 1];
+[costGraph, heuristicCosts] = fcn_AStar_generateCostGraph(points, 4);
+[cost, routeIDs] = fcn_AStar_planPath(visibilityGraph, costGraph, heuristicCosts, 1, 4, Points=points, FigNum=1);
+```
+
+Here `routeIDs` is `[1 3 4]`: from point 1 to point 4, through point 3.
+
+#### fcn_AStar_generateCostGraph
+
+Makes the costs that fcn_AStar_planPath needs from the points' coordinates: by distance, by distance and time, or by time alone.
 
 #### fcn_Astar_path_plan
 
@@ -167,7 +184,7 @@ The demo menu, the player that steps through a demo's panels, and the icons on t
 
 ## Demos
 
-The menu of script_demo_AStar has six demos. Each link explains one, panel by panel.
+The menu of script_demo_AStar has seven demos. Each link explains one, panel by panel.
 
 1. [Find the shortest route around obstacles](Documents/Documentation_AStar_DemoExplanation_shortestRoute.md)
 2. [See which corners can be reached in a straight line](Documents/Documentation_AStar_DemoExplanation_visiblePoints.md)
@@ -175,6 +192,7 @@ The menu of script_demo_AStar has six demos. Each link explains one, panel by pa
 4. [Special cases: a clear line, and no way out](Documents/Documentation_AStar_DemoExplanation_specialCases.md)
 5. [Two equal routes: which one is chosen](Documents/Documentation_AStar_DemoExplanation_equalRoutes.md)
 6. [Why the heuristic helps: fewer points to explore](Documents/Documentation_AStar_DemoExplanation_heuristicHelps.md)
+7. [One graph, several finishes: plan again as costs change](Documents/Documentation_AStar_DemoExplanation_readyGraph.md)
 
 <a href="#pathplanning_gridfreepathplanners_astar">Back to top</a>
 
@@ -228,6 +246,31 @@ Distributed under the MIT License. See `LICENSE` for more information.
 ## Release notes
 
 Releases are listed newest first.
+
+### AStar_2026_12_24b: Several finishes, and any costs
+
+Plan on a graph made beforehand: to the best of several finishes, with any cost for each leg. There is still nothing to install.
+
+**What's new**
+
+* **A second planner, for ready-made graphs.** `fcn_AStar_planPath` takes which points can be reached from which, and what each leg costs. Use it for many routes on one map, for several finishes (it goes to the cheapest one), when a leg's cost is not its length, or when time is a coordinate.
+* **The costs, made for you.** `fcn_AStar_generateCostGraph` makes them from the points' coordinates: by distance, by distance and time, or by time alone.
+* **A seventh demo.** "One graph, several finishes" plans on one graph twice, before and after some of the ground becomes slow to cross.
+* **More tests.** The first planner is now also tested on concave, touching, overlapping and larger maps. The new one is checked against MATLAB's own search on random graphs.
+
+**Fixed**
+
+* An obstacle whose own sides cross, like a bow tie, was accepted with a wrong area and center, and no route could turn where its sides cross. `fcn_AStar_definePolytopes` now stops with an error that names the two sides.
+
+**Changed**
+
+* The demos, and the plot of `fcn_AStar_findVisiblePoints`, use solid lines only.
+
+**What may break**
+
+* **Maps with a bow-tie obstacle now stop with an error.** List the obstacle's corners in order around it, or split it into two obstacles. Sides that only touch are still fine.
+
+This release follows IVSG template release v1.8.
 
 ### AStar_2026_12_24: First release
 

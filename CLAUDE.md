@@ -25,8 +25,8 @@ Grid-free path planning with the A* algorithm, first started by Seth Tau in 2018
 - Using the Claude app instead of Claude Code: paste `Documents/Claude/claude_app_project_instructions.md` into the app project's instructions.
 
 ## Commands
-- Demo: `script_demo_AStar` in the repo root; it opens a menu of six demos. Under `matlab -batch` the menu is skipped, unless `MATLABFLAG_ASTAR_DEMO_MENU_RESPONSES` holds answers, such as `1|2|q`.
-- Test suite: every `Functions/script_test_fcn_*.m`, with `Functions/` on the path, each run with `run(testsuite('<script name>'))`. That runs every section on its own, as the release check does; running a script top to bottom hides a section that uses another one's variables (found 2026-12-24). All 8 take about 70 s one after another, 45 s of it `demoPanels`: run that one on its own, beside the others.
+- Demo: `script_demo_AStar` in the repo root; it opens a menu of seven demos. Under `matlab -batch` the menu is skipped, unless `MATLABFLAG_ASTAR_DEMO_MENU_RESPONSES` holds answers, such as `1|2|q`.
+- Test suite: every `Functions/script_test_fcn_*.m`, with `Functions/` on the path, each run with `run(testsuite('<script name>'))`. That runs every section on its own, as the release check does; running a script top to bottom hides a section that uses another one's variables (found 2026-12-24). All 10 take about 90 s one after another, 45 s of it `demoPanels`: run that one on its own, beside the others. Its case 20017 is timed by the clock and may fail in a MATLAB that has just started or on a busy computer (W015): repeat it before looking for a fault. Before a release, run the release check with nothing beside it.
 - Hidden demo runs play in real time. `setappdata(groot,'demoPanelsSessionSpeed',1000)` first draws every step with almost no pause.
 
 ## Layout (only what differs from the profile's standard)
@@ -39,6 +39,7 @@ Grid-free path planning with the A* algorithm, first started by Seth Tau in 2018
 - Units and coordinates: any length unit, the same one for every input; demos in meters, x to the right and y up (Q010).
 - A point is one row of 5 numbers: x, y, point ID, obstacle ID (-1 for the start and finish), and 1 for an obstacle's first or last corner, else 0.
 - Point IDs must be row numbers: corners 1 to P, the start P+1, the finish P+2. `fcn_AStar_makePointsTable` makes them; the planner checks them.
+- No dotted or dashed lines in demos and plots (Sean, L002): tell lines apart by width and color, the main one thick, the others thin and pale.
 - No libraries: `dependencies.json` is `[]`. New code uses MATLAB only, until VGraph is used (W007).
 
 ## Related repos

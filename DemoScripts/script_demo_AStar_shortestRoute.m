@@ -25,6 +25,9 @@
 %
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - First write of the script
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - The blocked straight line is a thin solid line, not dotted
 
 % TO-DO:
 %
@@ -160,7 +163,7 @@ end
 
 % Stage 4: the straight line
 if stage >= 4
-	plot(demoAxes, [startPoint(1) finishPoint(1)], [startPoint(2) finishPoint(2)], 'r:', 'LineWidth', 2, ...
+	plot(demoAxes, [startPoint(1) finishPoint(1)], [startPoint(2) finishPoint(2)], 'r-', 'LineWidth', 1, ...
 		'DisplayName', sprintf('Straight line, blocked: %.2f m', sceneData.StraightDistance));
 end
 

@@ -38,7 +38,7 @@ The straight line is never longer than the real way, so an estimate is never too
 
 - A line is blocked only if part of it is **inside** an obstacle.
 - Touching a corner, or running along a side, is clear. So two obstacles that only touch leave a gap of zero width that a route can use. Let walls overlap to close it.
-- Obstacles may be concave (have corners that point inward), and may overlap.
+- Obstacles may be concave (have corners that point inward), and may overlap. An obstacle's own sides may touch but not cross: the point where they cross is not a corner, so no route could turn there.
 - A start or finish inside an obstacle has no route.
 - The route touches the obstacles. The planner knows nothing about the size of a vehicle: make the obstacles bigger first if it must keep a distance.
 
@@ -58,19 +58,55 @@ Any length unit works, if every input uses the same one. The demos use meters, w
 
 ## 7. How it was checked
 
-| Check | Result (2026-12-23) | Where |
+| Check | Result (2026-12-23; the last four rows 2026-12-24) | Where |
 |---|---|---|
 | Route length against MATLAB's own `shortestpath`, on a graph made by sampling with `inpolygon` | 25 random maps, all equal within 1e-9 | kept: test case 20005 |
 | No route enters an obstacle, by sampling with `inpolygon` | the same 25 maps | kept: test case 20005 |
 | Route length against the original 2018 file, with VGraph's visibility function | 200 random maps, no difference | run once, not kept |
 | Visibility against VGraph's function (its local branch, not yet released) | 353,938 answers, none different | run once, not kept |
+| Route length against `shortestpath`, on a graph made with MATLAB's `polyshape`: concave, touching, overlapping and convex obstacles, up to 36 a map and 216 corners | 555 random maps, none different; on 526 the route turns, on 19 there is none | 45 maps kept: test case 20008; larger maps: test case 20009 |
+| 100 touching obstacles: A* against Dijkstra's method, and every leg of the route clear by `polyshape` | the same length, all clear | kept: test case 20009 |
+| Three deliberate mistakes put into `fcn_AStar_findVisiblePoints`, one at a time | the planner's tests caught all three | run once, not kept |
+| Obstacles whose own sides cross (a bow tie, a five-pointed star) | refused, with the two sides named (B002); shapes that only touch themselves, and 300 random shapes that do not cross, are accepted | kept: test case 90001 of `fcn_AStar_definePolytopes` |
 
-Not checked: maps much larger than the test maps (9 obstacles), and obstacles whose sides cross each other. The random maps hold only convex obstacles that do not touch; concave ones are checked by hand-made cases.
+Not checked: an obstacle whose outline crosses itself exactly at one of its own corners. It is accepted, and its area and mean may be wrong. The planner uses neither, and a route can turn at that corner.
 
-## 8. Plan
+**How long it takes.** The middle of 5 random maps of convex obstacles, on Sean's PC in MATLAB R2025b, with start and finish on opposite sides:
 
-1. Use the VGraph library for visibility, in place of `fcn_AStar_findVisiblePoints`, when VGraph is ready (W007).
-2. Receive the plain A* functions that now live in BoundedAStar (W006).
+| Obstacles | Corners (about) | A* | Dijkstra's method |
+|---|---|---|---|
+| 9 | 40 | under 0.01 s | 0.01 s |
+| 25 | 120 | under 0.01 s | 0.05 s |
+| 49 | 220 | 0.01 s | 0.25 s |
+| 100 | 450 | 0.03 s | 1.9 s |
+| 196 | 860 | 0.13 s | 12 s |
+
+A* is this quick when the way to the finish is fairly direct. When there is no route, it must explore every point it can reach, so it takes about as long as Dijkstra's method.
+
+## 8. A trial with VGraph
+
+On 2026-12-24 a copy of the planner was run with VGraph's `fcn_VGraph_clearAndBlockedPoints` in place of `fcn_AStar_findVisiblePoints` (W011), on 750 random maps: 150 of each kind. VGraph's function has two modes.
+
+| Obstacles | VGraph's concave mode | VGraph's convex mode (its default) |
+|---|---|---|
+| convex, with gaps | same length, same points | same length, same points |
+| concave | same length, same points | not for these maps |
+| overlapping | same length, same points | not tried |
+| whole-number boxes, corners in line | same length; more points on 72 routes | the same as concave mode |
+| touching | same length; more points on 86 routes | **27 routes go through an obstacle** |
+
+- **Use concave mode.** In convex mode a line can cross an obstacle from corner to corner, if the far corner is listed as a neighbor's that touches there. Confirmed with `polyshape`, and with two squares that share one corner. VGraph has been told (request REQ_AStar_W013).
+- **The extra points** are corners the route only touches: VGraph blocks a line that touches a corner, so the route stops there and goes on. Its length is the same.
+- **It is faster.** With VGraph's concave mode, planning 9 to 196 obstacles took between a third and three quarters of the time (52 ms against 140 ms with 196 obstacles; the middle of 5 maps).
+- **A map with no obstacles** given as `[]` stops VGraph's function with an error, so the planner must handle that case itself.
+
+Not checked: this repo's own test scripts with VGraph in place. Tests that name the exact points of a route may need changing.
+
+## 9. Plan
+
+1. Use the VGraph library for visibility, in concave mode, in place of `fcn_AStar_findVisiblePoints` (W007). It is a step of its own (Sean, Q017 A).
+
+Planning on a graph made beforehand is a separate function, `fcn_AStar_planPath`: see `Documentation_AStar_graphPlanner.md`.
 
 ## Tests for the user
 
@@ -86,6 +122,9 @@ Not checked: maps much larger than the test maps (9 obstacles), and obstacles wh
 
 - 2026-12-23, Sean Brennan (answers Q006, Q007, Q009, Q010; decision D004): own small helper functions for now, VGraph later; the planner renamed with the old name kept; all three problems fixed; any unit, examples in meters. Built by Claude, unattended, the same morning.
 - 2026-12-24 02:56, Sean Brennan, T001 (play the six demos from the menu; judge pacing, clarity, colors, and whether each shows its idea), passed: "All clear".
+- 2026-12-24 03:16, Claude (W009, unattended; Sean, Q014 A): the test gaps of section 7 closed, with test cases 20008 and 20009. No planner error was found, so no function changed. Planning times added.
+- 2026-12-24 13:52, Claude (W010): the last gap of section 7, obstacles whose own sides cross, was a fault (B002): a bow tie of area 10 was accepted with area 6. `fcn_AStar_definePolytopes` now refuses such an obstacle.
+- 2026-12-24 14:02, Claude (W011; Sean, Q015 A): section 8 added, the trial with VGraph; the Plan is section 9 now.
 
 ## Sources
 

@@ -11,6 +11,8 @@
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Each section now makes its own inputs: MATLAB's test runner, which the
 %   % release check uses, runs every section on its own
+% - Added TEST 20008, random maps with concave, touching and overlapping
+%   % obstacles, and TEST 20009, larger maps. No planner error was found
 
 % TO-DO:
 %
@@ -322,6 +324,73 @@ end
 figHandles = get(groot, 'Children');
 assert(~any(figHandles==figNum));
 
+%% TEST case: Concave, touching and overlapping obstacles, on random maps
+figNum = 20008;
+titleString = sprintf('TEST case: Concave, touching and overlapping obstacles, on random maps');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+figure(figNum); close(figNum);
+
+% The planner's length against MATLAB's own shortestpath, on a graph whose
+% lines are tested with MATLAB's own polygon tools (polyshape), so the two
+% share no code. "No route" must agree too
+numMaps = 15;
+mapKinds = {'concave','touching','overlapping'};
+fprintf(1,'Checking %.0f random maps of each of %.0f kinds (about 10 s)...\n', numMaps, numel(mapKinds));
+for ith_kind = 1:numel(mapKinds)
+    randomStream = RandStream('mt19937ar','Seed',ith_kind);
+    numRoutesThatTurn = 0;
+    for ith_map = 1:numMaps
+        polytopes = fcn_INTERNAL_makeRandomMapOfKind(mapKinds{ith_kind}, 4, randomStream);
+        [allPoints, startPoint, finishPoint] = fcn_AStar_makePointsTable(polytopes, [-1 14*rand(randomStream)], [15 14*rand(randomStream)]);
+        [cost, route] = fcn_AStar_planPathAroundPolytopes(startPoint, finishPoint, polytopes, allPoints, FigNum=[]);
+        costFromMATLAB = fcn_INTERNAL_costFromMATLAB(polytopes, [allPoints; startPoint; finishPoint]);
+        assert(isequal(cost,costFromMATLAB) || abs(cost-costFromMATLAB)<1e-6, ...
+            '%s map %.0f: %.6f, but shortestpath gives %.6f', mapKinds{ith_kind}, ith_map, cost, costFromMATLAB);
+        numRoutesThatTurn = numRoutesThatTurn + (size(route,1)>2);
+    end
+    % The maps are a real test only if most routes have to turn
+    assert(numRoutesThatTurn > numMaps/2);
+end
+
+% Make sure plot did NOT open up
+figHandles = get(groot, 'Children');
+assert(~any(figHandles==figNum));
+
+%% TEST case: Larger maps
+figNum = 20009;
+titleString = sprintf('TEST case: Larger maps');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+figure(figNum); close(figNum);
+
+% 25 obstacles, against shortestpath as above
+fprintf(1,'Checking maps of 25 and 100 obstacles (about 5 s)...\n');
+randomStream = RandStream('mt19937ar','Seed',1);
+polytopes = fcn_INTERNAL_makeRandomMapOfKind('concave', 5, randomStream);
+[allPoints, startPoint, finishPoint] = fcn_AStar_makePointsTable(polytopes, [-1 8], [18 9]);
+cost = fcn_AStar_planPathAroundPolytopes(startPoint, finishPoint, polytopes, allPoints, FigNum=[]);
+costFromMATLAB = fcn_INTERNAL_costFromMATLAB(polytopes, [allPoints; startPoint; finishPoint]);
+assert(numel(polytopes)==25);
+assert(abs(cost-costFromMATLAB)<1e-6);
+
+% 100 obstacles: A* and Dijkstra's method agree, and no leg of the route is
+% blocked, by MATLAB's own polygon tools
+polytopes = fcn_INTERNAL_makeRandomMapOfKind('touching', 14, randomStream);
+polytopes = polytopes(1:100);
+[allPoints, startPoint, finishPoint] = fcn_AStar_makePointsTable(polytopes, [-1 20], [48 25]);
+[cost, route] = fcn_AStar_planPathAroundPolytopes(startPoint, finishPoint, polytopes, allPoints, FigNum=[]);
+costDijkstra = fcn_AStar_planPathAroundPolytopes(startPoint, finishPoint, polytopes, allPoints, HeuristicWeight=0, FigNum=-1);
+assert(size(route,1)>2);
+assert(abs(cost-costDijkstra)<1e-9);
+assert(abs(cost-sum(sqrt(sum(diff(route(:,1:2)).^2,2))))<1e-9);
+shrunkShapes = fcn_INTERNAL_shrinkToShapes(polytopes);
+for ith_leg = 1:size(route,1)-1
+    assert(fcn_INTERNAL_isClearByPolyshape(route(ith_leg,1:2),route(ith_leg+1,1:2),polytopes,shrunkShapes),'leg %.0f',ith_leg);
+end
+
+% Make sure plot did NOT open up
+figHandles = get(groot, 'Children');
+assert(~any(figHandles==figNum));
+
 %% Fast Mode Tests
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
@@ -543,3 +612,89 @@ for ith_polytope = 1:numel(polytopes)
     end
 end
 end % Ends fcn_INTERNAL_isClearBySampling
+
+%% fcn_INTERNAL_makeRandomMapOfKind
+function polytopes = fcn_INTERNAL_makeRandomMapOfKind(mapKind, gridSize, randomStream)
+% A map on a gridSize x gridSize grid of square cells:
+%   'concave'     - a star in each cell, with corners that point inward
+%   'touching'    - about half the cells filled whole, so that neighbors
+%                   share a side or a corner
+%   'overlapping' - a rectangle near each cell, often over its neighbors
+cellSize = 10/3;
+verticesByObstacle = {};
+for ith_cell = 1:gridSize^2
+    [columnInGrid, rowInGrid] = ind2sub([gridSize gridSize],ith_cell);
+    cellCenter = [columnInGrid-0.5, rowInGrid-0.5]*cellSize;
+    switch mapKind
+        case 'concave'
+            numCorners = 2*(3 + floor(3*rand(randomStream)));
+            angles = 2*pi*((0:numCorners-1)' + 0.3*rand(randomStream,numCorners,1))/numCorners;
+            radii = 0.9 + 0.7*rand(randomStream,numCorners,1);
+            radii(2:2:end) = 0.35*radii(2:2:end);
+            verticesByObstacle{end+1} = cellCenter + radii.*[cos(angles) sin(angles)]; %#ok<AGROW>
+        case 'touching'
+            if rand(randomStream) < 0.55
+                % Corners as whole numbers of cells, so that shared corners
+                % are exactly equal
+                lowerLeft = [columnInGrid-1, rowInGrid-1];
+                verticesByObstacle{end+1} = (lowerLeft + [0 0; 1 0; 1 1; 0 1])*cellSize; %#ok<AGROW>
+            end
+        case 'overlapping'
+            shiftXY = (rand(randomStream,1,2)-0.5)*cellSize;
+            halfSizes = 0.4 + 1.6*rand(randomStream,1,2);
+            verticesByObstacle{end+1} = cellCenter + shiftXY + halfSizes.*[-1 -1; 1 -1; 1 1; -1 1]; %#ok<AGROW>
+    end
+end
+polytopes = fcn_AStar_definePolytopes(verticesByObstacle);
+end % Ends fcn_INTERNAL_makeRandomMapOfKind
+
+%% fcn_INTERNAL_shrinkToShapes
+function shrunkShapes = fcn_INTERNAL_shrinkToShapes(polytopes)
+% Each obstacle as a polyshape, shrunk a hair, so that a line along a side
+% does not count as inside
+shrunkShapes = cell(1,numel(polytopes));
+for ith_polytope = 1:numel(polytopes)
+    shrunkShapes{ith_polytope} = polybuffer(polyshape(polytopes(ith_polytope).xv,polytopes(ith_polytope).yv),-1e-7,'JointType','miter');
+end
+end % Ends fcn_INTERNAL_shrinkToShapes
+
+%% fcn_INTERNAL_isClearByPolyshape
+function isClear = fcn_INTERNAL_isClearByPolyshape(fromXY, toXY, polytopes, shrunkShapes)
+% True if no part of the line is inside an obstacle, by MATLAB's own
+% intersection of a line and a polygon. Obstacles whose circle (mean and
+% max_radius) the line does not reach are skipped, to save time.
+lineXY = toXY - fromXY;
+centersXY = vertcat(polytopes.mean);
+fractions = min(max((centersXY-fromXY)*lineXY'/(lineXY*lineXY'),0),1);
+distancesSquared = sum((fromXY + fractions.*lineXY - centersXY).^2,2);
+isClear = true;
+for ith_polytope = find(distancesSquared < ([polytopes.max_radius]'+1e-9).^2)'
+    if ~isempty(intersect(shrunkShapes{ith_polytope},[fromXY; toXY]))
+        isClear = false;
+        return;
+    end
+end
+end % Ends fcn_INTERNAL_isClearByPolyshape
+
+%% fcn_INTERNAL_costFromMATLAB
+function cost = fcn_INTERNAL_costFromMATLAB(polytopes, pointTable)
+% The length of the shortest route between the last two points, by MATLAB's
+% own shortestpath, over every clear line between two points. Two corners
+% at the same place are joined by a line of almost no length, because a
+% weight of 0 would mean "not joined".
+shrunkShapes = fcn_INTERNAL_shrinkToShapes(polytopes);
+numXY = size(pointTable,1);
+weights = zeros(numXY);
+for ith_point = 1:numXY-1
+    for jth_point = ith_point+1:numXY
+        fromXY = pointTable(ith_point,1:2);
+        toXY = pointTable(jth_point,1:2);
+        if isequal(fromXY,toXY)
+            weights(ith_point,jth_point) = realmin;
+        elseif fcn_INTERNAL_isClearByPolyshape(fromXY,toXY,polytopes,shrunkShapes)
+            weights(ith_point,jth_point) = norm(toXY-fromXY);
+        end
+    end
+end
+[~, cost] = shortestpath(graph(weights+weights'),numXY-1,numXY);
+end % Ends fcn_INTERNAL_costFromMATLAB

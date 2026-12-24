@@ -46,3 +46,23 @@ Affects: W001-W004, W007, CLAUDE.md, README.md, `style_exceptions.md` (the old n
 ## D005 · 2026-12-24 02:57 ET · Sean Brennan
 "Prepare release": AStar gets its first release now, AStar_2026_12_24, before the functions from BoundedAStar move in. Reading the local DebugTools, read only, was granted for the release check.
 Affects: W008, README.md ("Release notes"), script_demo_AStar.m.
+
+## D006 · 2026-12-24, about 03:09 ET · Sean Brennan
+- The switch to the VGraph library waits for W006, so that users see one change, not two.  ← Q013 A
+- Claude closes the planner's test gaps now, unattended.  ← Q014 A
+Affects: W007, W009.
+
+## D007 · 2026-12-24 14:07 ET · Sean Brennan
+"A: merge into two": BoundedAStar's four A* functions arrive in AStar as two. One graph planner, `fcn_AStar_planPath`, takes one or several finishes, with or without time; the other makes the cost graph, `fcn_AStar_generateCostGraph`. The phantom goal does not come.  ← Q016 A
+Accepted with it: some answers change where the old functions missed the cheapest route.
+This settles the design only. It does not approve BoundedAStar's move plan.
+Affects: W006, `Documents/Documentation_AStar_graphPlanner.md`.
+
+## D008 · 2026-12-24, between 14:08 and 14:22 ET · Sean Brennan
+"Yes, those two (Recommended)": Claude builds `fcn_AStar_planPath` and `fcn_AStar_generateCostGraph` in AStar now, with tests and a demo, before Sean has reviewed BoundedAStar's whole move plan.  ← Q017 A
+As the option said, the switch to VGraph (W007) stays a separate step. This supersedes the first line of D006, that the two are done together.
+Affects: W006, W007.
+
+## D009 · 2026-12-24 14:53 ET · Sean Brennan
+"Prepare release": the second release, AStar_2026_12_24b, with the planner for ready-made graphs, demo 7, the check on obstacles whose sides cross, and solid lines in the demos.  ← Q020
+Affects: W006, README.md ("Release notes"), script_demo_AStar.m.
