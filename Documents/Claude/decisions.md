@@ -62,3 +62,7 @@ Affects: W006, `Documents/Documentation_AStar_graphPlanner.md`.
 "Yes, those two (Recommended)": Claude builds `fcn_AStar_planPath` and `fcn_AStar_generateCostGraph` in AStar now, with tests and a demo, before Sean has reviewed BoundedAStar's whole move plan.  ← Q017 A
 As the option said, the switch to VGraph (W007) stays a separate step. This supersedes the first line of D006, that the two are done together.
 Affects: W006, W007.
+
+## D009 · 2026-12-24 14:53 ET · Sean Brennan
+"Prepare release": the second release, AStar_2026_12_24b, with the planner for ready-made graphs, demo 7, the check on obstacles whose sides cross, and solid lines in the demos.  ← Q020
+Affects: W006, README.md ("Release notes"), script_demo_AStar.m.

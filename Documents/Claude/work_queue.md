@@ -1,5 +1,5 @@
 # Work queue: AStar   (updated 2026-12-24)
-Next IDs: Q020 · S001 · W015 · D009 · T003 · B003 · L003 · R001
+Next IDs: Q021 · S001 · W016 · D010 · T003 · B003 · L003 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,23 +15,23 @@ Next IDs: Q020 · S001 · W015 · D009 · T003 · B003 · L003 · R001
 - **VGraph**: another path-planning repo, the lab's home for "which points can see each other".
 
 ## Priorities
-*As of: 2026-12-24 14:36*
+*As of: 2026-12-24 15:06*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 AStar holds the plain A* functions that now live in BoundedAStar
-*Sean decided on 2026-12-23 that AStar becomes their home. The two functions that replace BoundedAStar's four are built and tested on AStar's work branch, with a new demo that Sean found "very clear and well done". They are not merged or released yet, and BoundedAStar still uses its own.*
+*Sean decided on 2026-12-23 that AStar becomes their home. The two functions that replace BoundedAStar's four are built and tested, with a new demo that Sean found "very clear and well done". The release that holds them, AStar_2026_12_24b, is ready for Sean to merge and publish. BoundedAStar still uses its own.*
 - **Status:** Now
 - **Goal:** G1
 - **What:** Release, so that BoundedAStar can use the new functions.
 - **Why:** One home for A* code, so other repos do not keep their own copies.
-- **How:** Claude runs the release check and writes the release notes. Sean merges and publishes.
+- **How:** The release check passed on 2026-12-24, and the notes are in the README. Sean merges the work branch and publishes.
 - **Then:** BoundedAStar moves to that release and makes its old names call the new functions, on Sean's go for step 3 of its move plan. The release also carries the check that refuses bow-tie obstacles.
 - **Next by:** Sean
-- **Next:** Say go for the release.
-- **Sean's part:** Light: one go, then one merge and one release
-- **Duration:** Claude 10 min, Sean 5 min
+- **Next:** Merge `claude/2026-12-24-test-gaps`, then publish AStar_2026_12_24b.
+- **Sean's part:** Light: one merge and one release
+- **Duration:** Sean 5 min
 - **Can start:** now
-- **As of:** 2026-12-24 14:36
+- **As of:** 2026-12-24 15:06
 - **ID:** W006
 
 ### #2 AStar uses VGraph to find which points can see each other
@@ -84,6 +84,23 @@ Next IDs: Q020 · S001 · W015 · D009 · T003 · B003 · L003 · R001
 - **Waits on:** BoundedAStar's receipt
 - **As of:** 2026-12-24 14:02
 - **ID:** W014
+
+### #5 The demo player's test does not fail just because the computer is busy
+*One test of the demo player, which is a copy from the Templates repo, wants 3 pictures in 0.3 s. It failed in 1 of 2 release checks on 2026-12-24, and in 3 of 20 repeats, mostly right after MATLAB started. Templates was told in the request REQ_AStar_W015.*
+- **Status:** Waiting
+- **Goal:** G2
+- **What:** Hear what Templates decides about its test case 20017, then copy its new version here.
+- **Why:** A test that sometimes fails for no fault hides real ones, and it can stop a release check.
+- **How:** Templates' session answers with a receipt in the shared requests folder. The copy here is not changed by hand.
+- **Then:** Claude copies the new version at the next template update.
+- **Next by:** Templates
+- **Next:** Answer the request.
+- **Sean's part:** Unattended: nothing here
+- **Duration:** Claude 5 min
+- **Can start:** when Templates' receipt arrives
+- **Waits on:** Templates' receipt
+- **As of:** 2026-12-24 15:06
+- **ID:** W015
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*

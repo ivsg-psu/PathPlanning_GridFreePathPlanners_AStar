@@ -33,19 +33,8 @@
 %   % release AStar_2026_12_24
 %
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% (new release, in progress)
-% - In fcn_AStar_definePolytopes:
-%   % * An obstacle whose own sides cross (a bow tie) is now an error that
-%   %   names the two sides. It was accepted, with a wrong area and mean
-% - In script_test_fcn_AStar_planPathAroundPolytopes:
-%   % * Tests on concave, touching, overlapping and larger maps
-% - Added fcn_AStar_planPath and fcn_AStar_generateCostGraph
-%   % * Plan on a graph made beforehand, to one or several finishes, with any
-%   %   costs, time included. They replace BoundedAStar's Astar, Astar3d,
-%   %   generateCostGraph and createPhantomGoal
-% - Added script_demo_AStar_readyGraph, demo 7 in the menu
-% - Demos 1, 2 and 5, and the plot of fcn_AStar_findVisiblePoints, use solid
-%   % lines only
+% - Planning on a graph made beforehand, to the best of several finishes; see
+%   % README.md, "Release notes", release AStar_2026_12_24b
 
 % TO-DO:
 %

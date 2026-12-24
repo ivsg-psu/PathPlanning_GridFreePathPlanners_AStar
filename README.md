@@ -247,6 +247,31 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 Releases are listed newest first.
 
+### AStar_2026_12_24b: Several finishes, and any costs
+
+Plan on a graph made beforehand: to the best of several finishes, with any cost for each leg. There is still nothing to install.
+
+**What's new**
+
+* **A second planner, for ready-made graphs.** `fcn_AStar_planPath` takes which points can be reached from which, and what each leg costs. Use it for many routes on one map, for several finishes (it goes to the cheapest one), when a leg's cost is not its length, or when time is a coordinate.
+* **The costs, made for you.** `fcn_AStar_generateCostGraph` makes them from the points' coordinates: by distance, by distance and time, or by time alone.
+* **A seventh demo.** "One graph, several finishes" plans on one graph twice, before and after some of the ground becomes slow to cross.
+* **More tests.** The first planner is now also tested on concave, touching, overlapping and larger maps. The new one is checked against MATLAB's own search on random graphs.
+
+**Fixed**
+
+* An obstacle whose own sides cross, like a bow tie, was accepted with a wrong area and center, and no route could turn where its sides cross. `fcn_AStar_definePolytopes` now stops with an error that names the two sides.
+
+**Changed**
+
+* The demos, and the plot of `fcn_AStar_findVisiblePoints`, use solid lines only.
+
+**What may break**
+
+* **Maps with a bow-tie obstacle now stop with an error.** List the obstacle's corners in order around it, or split it into two obstacles. Sides that only touch are still fine.
+
+This release follows IVSG template release v1.8.
+
 ### AStar_2026_12_24: First release
 
 The first release of the A* path planner: the shortest route around polygon obstacles, with nothing to install.

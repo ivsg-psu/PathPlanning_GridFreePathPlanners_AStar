@@ -26,7 +26,7 @@ Grid-free path planning with the A* algorithm, first started by Seth Tau in 2018
 
 ## Commands
 - Demo: `script_demo_AStar` in the repo root; it opens a menu of seven demos. Under `matlab -batch` the menu is skipped, unless `MATLABFLAG_ASTAR_DEMO_MENU_RESPONSES` holds answers, such as `1|2|q`.
-- Test suite: every `Functions/script_test_fcn_*.m`, with `Functions/` on the path, each run with `run(testsuite('<script name>'))`. That runs every section on its own, as the release check does; running a script top to bottom hides a section that uses another one's variables (found 2026-12-24). All 10 take about 90 s one after another, 45 s of it `demoPanels`: run that one on its own, beside the others.
+- Test suite: every `Functions/script_test_fcn_*.m`, with `Functions/` on the path, each run with `run(testsuite('<script name>'))`. That runs every section on its own, as the release check does; running a script top to bottom hides a section that uses another one's variables (found 2026-12-24). All 10 take about 90 s one after another, 45 s of it `demoPanels`: run that one on its own, beside the others. Its case 20017 is timed by the clock and may fail in a MATLAB that has just started or on a busy computer (W015): repeat it before looking for a fault. Before a release, run the release check with nothing beside it.
 - Hidden demo runs play in real time. `setappdata(groot,'demoPanelsSessionSpeed',1000)` first draws every step with almost no pause.
 
 ## Layout (only what differs from the profile's standard)
