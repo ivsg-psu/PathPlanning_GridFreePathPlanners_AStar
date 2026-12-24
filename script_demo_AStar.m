@@ -44,6 +44,8 @@
 %   %   costs, time included. They replace BoundedAStar's Astar, Astar3d,
 %   %   generateCostGraph and createPhantomGoal
 % - Added script_demo_AStar_readyGraph, demo 7 in the menu
+% - Demos 1, 2 and 5, and the plot of fcn_AStar_findVisiblePoints, use solid
+%   % lines only
 
 % TO-DO:
 %

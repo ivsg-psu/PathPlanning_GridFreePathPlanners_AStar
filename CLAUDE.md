@@ -39,6 +39,7 @@ Grid-free path planning with the A* algorithm, first started by Seth Tau in 2018
 - Units and coordinates: any length unit, the same one for every input; demos in meters, x to the right and y up (Q010).
 - A point is one row of 5 numbers: x, y, point ID, obstacle ID (-1 for the start and finish), and 1 for an obstacle's first or last corner, else 0.
 - Point IDs must be row numbers: corners 1 to P, the start P+1, the finish P+2. `fcn_AStar_makePointsTable` makes them; the planner checks them.
+- No dotted or dashed lines in demos and plots (Sean, L002): tell lines apart by width and color, the main one thick, the others thin and pale.
 - No libraries: `dependencies.json` is `[]`. New code uses MATLAB only, until VGraph is used (W007).
 
 ## Related repos

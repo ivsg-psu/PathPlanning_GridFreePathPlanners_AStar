@@ -63,6 +63,9 @@ function isVisible = fcn_AStar_findVisiblePoints(fromPoint, toPoints, polytopes,
 %   % fcn_VGraph_clearAndBlockedPoints: there, a line that only touches a
 %   % corner is blocked; here it is clear. The shortest route's length is
 %   % the same either way
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In the plot, blocked lines are thin, pale solid lines, not dotted
 
 % TO-DO:
 %
@@ -209,7 +212,7 @@ if flag_do_plots
     % ends, then a NaN to lift the pen
     [clearX, clearY] = fcn_INTERNAL_linesToPlot(fromPoint, toPoints(isVisible,:));
     [blockedX, blockedY] = fcn_INTERNAL_linesToPlot(fromPoint, toPoints(~isVisible,:));
-    plot(axesHandle,blockedX,blockedY,':','Color',[0.8 0.2 0.2],'LineWidth',1,'DisplayName','Blocked');
+    plot(axesHandle,blockedX,blockedY,'-','Color',[0.95 0.6 0.6],'LineWidth',0.75,'DisplayName','Blocked');
     plot(axesHandle,clearX,clearY,'-','Color',[0 0.6 0],'LineWidth',1.5,'DisplayName','Visible');
     plot(axesHandle,fromPoint(1),fromPoint(2),'bo','MarkerFaceColor','b','MarkerSize',9,'DisplayName','From this point');
 

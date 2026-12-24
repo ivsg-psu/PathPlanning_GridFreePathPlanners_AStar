@@ -224,7 +224,7 @@ for ith_polytope = 1:numel(sceneData.Polytopes)
 	end
 end
 if ~isempty(otherRouteIDs)
-	plot(demoAxes, sceneData.Points(otherRouteIDs,1), sceneData.Points(otherRouteIDs,2), '--', 'Color', [0.6 0.3 0.8], 'LineWidth', 2.5, 'DisplayName', otherName);
+	plot(demoAxes, sceneData.Points(otherRouteIDs,1), sceneData.Points(otherRouteIDs,2), '-', 'Color', [0.7 0.45 0.9], 'LineWidth', 1.5, 'DisplayName', otherName);
 end
 if ~isempty(routeIDs)
 	plot(demoAxes, sceneData.Points(routeIDs,1), sceneData.Points(routeIDs,2), 'b.-', 'LineWidth', 3, 'MarkerSize', 22, 'DisplayName', 'Cheapest route');

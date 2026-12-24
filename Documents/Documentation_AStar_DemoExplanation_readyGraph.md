@@ -39,7 +39,7 @@ Costs may be raised freely. The heuristic must never be more than the real cost,
 
 ## The last panel
 
-![The last panel of the demo: the route to finish A along the bottom of the map in blue, and the earlier route to finish C, now through soft ground, as a dashed purple line](../Images/DemoExplanation_readyGraph_lastPanel.png)
+![The last panel of the demo: the route to finish A along the bottom of the map in blue, and the earlier route to finish C, now through soft ground, as a thin purple line](../Images/DemoExplanation_readyGraph_lastPanel.png)
 
 ## Try this
 

@@ -1,5 +1,5 @@
 # Work queue: AStar   (updated 2026-12-24)
-Next IDs: Q018 · S001 · W015 · D009 · T003 · B003 · L002 · R001
+Next IDs: Q020 · S001 · W015 · D009 · T003 · B003 · L003 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,23 +15,23 @@ Next IDs: Q018 · S001 · W015 · D009 · T003 · B003 · L002 · R001
 - **VGraph**: another path-planning repo, the lab's home for "which points can see each other".
 
 ## Priorities
-*As of: 2026-12-24 14:22*
+*As of: 2026-12-24 14:36*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 AStar holds the plain A* functions that now live in BoundedAStar
-*Sean decided on 2026-12-23 that AStar becomes their home. The two functions that replace BoundedAStar's four are built and tested on AStar's work branch, with a new demo. They are not merged or released yet, and BoundedAStar still uses its own.*
+*Sean decided on 2026-12-23 that AStar becomes their home. The two functions that replace BoundedAStar's four are built and tested on AStar's work branch, with a new demo that Sean found "very clear and well done". They are not merged or released yet, and BoundedAStar still uses its own.*
 - **Status:** Now
 - **Goal:** G1
-- **What:** Get Sean's judgment on the new demo, then release, so that BoundedAStar can use the new functions.
+- **What:** Release, so that BoundedAStar can use the new functions.
 - **Why:** One home for A* code, so other repos do not keep their own copies.
-- **How:** Sean plays demo 7 (T002, in `Documents/Documentation_AStar_graphPlanner.md`). Claude then prepares the release, and Sean merges and publishes it.
+- **How:** Claude runs the release check and writes the release notes. Sean merges and publishes.
 - **Then:** BoundedAStar moves to that release and makes its old names call the new functions, on Sean's go for step 3 of its move plan. The release also carries the check that refuses bow-tie obstacles.
 - **Next by:** Sean
-- **Next:** Play demo 7 (T002).
-- **Sean's part:** Light: play one demo, then one merge and one release
-- **Duration:** Sean 5 min, Claude 10 min
+- **Next:** Say go for the release.
+- **Sean's part:** Light: one go, then one merge and one release
+- **Duration:** Claude 10 min, Sean 5 min
 - **Can start:** now
-- **As of:** 2026-12-24 14:22
+- **As of:** 2026-12-24 14:36
 - **ID:** W006
 
 ### #2 AStar uses VGraph to find which points can see each other
@@ -93,7 +93,7 @@ Next IDs: Q018 · S001 · W015 · D009 · T003 · B003 · L002 · R001
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- T002: play demo 7, "One graph, several finishes" (`Documents/Documentation_AStar_graphPlanner.md`, "Tests for the user")
+- (none)
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
@@ -102,12 +102,14 @@ Next IDs: Q018 · S001 · W015 · D009 · T003 · B003 · L002 · R001
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
 - L001 (Sean, 2026-12-24 13:46) "Do not send merge requests unless one of the following conditions applies. Either it's been a day since a merge has occurred, or there's about to be a release, or there's a significant number of commits that are pending, where significant is at least 6, but generally more than 10." → proposed layer: skill (git-workflow §1, "Merge or just commit?"). In force in this repo now.
+- L002 (Sean, 2026-12-24 14:35) "Avoid dotted lines in demos." → proposed layer: skill (matlab-ivsg-style) and the demo rules in the Templates repo. In force in this repo now (CLAUDE.md, Conventions); dashed lines are taken to be meant too.
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
 - **W001**: BoundedAStar and VGraph answered REQ_AStar_W001 on 2026-12-23. Newer versions of the four missing helpers exist there, with the same argument order. BoundedAStar also reported that its own planner returned a route through obstacles in a test on 2026-12-22, cause unknown; AStar's test case 20005 checks for exactly that, and passes.
 
 ## Finished (newest first)
+- 2026-12-24 T002 Sean on demo 7: "very clear and well done", with one change: no dotted lines. Done in demos 1, 2, 5 and 7 and one function's plot.
 - 2026-12-24 W012 (Sean, Q015 A) The four functions planned to move here were run. They agree with AStar's planner wherever there is a route; five faults were found. Design and question Q016: `Documents/Documentation_AStar_graphPlanner.md`.
 - 2026-12-24 W011 (Sean, Q015 A) The planner was tried with VGraph: the same lengths on 750 maps in concave mode, and faster. In convex mode, 27 routes went through touching obstacles. Results: `Documents/Documentation_AStar_planner.md`, section 8.
 - 2026-12-24 W010, B002 Fixed: an obstacle whose own sides cross (a bow tie) was accepted with a wrong area and mean. `fcn_AStar_definePolytopes` now refuses it and names the two sides. Kept as its test case 90001, which failed before the fix.
