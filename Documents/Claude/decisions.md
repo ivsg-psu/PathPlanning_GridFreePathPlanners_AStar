@@ -57,3 +57,8 @@ Affects: W007, W009.
 Accepted with it: some answers change where the old functions missed the cheapest route.
 This settles the design only. It does not approve BoundedAStar's move plan.
 Affects: W006, `Documents/Documentation_AStar_graphPlanner.md`.
+
+## D008 · 2026-12-24, between 14:08 and 14:22 ET · Sean Brennan
+"Yes, those two (Recommended)": Claude builds `fcn_AStar_planPath` and `fcn_AStar_generateCostGraph` in AStar now, with tests and a demo, before Sean has reviewed BoundedAStar's whole move plan.  ← Q017 A
+As the option said, the switch to VGraph (W007) stays a separate step. This supersedes the first line of D006, that the two are done together.
+Affects: W006, W007.

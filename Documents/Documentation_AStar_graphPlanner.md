@@ -1,12 +1,12 @@
 # Design: planning on a ready-made graph
 
-*What the four A\* functions in BoundedAStar do when they are run, and how they should arrive in AStar. For Sean to read beside sections 4.2 and 5 of BoundedAStar's move plan (`Documents/Documentation_BoundedAStar_functionMoves.md` in that repo). Layout from `Documentation_AStar_template.md`.*
+*How `fcn_AStar_planPath` and `fcn_AStar_generateCostGraph` work, which four functions of BoundedAStar they replace, and why. To read beside sections 4.2 and 5 of BoundedAStar's move plan (`Documents/Documentation_BoundedAStar_functionMoves.md` in that repo). Layout from `Documentation_AStar_template.md`.*
 
-**Status:** DESIGN, 2026-12-24, Claude (W012). Nothing has moved, and no function was changed.
+**Status:** BUILT, 2026-12-24, Sean Brennan (drafted with Claude). BoundedAStar still has and uses its own four functions.
 
 ## Review now
 
-- Nothing waiting: Q016 is answered (see the Change log).
+- T002 (below): play the new demo.
 
 ## 1. What it is for
 
@@ -59,21 +59,47 @@ Faults 1 to 4 have one cure: **stop only when a finish is the best point waiting
 
 **The weakest point:** the answers change where faults 3 and 4 matter. BoundedAStar's move plan asks that a move change no answer, so its comparison of old and new outputs would show differences there. Each one has to be explained as a repair. Scripts written for the phantom goal must also change, or BoundedAStar keeps that function.
 
-**What each piece needs when it comes:**
-- `fcn_AStar_planPath`: tests for no route, one finish, several finishes, uneven costs and a time coordinate; one demo, "Many routes on one map", and one with a moving obstacle if Sean wants it.
-- `fcn_AStar_generateCostGraph`: its three modes (distance with time, time only, distance only) and a test of each.
-- No libraries: the input checks and plots use MATLAB only, as in the rest of the repo.
-- BoundedAStar keeps the old names as short functions that call the new ones, as its plan says.
+**How it is called.** The inputs are the graph, the costs, the heuristic, and the numbers of the start and the finishes; the route comes back as point numbers. A point's number is its row in the caller's own list, so the list may hold anything.
 
-## 5. Plan
+**What BoundedAStar needs, to keep its old names** as short functions that call the new ones:
 
-1. Sean reviews the move plan.
-2. BoundedAStar asks AStar to receive the functions (step 3 of its plan).
-3. Claude writes them on the IVSG template, tests first, and compares old and new on the same graphs (W006), together with the switch to VGraph (W007).
+| Old | New |
+|---|---|
+| point tables with a number column (3rd in 2D, 4th in 3D) | the numbers alone: `startID`, `finishIDs` |
+| `route`, rows of the point table | `points(routeIDs,:)` |
+| cost mode `"xy spatial only"`, `"xyz or xyt"`, `"time or z only"` | `"distance"`, `"distanceAndTime"`, `"time"` |
+
+## 5. How it was checked
+
+| Check | Result (2026-12-24) | Where |
+|---|---|---|
+| Cost against MATLAB's own `distances`, on random graphs with 1 to 4 finishes: distances, uneven costs, no heuristic | 300 graphs, none different | kept: test case 20005 |
+| Cost against `fcn_AStar_planPathAroundPolytopes`, on random maps | 10 maps, all equal | kept: test case 20006 |
+| No route, a dear direct leg, the start as a finish, time as a coordinate | as worked out by hand | kept: test cases 20001 to 20004, 20007 |
+| The old cost graphs against the new, in all three modes | 900, none different | run once, not kept |
+| The old 2D and 3D planners against the new, one finish, distances | 2,000 graphs, the same cost and the same points | run once, not kept |
+| The old 3D planner against the new, three finishes | 1,000 graphs: 818 the same; on 182 the new one is cheaper, on none dearer | run once, not kept |
+
+Not checked: large graphs. The two graphs are full N x N matrices, so memory grows with the square of the number of points.
+
+## 6. Plan
+
+1. Sean plays the demo (T002).
+2. Sean publishes a release that holds the two functions.
+3. BoundedAStar moves to that release and makes its old names call the new functions (step 3 of its plan, on Sean's go).
+4. If wanted: a demo with a moving obstacle, to show time as a coordinate. It is tested, but no demo shows it.
 
 ## Tests for the user
 
-(none yet)
+**T002.** Play the new demo, "One graph, several finishes" (about 25 s), and judge: is the pace right, are the colors and the graph panel easy to read, and does the story make sense?
+```matlab
+close all; clear functions; clc
+cd('C:\Users\snb10\Desktop\GitHubRepos\IVSG\PathPlanning\GridFreePathPlanners\AStar')
+script_demo_AStar
+```
+Then choose 7 in the menu.
+- (A) All clear.
+- (B) Something to change: say which panel, and what.
 
 ## Open questions
 
@@ -85,8 +111,9 @@ Faults 1 to 4 have one cure: **stop only when a finish is the best point waiting
 
 - 2026-12-24 14:02, Claude (W012; Sean, Q015 A): first draft, from running the four functions.
 - 2026-12-24 14:07, Sean Brennan, Q016 (how should the four functions arrive in AStar?), answered (A), "merge into two": one graph planner that takes one or several finishes, with or without time, and the cost-graph maker. Not chosen: (B) the four as they are, with faults 1, 2 and 5 repaired; (C) the four unchanged. Decision D007.
+- 2026-12-24 14:22, Claude (W006; Sean, Q017 A, "Yes, those two"): built, with tests and demo 7. Sections 4 to 6 rewritten from a plan to what is there.
 
 ## Sources
 
 - The four functions in BoundedAStar's `Functions/ToAstar/`, as on 2026-12-24.
-- The runs, on Sean's PC in Claude's work folder: `scratch\claudeRun_w012.m` and `scratch\claudeRun_w012Prototype.m`.
+- The runs, on Sean's PC in Claude's work folder: `scratch\claudeRun_w012.m`, `scratch\claudeRun_w012Prototype.m` and `scratch\claudeRun_oldVersusNew.m`.

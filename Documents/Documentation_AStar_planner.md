@@ -104,8 +104,9 @@ Not checked: this repo's own test scripts with VGraph in place. Tests that name 
 
 ## 9. Plan
 
-1. Use the VGraph library for visibility, in concave mode, in place of `fcn_AStar_findVisiblePoints`, together with step 2 (W007; Sean, Q013 A).
-2. Receive the plain A* functions that now live in BoundedAStar (W006); the design is in `Documentation_AStar_graphPlanner.md`.
+1. Use the VGraph library for visibility, in concave mode, in place of `fcn_AStar_findVisiblePoints` (W007). It is a step of its own (Sean, Q017 A).
+
+Planning on a graph made beforehand is a separate function, `fcn_AStar_planPath`: see `Documentation_AStar_graphPlanner.md`.
 
 ## Tests for the user
 

@@ -1,5 +1,5 @@
 # Work queue: AStar   (updated 2026-12-24)
-Next IDs: Q018 · S001 · W015 · D008 · T002 · B003 · L002 · R001
+Next IDs: Q018 · S001 · W015 · D009 · T003 · B003 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,41 +15,40 @@ Next IDs: Q018 · S001 · W015 · D008 · T002 · B003 · L002 · R001
 - **VGraph**: another path-planning repo, the lab's home for "which points can see each other".
 
 ## Priorities
-*As of: 2026-12-24 14:07*
+*As of: 2026-12-24 14:22*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 AStar holds the plain A* functions that now live in BoundedAStar
-*Sean decided on 2026-12-23 that AStar becomes their home. The plan for which functions move is in BoundedAStar. Its first step, repairing broken calls there, is done. The table of what moves where waits for Sean's review. AStar has the template, tests and release it needed first.*
-- **Status:** Blocked
+*Sean decided on 2026-12-23 that AStar becomes their home. The two functions that replace BoundedAStar's four are built and tested on AStar's work branch, with a new demo. They are not merged or released yet, and BoundedAStar still uses its own.*
+- **Status:** Now
 - **Goal:** G1
-- **What:** Receive the functions that the approved plan assigns to AStar, with their tests, and add each new core capability to the demo menu.
+- **What:** Get Sean's judgment on the new demo, then release, so that BoundedAStar can use the new functions.
 - **Why:** One home for A* code, so other repos do not keep their own copies.
-- **How:** By the approved plan and the design in `Documents/Documentation_AStar_graphPlanner.md`, one graph planner in place of three of the four functions (Sean, 2026-12-24).
-- **Then:** Sean publishes AStar's next release, which also carries the check that refuses bow-tie obstacles. BoundedAStar then uses that release instead of its own copies.
+- **How:** Sean plays demo 7 (T002, in `Documents/Documentation_AStar_graphPlanner.md`). Claude then prepares the release, and Sean merges and publishes it.
+- **Then:** BoundedAStar moves to that release and makes its old names call the new functions, on Sean's go for step 3 of its move plan. The release also carries the check that refuses bow-tie obstacles.
 - **Next by:** Sean
-- **Next:** Answer Q017 (build now?), or review the move plan first, sections 4.2 and 5 (`Documents/Documentation_BoundedAStar_functionMoves.md` in BoundedAStar), then say go for its step 3, the A* functions.
-- **Sean's part:** Light: approve the plan, then review
-- **Duration:** not estimated until the plan is approved
-- **Can start:** when Sean approves the plan
-- **Waits on:** Sean's go (Q017), or Sean's approval of BoundedAStar's plan
-- **As of:** 2026-12-24 14:07
+- **Next:** Play demo 7 (T002).
+- **Sean's part:** Light: play one demo, then one merge and one release
+- **Duration:** Sean 5 min, Claude 10 min
+- **Can start:** now
+- **As of:** 2026-12-24 14:22
 - **ID:** W006
 
 ### #2 AStar uses VGraph to find which points can see each other
-*AStar has its own small function for this now, so that it runs with no libraries. Sean wants it to use the VGraph library instead. VGraph released the fix this waited for on 2026-12-23. Sean then chose to make the switch together with card #1, so that users see one change, not two.*
+*AStar has its own small function for this now, so that it runs with no libraries. Sean wants it to use the VGraph library instead. VGraph released the fix this waited for on 2026-12-23. Sean chose on 2026-12-24 to keep the switch a separate step from card #1.*
 - **Status:** Waiting
 - **Goal:** G2
 - **What:** Replace `fcn_AStar_findVisiblePoints` with the VGraph library.
 - **Why:** One home for this code, so a fix is made once.
 - **How:** List VGraph in `dependencies.json`, call it in concave mode from the planner and demo 2, and check that the tests still pass. A trial on 750 maps gave the same lengths, faster; some routes list more points (planner documentation, section 8). VGraph's default mode must not be used: it can go through touching obstacles.
 - **Then:** The first run of the demo installs VGraph and the libraries it lists (five others on 2026-12-23), so the README's "nothing to install" changes too.
-- **Next by:** Claude
-- **Next:** Make the switch in the same batch as card #1, on VGraph's newest release, and run the planner's tests, whose random maps cover concave, touching and overlapping obstacles.
-- **Sean's part:** Light: review
+- **Next by:** Sean
+- **Next:** Say go. Claude suggests after card #1's release, so that one more release needs no libraries.
+- **Sean's part:** Light: one go, then review
 - **Duration:** Claude 10 min, Sean 5 min
-- **Can start:** when card #1 (W006) starts
-- **Waits on:** W006
-- **As of:** 2026-12-24 14:02
+- **Can start:** after the release of card #1
+- **Waits on:** Sean's go
+- **As of:** 2026-12-24 14:22
 - **ID:** W007
 
 ### #3 VGraph knows that its default mode can let a line through an obstacle
@@ -90,11 +89,11 @@ Next IDs: Q018 · S001 · W015 · D008 · T002 · B003 · L002 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q017** (2026-12-24) May Claude build the graph planner and the cost-graph maker in AStar now, before Sean has reviewed BoundedAStar's whole move plan? BoundedAStar is not changed. (A) *Recommended.* Yes, those two only, with tests and a demo; the switch to VGraph stays a separate step. (B) Yes, and the switch to VGraph in the same batch. (C) No, the move plan is reviewed first.
+- (none)
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- (none)
+- T002: play demo 7, "One graph, several finishes" (`Documents/Documentation_AStar_graphPlanner.md`, "Tests for the user")
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*

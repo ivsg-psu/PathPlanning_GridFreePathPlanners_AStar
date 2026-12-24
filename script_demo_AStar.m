@@ -39,6 +39,11 @@
 %   %   names the two sides. It was accepted, with a wrong area and mean
 % - In script_test_fcn_AStar_planPathAroundPolytopes:
 %   % * Tests on concave, touching, overlapping and larger maps
+% - Added fcn_AStar_planPath and fcn_AStar_generateCostGraph
+%   % * Plan on a graph made beforehand, to one or several finishes, with any
+%   %   costs, time included. They replace BoundedAStar's Astar, Astar3d,
+%   %   generateCostGraph and createPhantomGoal
+% - Added script_demo_AStar_readyGraph, demo 7 in the menu
 
 % TO-DO:
 %
@@ -176,6 +181,7 @@ demoList = {
 	'script_demo_AStar_specialCases',   'Special cases: a clear line, and no way out',        'about 10 s';
 	'script_demo_AStar_equalRoutes',    'Two equal routes: which one is chosen',              'about 10 s';
 	'script_demo_AStar_heuristicHelps', 'Why the heuristic helps: fewer points to explore',   'about 25 s';
+	'script_demo_AStar_readyGraph',     'One graph, several finishes: plan again as costs change', 'about 25 s';
 	};
 
 if flagShowDemoMenu
