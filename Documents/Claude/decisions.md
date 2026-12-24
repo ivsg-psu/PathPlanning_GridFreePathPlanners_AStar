@@ -46,3 +46,8 @@ Affects: W001-W004, W007, CLAUDE.md, README.md, `style_exceptions.md` (the old n
 ## D005 · 2026-12-24 02:57 ET · Sean Brennan
 "Prepare release": AStar gets its first release now, AStar_2026_12_24, before the functions from BoundedAStar move in. Reading the local DebugTools, read only, was granted for the release check.
 Affects: W008, README.md ("Release notes"), script_demo_AStar.m.
+
+## D006 · 2026-12-24, about 03:09 ET · Sean Brennan
+- The switch to the VGraph library waits for W006, so that users see one change, not two.  ← Q013 A
+- Claude closes the planner's test gaps now, unattended.  ← Q014 A
+Affects: W007, W009.

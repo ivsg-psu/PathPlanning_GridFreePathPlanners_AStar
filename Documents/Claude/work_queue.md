@@ -1,5 +1,5 @@
 # Work queue: AStar   (updated 2026-12-24)
-Next IDs: Q013 · S001 · W009 · D006 · T002 · B002 · L001 · R001
+Next IDs: Q015 · S001 · W010 · D007 · T002 · B002 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,7 +15,7 @@ Next IDs: Q013 · S001 · W009 · D006 · T002 · B002 · L001 · R001
 - **VGraph**: another path-planning repo, the lab's home for "which points can see each other".
 
 ## Priorities
-*As of: 2026-12-24 03:07*
+*As of: 2026-12-24 03:16*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 AStar holds the plain A* functions that now live in BoundedAStar
@@ -36,20 +36,20 @@ Next IDs: Q013 · S001 · W009 · D006 · T002 · B002 · L001 · R001
 - **ID:** W006
 
 ### #2 AStar uses VGraph to find which points can see each other
-*AStar has its own small function for this now, so that it runs with no libraries. Sean wants it to use the VGraph library instead, when VGraph is ready.*
-- **Status:** Blocked
+*AStar has its own small function for this now, so that it runs with no libraries. Sean wants it to use the VGraph library instead. VGraph released the fix this waited for on 2026-12-23. Sean then chose to make the switch together with card #1, so that users see one change, not two.*
+- **Status:** Waiting
 - **Goal:** G2
 - **What:** Replace `fcn_AStar_findVisiblePoints` with the VGraph library.
 - **Why:** One home for this code, so a fix is made once.
 - **How:** List VGraph in `dependencies.json`, call it from the planner and demo 2, and check that the tests still pass. The two differ when a line only touches a corner (VGraph blocks it), so the points along a route may change, but not its length.
 - **Then:** The first run of the demo installs VGraph and the libraries it lists (five others on 2026-12-23), so the README's "nothing to install" changes too.
-- **Next by:** VGraph
-- **Next:** VGraph merges and releases its fix for start and finish blocking each other on a clear map.
-- **Sean's part:** Light: say when VGraph is ready, then review
+- **Next by:** Claude
+- **Next:** Make the switch in the same batch as card #1, on VGraph's newest release, and run the planner's tests, whose random maps cover concave, touching and overlapping obstacles.
+- **Sean's part:** Light: review
 - **Duration:** Claude 10 min, Sean 5 min
-- **Can start:** when Sean says VGraph is ready
-- **Waits on:** a VGraph release with that fix
-- **As of:** 2026-12-23 05:50
+- **Can start:** when card #1 (W006) starts
+- **Waits on:** W006
+- **As of:** 2026-12-24 03:16
 - **ID:** W007
 
 ## Waiting on the user
@@ -75,6 +75,7 @@ Next IDs: Q013 · S001 · W009 · D006 · T002 · B002 · L001 · R001
 - **W001**: BoundedAStar and VGraph answered REQ_AStar_W001 on 2026-12-23. Newer versions of the four missing helpers exist there, with the same argument order. BoundedAStar also reported that its own planner returned a route through obstacles in a test on 2026-12-22, cause unknown; AStar's test case 20005 checks for exactly that, and passes.
 
 ## Finished (newest first)
+- 2026-12-24 W009 The planner's test gaps are closed: 555 random maps with concave, touching, overlapping and many obstacles showed no error. Two test cases are kept (20008, 20009), and planning times are in the planner's documentation.
 - 2026-12-24 W008 First release published by Sean: AStar_2026_12_24, a full release on main (pull request 2, 940f355). Other repos can now install AStar.
 - 2026-12-24 T001 Sean on the six demos: "All clear". The branch is merged into main (pull request 1, 7511725). Goal G1 is reached for what the repo holds now.
 - 2026-12-23 W003 The repo follows IVSG template release v1.8, with a menu of six demos, an explanation file for each, tests for every function, and a new README. A fresh copy ran the whole menu with nothing installed (commit: see git log).

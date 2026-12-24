@@ -58,18 +58,33 @@ Any length unit works, if every input uses the same one. The demos use meters, w
 
 ## 7. How it was checked
 
-| Check | Result (2026-12-23) | Where |
+| Check | Result (2026-12-23; the last three rows 2026-12-24) | Where |
 |---|---|---|
 | Route length against MATLAB's own `shortestpath`, on a graph made by sampling with `inpolygon` | 25 random maps, all equal within 1e-9 | kept: test case 20005 |
 | No route enters an obstacle, by sampling with `inpolygon` | the same 25 maps | kept: test case 20005 |
 | Route length against the original 2018 file, with VGraph's visibility function | 200 random maps, no difference | run once, not kept |
 | Visibility against VGraph's function (its local branch, not yet released) | 353,938 answers, none different | run once, not kept |
+| Route length against `shortestpath`, on a graph made with MATLAB's `polyshape`: concave, touching, overlapping and convex obstacles, up to 36 a map and 216 corners | 555 random maps, none different; on 526 the route turns, on 19 there is none | 45 maps kept: test case 20008; larger maps: test case 20009 |
+| 100 touching obstacles: A* against Dijkstra's method, and every leg of the route clear by `polyshape` | the same length, all clear | kept: test case 20009 |
+| Three deliberate mistakes put into `fcn_AStar_findVisiblePoints`, one at a time | the planner's tests caught all three | run once, not kept |
 
-Not checked: maps much larger than the test maps (9 obstacles), and obstacles whose sides cross each other. The random maps hold only convex obstacles that do not touch; concave ones are checked by hand-made cases.
+Not checked: obstacles whose own sides cross each other (a bow tie).
+
+**How long it takes.** The middle of 5 random maps of convex obstacles, on Sean's PC in MATLAB R2025b, with start and finish on opposite sides:
+
+| Obstacles | Corners (about) | A* | Dijkstra's method |
+|---|---|---|---|
+| 9 | 40 | under 0.01 s | 0.01 s |
+| 25 | 120 | under 0.01 s | 0.05 s |
+| 49 | 220 | 0.01 s | 0.25 s |
+| 100 | 450 | 0.03 s | 1.9 s |
+| 196 | 860 | 0.13 s | 12 s |
+
+A* is this quick when the way to the finish is fairly direct. When there is no route, it must explore every point it can reach, so it takes about as long as Dijkstra's method.
 
 ## 8. Plan
 
-1. Use the VGraph library for visibility, in place of `fcn_AStar_findVisiblePoints`, when VGraph is ready (W007).
+1. Use the VGraph library for visibility, in place of `fcn_AStar_findVisiblePoints`, together with step 2 (W007; Sean, Q013 A). VGraph's releases since 2026-12-23 hold the fix this waited for.
 2. Receive the plain A* functions that now live in BoundedAStar (W006).
 
 ## Tests for the user
@@ -86,6 +101,7 @@ Not checked: maps much larger than the test maps (9 obstacles), and obstacles wh
 
 - 2026-12-23, Sean Brennan (answers Q006, Q007, Q009, Q010; decision D004): own small helper functions for now, VGraph later; the planner renamed with the old name kept; all three problems fixed; any unit, examples in meters. Built by Claude, unattended, the same morning.
 - 2026-12-24 02:56, Sean Brennan, T001 (play the six demos from the menu; judge pacing, clarity, colors, and whether each shows its idea), passed: "All clear".
+- 2026-12-24 03:16, Claude (W009, unattended; Sean, Q014 A): the test gaps of section 7 closed, with test cases 20008 and 20009. No planner error was found, so no function changed. Planning times added.
 
 ## Sources
 
