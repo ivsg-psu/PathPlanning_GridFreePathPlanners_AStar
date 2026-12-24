@@ -15,26 +15,10 @@ Next IDs: Q013 · S001 · W009 · D006 · T002 · B002 · L001 · R001
 - **VGraph**: another path-planning repo, the lab's home for "which points can see each other".
 
 ## Priorities
-*As of: 2026-12-24 03:05*
+*As of: 2026-12-24 03:07*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 Other repos can install AStar from its first release
-*The repo is ready: the release notes are in the README, and the template's release check passes. Sean publishes the release on GitHub, because Claude never does.*
-- **Status:** Now
-- **Goal:** G1
-- **What:** Merge the release branch, then publish the release AStar_2026_12_24.
-- **Why:** The lab's installer fetches only GitHub releases, so no other repo can use AStar until there is one.
-- **How:** Merge the pull request first, then GitHub's "Draft a new release" on main, with the notes Claude gave in the chat (the same text is in the README).
-- **Then:** BoundedAStar can list AStar in its dependencies when functions move here.
-- **Next by:** Sean
-- **Next:** Merge, then publish.
-- **Sean's part:** Light: one merge and one paste
-- **Duration:** Sean 5 min
-- **Can start:** now
-- **As of:** 2026-12-24 03:05
-- **ID:** W008
-
-### #2 AStar holds the plain A* functions that now live in BoundedAStar
+### #1 AStar holds the plain A* functions that now live in BoundedAStar
 *Sean decided on 2026-12-23 that AStar becomes their home. The plan for which functions move is a draft in BoundedAStar, and Sean has its first step on hold. AStar now has the template and tests it needed first.*
 - **Status:** Paused
 - **Goal:** G1
@@ -51,7 +35,7 @@ Next IDs: Q013 · S001 · W009 · D006 · T002 · B002 · L001 · R001
 - **As of:** 2026-12-24 02:56
 - **ID:** W006
 
-### #3 AStar uses VGraph to find which points can see each other
+### #2 AStar uses VGraph to find which points can see each other
 *AStar has its own small function for this now, so that it runs with no libraries. Sean wants it to use the VGraph library instead, when VGraph is ready.*
 - **Status:** Blocked
 - **Goal:** G2
@@ -91,6 +75,7 @@ Next IDs: Q013 · S001 · W009 · D006 · T002 · B002 · L001 · R001
 - **W001**: BoundedAStar and VGraph answered REQ_AStar_W001 on 2026-12-23. Newer versions of the four missing helpers exist there, with the same argument order. BoundedAStar also reported that its own planner returned a route through obstacles in a test on 2026-12-22, cause unknown; AStar's test case 20005 checks for exactly that, and passes.
 
 ## Finished (newest first)
+- 2026-12-24 W008 First release published by Sean: AStar_2026_12_24, a full release on main (pull request 2, 940f355). Other repos can now install AStar.
 - 2026-12-24 T001 Sean on the six demos: "All clear". The branch is merged into main (pull request 1, 7511725). Goal G1 is reached for what the repo holds now.
 - 2026-12-23 W003 The repo follows IVSG template release v1.8, with a menu of six demos, an explanation file for each, tests for every function, and a new README. A fresh copy ran the whole menu with nothing installed (commit: see git log).
 - 2026-12-23 W004 The planner's header lists all seven obstacle fields (in `fcn_AStar_definePolytopes`), has an example, and states the point-numbering rule, which the code now also checks.
