@@ -11,6 +11,7 @@
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Each section now makes its own inputs: MATLAB's test runner, which the
 %   % release check uses, runs every section on its own
+% - Added BUG case 90001: obstacles whose own sides cross (B002)
 
 % TO-DO:
 %
@@ -322,8 +323,64 @@ fprintf(1,'Average time per call (ms): normal %.3f, checks off by environment va
 
 % close all;
 
-%% BUG
-% (none yet)
+%% BUG case: An obstacle whose own sides cross was accepted, with a wrong area
+% (B002) A bow tie of 10 square units was given an area of 6 and a mean at
+% one of its ends. A symmetric one was refused, but as "on one line".
+figNum = 90001;
+titleString = sprintf('BUG case: An obstacle whose own sides cross');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+figure(figNum); close(figNum);
+
+starAngles = 90 + 144*(0:4)'; % a five-pointed star, drawn without lifting the pen
+crossingShapes = {
+    [0 0; 6 4; 6 0; 0 2];                 % an uneven bow tie
+    [0 0; 2 2; 2 0; 0 2];                 % a symmetric bow tie: its two halves cancel
+    [cosd(starAngles) sind(starAngles)];  % the star
+    [0 0; 6 4; 6 0; 0 2] + [1e6 -2e6]};   % far from the origin
+for ith_shape = 1:numel(crossingShapes)
+    flag_errored = false;
+    try
+        fcn_AStar_definePolytopes(crossingShapes(ith_shape), FigNum=[]);
+    catch ME
+        flag_errored = true;
+        assert(strcmp(ME.identifier,'AStar:definePolytopes:sidesCross'), 'shape %.0f: error ID %s', ith_shape, ME.identifier);
+    end
+    assert(flag_errored, 'shape %.0f did not error', ith_shape);
+end
+
+% The message names the obstacle and the two sides
+try
+    fcn_AStar_definePolytopes({[0 0; 1 0; 0 1], [0 0; 6 4; 6 0; 0 2]}, FigNum=[]);
+catch ME
+    assert(contains(ME.message,'Obstacle 2') && contains(ME.message,'sides 1 and 3'));
+end
+
+% Shapes whose sides only touch are still accepted, with the right area
+touchingShapes = {
+    [0 0; 4 0; 4 4; 2 4; 2 0; 2 4; 0 4],                         16;  % a slit across a square
+    [0 0; 6 0; 6 6; 0 6; 0 0; 2 2; 2 4; 4 4; 4 2; 2 2],          32;  % a ring, joined by a side used twice
+    [0 0; 2 0; 1 1; 2 2; 0 2; 1 1],                               2;  % two halves that share a corner
+    [0 0; 0 0; 1 0; 2 0; 2 2; 0 2],                               4}; % a corner twice, and one in mid-side
+for ith_shape = 1:size(touchingShapes,1)
+    polytopes = fcn_AStar_definePolytopes(touchingShapes(ith_shape,1), FigNum=[]);
+    assert(abs(polytopes.area-touchingShapes{ith_shape,2})<1e-12, 'shape %.0f: area %.4f', ith_shape, polytopes.area);
+end
+
+% Random shapes whose sides cannot cross, since their corners go once
+% around a middle point: none may be refused. Each has an extra corner in
+% the middle of a side, where rounding could look like a crossing.
+rng(2);
+for ith_shape = 1:300
+    numCorners = randi([5 25]);
+    angles = 2*pi*((1:numCorners)' + 0.8*rand(numCorners,1))/numCorners; % gaps of less than half a turn
+    corners = (0.05+rand(numCorners,1)).*[cos(angles) sin(angles)]*10^(6*rand-3);
+    corners = [corners(1,:); mean(corners(1:2,:),1); corners(2:end,:)];
+    fcn_AStar_definePolytopes({corners + randn(1,2)*1000*max(abs(corners(:)))}, FigNum=[]);
+end
+
+% Make sure plot did NOT open up
+figHandles = get(groot, 'Children');
+assert(~any(figHandles==figNum));
 
 %% Fail conditions
 if 1==0

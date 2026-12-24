@@ -1,5 +1,5 @@
 # Work queue: AStar   (updated 2026-12-24)
-Next IDs: Q015 · S001 · W010 · D007 · T002 · B002 · L001 · R001
+Next IDs: Q015 · S001 · W011 · D007 · T002 · B003 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,11 +15,11 @@ Next IDs: Q015 · S001 · W010 · D007 · T002 · B002 · L001 · R001
 - **VGraph**: another path-planning repo, the lab's home for "which points can see each other".
 
 ## Priorities
-*As of: 2026-12-24 03:16*
+*As of: 2026-12-24 13:52*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 AStar holds the plain A* functions that now live in BoundedAStar
-*Sean decided on 2026-12-23 that AStar becomes their home. The plan for which functions move is a draft in BoundedAStar, and Sean has its first step on hold. AStar now has the template and tests it needed first.*
+*Sean decided on 2026-12-23 that AStar becomes their home. The plan for which functions move is in BoundedAStar. Its first step, repairing broken calls there, is done. The table of what moves where waits for Sean's review. AStar has the template, tests and release it needed first.*
 - **Status:** Paused
 - **Goal:** G1
 - **What:** Receive the functions that the approved plan assigns to AStar, with their tests, and add each new core capability to the demo menu.
@@ -27,12 +27,12 @@ Next IDs: Q015 · S001 · W010 · D007 · T002 · B002 · L001 · R001
 - **How:** By the approved plan. The name `fcn_AStar_planPath` is free for the one that searches a ready-made graph.
 - **Then:** BoundedAStar uses AStar's release instead of its own copies.
 - **Next by:** Sean
-- **Next:** Approve the move plan and take its first step off hold.
+- **Next:** Review the move plan, sections 4.2 and 5 (`Documents/Documentation_BoundedAStar_functionMoves.md` in BoundedAStar), then say go for its step 3, the A* functions.
 - **Sean's part:** Light: approve the plan, then review
 - **Duration:** not estimated until the plan is approved
 - **Can start:** when Sean approves the plan
 - **Waits on:** Sean's approval of BoundedAStar's plan
-- **As of:** 2026-12-24 02:56
+- **As of:** 2026-12-24 13:52
 - **ID:** W006
 
 ### #2 AStar uses VGraph to find which points can see each other
@@ -68,13 +68,14 @@ Next IDs: Q015 · S001 · W010 · D007 · T002 · B002 · L001 · R001
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
-- (none)
+- L001 (Sean, 2026-12-24 13:46) "Do not send merge requests unless one of the following conditions applies. Either it's been a day since a merge has occurred, or there's about to be a release, or there's a significant number of commits that are pending, where significant is at least 6, but generally more than 10." → proposed layer: skill (git-workflow §1, "Merge or just commit?"). In force in this repo now.
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
 - **W001**: BoundedAStar and VGraph answered REQ_AStar_W001 on 2026-12-23. Newer versions of the four missing helpers exist there, with the same argument order. BoundedAStar also reported that its own planner returned a route through obstacles in a test on 2026-12-22, cause unknown; AStar's test case 20005 checks for exactly that, and passes.
 
 ## Finished (newest first)
+- 2026-12-24 W010, B002 Fixed: an obstacle whose own sides cross (a bow tie) was accepted with a wrong area and mean. `fcn_AStar_definePolytopes` now refuses it and names the two sides. Kept as its test case 90001, which failed before the fix.
 - 2026-12-24 W009 The planner's test gaps are closed: 555 random maps with concave, touching, overlapping and many obstacles showed no error. Two test cases are kept (20008, 20009), and planning times are in the planner's documentation.
 - 2026-12-24 W008 First release published by Sean: AStar_2026_12_24, a full release on main (pull request 2, 940f355). Other repos can now install AStar.
 - 2026-12-24 T001 Sean on the six demos: "All clear". The branch is merged into main (pull request 1, 7511725). Goal G1 is reached for what the repo holds now.

@@ -139,7 +139,7 @@ Here `cost` is 14, and the first two columns of `route` are the points (0,0), (4
 
 #### fcn_AStar_definePolytopes
 
-Makes the obstacle structure ("polytopes") from a list of the corners of each obstacle.
+Makes the obstacle structure ("polytopes") from a list of the corners of each obstacle. An obstacle's own sides may touch but not cross.
 
 #### fcn_AStar_makePointsTable
 

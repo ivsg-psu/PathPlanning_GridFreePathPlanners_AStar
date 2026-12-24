@@ -31,6 +31,14 @@
 % - First release, on IVSG template release v1.8: the 2018 planner corrected
 %   % and renamed, with six demos and tests; see README.md, "Release notes",
 %   % release AStar_2026_12_24
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% (new release, in progress)
+% - In fcn_AStar_definePolytopes:
+%   % * An obstacle whose own sides cross (a bow tie) is now an error that
+%   %   names the two sides. It was accepted, with a wrong area and mean
+% - In script_test_fcn_AStar_planPathAroundPolytopes:
+%   % * Tests on concave, touching, overlapping and larger maps
 
 % TO-DO:
 %

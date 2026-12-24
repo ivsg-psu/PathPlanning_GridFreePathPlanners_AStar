@@ -15,8 +15,9 @@ function polytopes = fcn_AStar_definePolytopes(verticesByObstacle, options)
 %      verticesByObstacle: a cell array with one cell per obstacle. Each
 %      cell holds an M x 2 matrix of the obstacle's corners, one [x y] row
 %      per corner, in order around it (either way around), with M of at
-%      least 3. The first corner may be repeated at the end, or not. Any
-%      length unit works, if every input uses the same one.
+%      least 3. The first corner may be repeated at the end, or not. The
+%      sides may touch each other but not cross (no bow ties). Any length
+%      unit works, if every input uses the same one.
 %
 %     (OPTIONAL INPUTS, given as Name=Value pairs)
 %
@@ -59,6 +60,11 @@ function polytopes = fcn_AStar_definePolytopes(verticesByObstacle, options)
 % - wrote the code. The fields are the ones the 2018 planner's header
 %   % lists, and max_radius, which that header left out (VGraph and
 %   % BoundedAStar use the same seven)
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Fixed B002: an obstacle whose own sides cross (a bow tie) is now an
+%   % error. It was accepted with a wrong area and mean, and a route could
+%   % not turn where the sides cross, since that is not a corner
 
 % TO-DO:
 %
@@ -136,6 +142,13 @@ if 0==flag_max_speed
             if size(unique(theseVertices,'rows'),1)<3
                 error('AStar:definePolytopes:badVertices', ...
                     'Obstacle %.0f needs at least 3 different corners.', ith_polytope);
+            end
+            sidesThatCross = fcn_INTERNAL_findCrossingSides(theseVertices);
+            if ~isempty(sidesThatCross)
+                error('AStar:definePolytopes:sidesCross', ...
+                    ['Obstacle %.0f crosses itself: its sides %.0f and %.0f cross (side i goes from corner i to the next corner). ' ...
+                    'List the corners in order around the obstacle, or split it into two obstacles.'], ...
+                    ith_polytope, sidesThatCross(1), sidesThatCross(2));
             end
             if polyarea(theseVertices(:,1),theseVertices(:,2)) <= 0
                 error('AStar:definePolytopes:badVertices', ...
@@ -242,6 +255,44 @@ end % Ends main function
 %
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% fcn_INTERNAL_findCrossingSides
+function sidesThatCross = fcn_INTERNAL_findCrossingSides(corners)
+% The numbers [i j] of the first two sides that cross each other, or [] if
+% none do. Sides that only touch, share a corner, or lie along each other
+% do not count.
+%
+% Side i starts at corner i and ends at the next one. Where two sides meet
+% is a fraction along each of them; they cross if both fractions are
+% between 0 and 1. The matrices hold every pair: side i in the rows, side j
+% in the columns.
+sidesThatCross = [];
+x = corners(:,1) - corners(1,1); % measured from the first corner, so that
+y = corners(:,2) - corners(1,2); % an obstacle far away loses no accuracy
+nextX = x([2:end 1]);
+nextY = y([2:end 1]);
+sideX = nextX - x;
+sideY = nextY - y;
+gapX = x' - x; % from the start of side i to the start of side j
+gapY = y' - y;
+denominator = sideX.*sideY' - sideY.*sideX';
+alongI = (gapX.*sideY' - gapY.*sideX')./denominator;
+alongJ = (gapX.*sideY  - gapY.*sideX )./denominator;
+
+% Fractions this close to 0 or 1 count as touching, and sides this close to
+% parallel as never meeting
+tolerance = 1e-9;
+sideLength = sqrt(sideX.^2 + sideY.^2);
+isParallel = abs(denominator) <= tolerance*(sideLength.*sideLength');
+isSharingCorner = (x==x' & y==y') | (x==nextX' & y==nextY') | (nextX==x' & nextY==y') | (nextX==nextX' & nextY==nextY');
+isCrossing = ~isParallel & ~isSharingCorner & ...
+    alongI>tolerance & alongI<1-tolerance & alongJ>tolerance & alongJ<1-tolerance;
+
+[sideI, sideJ] = find(isCrossing,1);
+if ~isempty(sideI)
+    sidesThatCross = sort([sideI sideJ]);
+end
+end % Ends fcn_INTERNAL_findCrossingSides
 
 %% fcn_INTERNAL_calculateCentroid
 function [centroidXY, area] = fcn_INTERNAL_calculateCentroid(closedCorners)

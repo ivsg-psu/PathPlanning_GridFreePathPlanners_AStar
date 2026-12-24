@@ -38,7 +38,7 @@ The straight line is never longer than the real way, so an estimate is never too
 
 - A line is blocked only if part of it is **inside** an obstacle.
 - Touching a corner, or running along a side, is clear. So two obstacles that only touch leave a gap of zero width that a route can use. Let walls overlap to close it.
-- Obstacles may be concave (have corners that point inward), and may overlap.
+- Obstacles may be concave (have corners that point inward), and may overlap. An obstacle's own sides may touch but not cross: the point where they cross is not a corner, so no route could turn there.
 - A start or finish inside an obstacle has no route.
 - The route touches the obstacles. The planner knows nothing about the size of a vehicle: make the obstacles bigger first if it must keep a distance.
 
@@ -58,7 +58,7 @@ Any length unit works, if every input uses the same one. The demos use meters, w
 
 ## 7. How it was checked
 
-| Check | Result (2026-12-23; the last three rows 2026-12-24) | Where |
+| Check | Result (2026-12-23; the last four rows 2026-12-24) | Where |
 |---|---|---|
 | Route length against MATLAB's own `shortestpath`, on a graph made by sampling with `inpolygon` | 25 random maps, all equal within 1e-9 | kept: test case 20005 |
 | No route enters an obstacle, by sampling with `inpolygon` | the same 25 maps | kept: test case 20005 |
@@ -67,8 +67,9 @@ Any length unit works, if every input uses the same one. The demos use meters, w
 | Route length against `shortestpath`, on a graph made with MATLAB's `polyshape`: concave, touching, overlapping and convex obstacles, up to 36 a map and 216 corners | 555 random maps, none different; on 526 the route turns, on 19 there is none | 45 maps kept: test case 20008; larger maps: test case 20009 |
 | 100 touching obstacles: A* against Dijkstra's method, and every leg of the route clear by `polyshape` | the same length, all clear | kept: test case 20009 |
 | Three deliberate mistakes put into `fcn_AStar_findVisiblePoints`, one at a time | the planner's tests caught all three | run once, not kept |
+| Obstacles whose own sides cross (a bow tie, a five-pointed star) | refused, with the two sides named (B002); shapes that only touch themselves, and 300 random shapes that do not cross, are accepted | kept: test case 90001 of `fcn_AStar_definePolytopes` |
 
-Not checked: obstacles whose own sides cross each other (a bow tie).
+Not checked: an obstacle whose outline crosses itself exactly at one of its own corners. It is accepted, and its area and mean may be wrong. The planner uses neither, and a route can turn at that corner.
 
 **How long it takes.** The middle of 5 random maps of convex obstacles, on Sean's PC in MATLAB R2025b, with start and finish on opposite sides:
 
@@ -102,6 +103,7 @@ A* is this quick when the way to the finish is fairly direct. When there is no r
 - 2026-12-23, Sean Brennan (answers Q006, Q007, Q009, Q010; decision D004): own small helper functions for now, VGraph later; the planner renamed with the old name kept; all three problems fixed; any unit, examples in meters. Built by Claude, unattended, the same morning.
 - 2026-12-24 02:56, Sean Brennan, T001 (play the six demos from the menu; judge pacing, clarity, colors, and whether each shows its idea), passed: "All clear".
 - 2026-12-24 03:16, Claude (W009, unattended; Sean, Q014 A): the test gaps of section 7 closed, with test cases 20008 and 20009. No planner error was found, so no function changed. Planning times added.
+- 2026-12-24 13:52, Claude (W010): the last gap of section 7, obstacles whose own sides cross, was a fault (B002): a bow tie of area 10 was accepted with area 6. `fcn_AStar_definePolytopes` now refuses such an obstacle.
 
 ## Sources
 
