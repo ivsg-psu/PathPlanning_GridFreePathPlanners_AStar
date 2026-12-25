@@ -235,7 +235,7 @@ function demoFigure = fcn_AStar_demoPanels(panels, options)
 %   % faster buttons, and tiles (VertexSkeleton W024, W025)
 %
 % 2026_12_16 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - copied into Templates as fcn_Templates_demoPanels, so every IVSG
+% - copied into Templates as fcn_AStar_demoPanels, so every IVSG
 %   % repo's demos can use it (VertexSkeleton's request W026; Templates
 %   % W034, D023)
 % - a Close button, and the q and Escape keys, close the figure and end
@@ -339,9 +339,23 @@ function demoFigure = fcn_AStar_demoPanels(panels, options)
 % - Closing the figure while a step is being drawn ends the demo quietly,
 %   % where the drawing would have stopped with an error
 %
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - A color bar no longer makes the plot narrower at every step: each step
+%   % starts from the plot box the layout set, not from the axes as the last
+%   % step left them (PlotRoad's request W040; Templates W051)
+% - Resizing the figure while a color bar is shown keeps room for the bar:
+%   % the step is drawn again (before, the bar's label was cut off)
+% - In a figure less than 720 pixels tall, the plot box ends a little lower,
+%   % so a step's own title no longer reaches into the narration (Dijkstra's
+%   % request W008; Templates W055, Sean's Q083 A)
+%
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Copied into AStar from IVSG template release v1.8, with only the names
 %   % changed. W, D and Q numbers above are other repos' numbers
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Copied again, from IVSG template release v1.10, with only the names
+%   % changed (AStar W015)
 
 % TO-DO:
 %
@@ -562,6 +576,10 @@ setappdata(demoFigure, 'demoPanelsState', state);
 setappdata(demoFigure, 'demoPanelsRedraw', @() fcn_INTERNAL_redraw(demoFigure));
 set(demoFigure, 'WindowKeyPressFcn', @(figureHandle, keyEvent) fcn_INTERNAL_keyPressed(figureHandle, keyEvent));
 set(demoFigure, 'SizeChangedFcn', @(figureHandle, ~) fcn_INTERNAL_layout(figureHandle));
+% The plot box every step starts from. fcn_INTERNAL_layout changes it when it
+% places the plot; in a figure too short for that, this first one stays. (Set
+% at every start: a reused figure still holds the last demo's.)
+setappdata(demoFigure, 'demoPanelsPlotBox', get(demoAxes, 'InnerPosition'));
 fcn_INTERNAL_layout(demoFigure);
 
 fcn_INTERNAL_render(demoFigure);
@@ -850,10 +868,22 @@ set(findobj(demoFigure, 'Tag', 'demoPanels_close'), 'Position', [figureWidth-56 
 % centered rows (fcn_INTERNAL_placeLegend), then the strip.
 legendBandHeight = 48;
 axesBottom = (stripHeight + 2 + legendBandHeight + 46)/figureHeight;
-axesTop = 0.77; % the narration ends at 0.80: room for a step's own title
+% Above the box: the narration ends at 0.80, and a step's own title needs
+% about 20 pixels under it. In a figure 720 pixels tall or more, 0.77
+% leaves that; in a shorter one the box ends lower, to keep the same 21.6
+% pixels (0.03 of 720)
+axesTop = min(0.77, 0.80 - 21.6/figureHeight);
 if ~isempty(state) && axesBottom < axesTop - 0.05
-    set(state.Axes, 'Units', 'normalized', 'PositionConstraint', 'innerposition', ...
-        'InnerPosition', [0.10 axesBottom 0.80 axesTop-axesBottom]);
+    plotBox = [0.10 axesBottom 0.80 axesTop-axesBottom];
+    setappdata(demoFigure, 'demoPanelsPlotBox', plotBox); % each step starts from it (fcn_INTERNAL_render)
+    % With a color bar shown (the reader has resized the figure), the axes
+    % are not placed here but by drawing the step again, below: placed while
+    % they hold a color bar, they take the whole box from then on, and the
+    % bar's label is cut off at the figure's edge
+    flagHasColorbar = ~isempty(findall(demoFigure, 'Type', 'colorbar'));
+    if ~flagHasColorbar
+        set(state.Axes, 'Units', 'normalized', 'PositionConstraint', 'innerposition', 'InnerPosition', plotBox);
+    end
     % The zoom controls, if any panel has them: inside the plot box's top
     % right corner
     zoomRight = 0.90*figureWidth - 6;
@@ -863,6 +893,9 @@ if ~isempty(state) && axesBottom < axesTop - 0.05
     set(findobj(demoFigure, 'Tag', 'demoPanels_zoomOut'), 'Position', [zoomRight-90 zoomBottom 22 22]);
     fcn_INTERNAL_placeLegend(demoFigure);
     fcn_INTERNAL_drawProgress(demoFigure); % its marker box is sized in pixels
+    if flagHasColorbar
+        fcn_INTERNAL_redraw(demoFigure);
+    end
 end
 end % Ends fcn_INTERNAL_layout
 
@@ -1500,10 +1533,13 @@ if flagNewPanel
 end
 % The main axes as new: empty, shown, with MATLAB's default look, so that
 % nothing another step set (limits, scales, ticks, labels, colours) is left
-% over (VDClass W112). A reset keeps the plot box where it is.
+% over (VDClass W112). The plot box is the one kept by the layout, never
+% read back from the axes: a color bar makes the axes narrower, and they stay
+% so when it goes, so the plot would shrink at every step (PlotRoad W040;
+% test case 90005).
 legend(demoAxes, 'off');
 colorbar(demoAxes, 'off');
-plotBox = get(demoAxes, 'InnerPosition');
+plotBox = getappdata(demoFigure, 'demoPanelsPlotBox');
 cla(demoAxes, 'reset');
 set(demoAxes, 'Units', 'normalized', 'PositionConstraint', 'innerposition', 'InnerPosition', plotBox);
 hold(demoAxes, 'on');

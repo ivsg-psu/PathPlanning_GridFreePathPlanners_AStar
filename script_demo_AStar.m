@@ -9,7 +9,7 @@
 % sbrennan@psu.edu
 %
 % IVSG template: main demo v1.9 (2026-12-23)
-% IVSG template release: v1.8 (2026-12-23)
+% IVSG template release: v1.10 (2026-12-24)
 %
 % The purpose of the code is to find the shortest route from a start point
 % to a finish point around polygon obstacles, with the A* (A-star)
@@ -39,6 +39,12 @@
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Demo 8, planning with time, and visibility from the VGraph library; see
 %   % README.md, "Release notes", release AStar_2026_12_24c
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% (new release, in progress)
+% - Updated to IVSG template release v1.10: a newer fcn_AStar_demoPanels and
+%   % its test script, whose timed test (20017) no longer fails just because
+%   % the computer is busy
 
 % TO-DO:
 %

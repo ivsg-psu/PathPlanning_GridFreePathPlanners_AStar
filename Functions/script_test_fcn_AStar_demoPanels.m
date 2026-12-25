@@ -58,9 +58,23 @@
 %   % only timing them, which could fail the case with nothing wrong
 %   % (Templates B001, W050)
 %
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - BUG case 90005: a color bar does not make the plot narrower at every
+%   % step (PlotRoad's request W040; Templates W051)
+% - TEST 20017: on a busy computer, or in a new MATLAB, plays again with
+%   % longer steps before saying a step had too few frames (AStar's request
+%   % W015, Greedy's request W007; Templates W054)
+% - TEST 20018: uses a demo's own figure size, not this computer's default,
+%   % which may be too short for the title check, and checks the title's
+%   % room in shorter figures too (Dijkstra's request W008; Templates W055)
+%
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Copied into AStar from IVSG template release v1.8, with only the names
 %   % changed. W, D and Q numbers above are other repos' numbers
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Copied again, from IVSG template release v1.10, with only the names
+%   % changed (AStar W015)
 
 % TO-DO:
 %
@@ -719,26 +733,35 @@ figNum = 20017;
 titleString = sprintf('TEST case: Frames by the clock fill each step of a panel with a FrameFcn');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 
-drawCounter = containers.Map('KeyType','char','ValueType','double');
-frameLog = containers.Map('KeyType','char','ValueType','any');
-frameLog('frames') = zeros(0,2);   % one row per frame: [stepIndex fraction]
-panels = fcn_INTERNAL_threePanels(drawCounter);
-panels(2).Seconds = 0.3;
-panels(2).FrameFcn = @(axesHandle, stepIndex, fraction) fcn_INTERNAL_recordFrame(frameLog, stepIndex, fraction);
-% Played at 1x from panel 2 (4 steps of 0.3 s), then panel 3 (no FrameFcn)
-demoFigure = fcn_AStar_demoPanels(panels, StartPanel=2, PlaySpeed=1, WaitAtEnd=false, FigNum=figNum);
-frames = frameLog('frames');
+% Played at 1x from panel 2 (4 steps), then panel 3 (no FrameFcn). How many
+% frames fit in a step depends on how fast the computer draws just then: in
+% a new MATLAB, or beside other work, a 0.3 s step may have time for only
+% one. So if a step gets fewer than 3 frames, the steps are made twice as
+% long and played again. A player that draws no frames between the steps,
+% or stops after one or two, gets too few at every length, and fails.
+% Step 1 is not counted: the first drawing of a new figure may take the
+% whole step's time, and drawing time counts toward the step
+leastFrames = 3;
+for stepSeconds = [0.3 0.6 1.2 2.4 4.8]
+    drawCounter = containers.Map('KeyType','char','ValueType','double');
+    frameLog = containers.Map('KeyType','char','ValueType','any');
+    frameLog('frames') = zeros(0,2);   % one row per frame: [stepIndex fraction]
+    panels = fcn_INTERNAL_threePanels(drawCounter);
+    panels(2).Seconds = stepSeconds;
+    panels(2).FrameFcn = @(axesHandle, stepIndex, fraction) fcn_INTERNAL_recordFrame(frameLog, stepIndex, fraction);
+    demoFigure = fcn_AStar_demoPanels(panels, StartPanel=2, PlaySpeed=1, WaitAtEnd=false, FigNum=figNum);
+    frames = frameLog('frames');
+    framesPerStep = arrayfun(@(k) sum(frames(:,1)==k), 1:4);
+    fprintf(1,'   frames per step of panel 2, at %.1f s per step: %s\n', stepSeconds, mat2str(framesPerStep));
+    if all(framesPerStep(2:4) >= leastFrames)
+        break
+    end
+end
+assert(all(framesPerStep(2:4) >= leastFrames), 'a step had fewer than %.0f frames, even at %.1f s per step', leastFrames, stepSeconds);
 state = getappdata(demoFigure, 'demoPanelsState');
 assert(state.FrameCount==size(frames,1), 'FrameCount does not match the frames drawn');
-fprintf(1,'   frames per step of panel 2: %s\n', mat2str(arrayfun(@(k) sum(frames(:,1)==k), 1:4)));
 for ith_step = 1:4
     stepFractions = frames(frames(:,1)==ith_step, 2);
-    % Several frames in each 0.3 s step (hidden frames draw quickly). Not
-    % checked for step 1: the first drawing of a new figure may take the
-    % whole step's time, and drawing time counts toward the step
-    if ith_step>1
-        assert(numel(stepFractions)>=3, 'step %.0f had only %.0f frames', ith_step, numel(stepFractions));
-    end
     % Fractions between 0 and 1, and growing with the clock
     assert(all(stepFractions>0 & stepFractions<1), 'a fraction was outside 0 to 1');
     assert(all(diff(stepFractions)>0), 'the fractions did not grow with the clock');
@@ -780,19 +803,15 @@ fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 panels = struct('Lines', {{'A changed look'}, {'A plain line'}}, 'Nsteps', {1, 1}, 'Seconds', {0.5, 0.5}, ...
     'DrawFcn', {@(axesHandle, stepIndex) fcn_INTERNAL_drawChangedLook(axesHandle), ...
     @(axesHandle, stepIndex) fcn_INTERNAL_drawWithLegend(axesHandle, false)});
-demoFigure = fcn_AStar_demoPanels(panels, AutoPlay=false, WaitAtEnd=false, FigNum=figNum);
+% By FigureTag, not by number: the figure then opens at a demo's own size.
+% (One made by number has this computer's default size; in a short one, the
+% title has less room under the narration, and the check below fails.)
+demoFigure = fcn_AStar_demoPanels(panels, AutoPlay=false, WaitAtEnd=false, FigureTag='test_demoPanels_cleanPlot');
 mainAxes = getappdata(demoFigure, 'demoPanelsState').Axes;
 plotBox = get(mainAxes, 'InnerPosition');
 assert(strcmp(get(get(mainAxes,'Title'),'String'), 'A title of its own'), 'the step''s own title was erased');
 % The title sits below the narration's box
-drawnow;
-titleHandle = get(mainAxes, 'Title');
-set(titleHandle, 'Units', 'pixels');
-axesPixels = getpixelposition(mainAxes);
-titleTop = axesPixels(2) + titleHandle.Extent(2) + titleHandle.Extent(4);
-narrationPosition = get(findall(demoFigure,'Tag','demoPanels_narration'), 'Position');
-figurePixels = getpixelposition(demoFigure);
-assert(titleTop <= narrationPosition(2)*figurePixels(4) + 2, 'the title reaches into the narration');
+assert(fcn_INTERNAL_titleRoom(demoFigure) >= -2, 'the title reaches into the narration');
 % The next panel: none of it is left, and the plot box has not moved
 fcn_INTERNAL_press(demoFigure, 'demoPanels_nextPanel');
 assert(strcmp(get(mainAxes,'YScale'),'linear') && strcmp(get(mainAxes,'YDir'),'normal'));
@@ -803,6 +822,18 @@ assert(max(abs(get(mainAxes,'InnerPosition') - plotBox)) < 1E-9, 'the plot box m
 
 % Make sure plot opened up
 assert(~isempty(findobj(demoFigure,'Type','axes')));
+close(demoFigure);
+
+% In figures shorter than a demo's own, the title has room too
+for figureHeight = [600 500 423]
+    demoFigure = figure(figNum);
+    set(demoFigure, 'Position', [100 100 703 figureHeight]);
+    fcn_AStar_demoPanels(panels, AutoPlay=false, WaitAtEnd=false, FigNum=figNum);
+    titleRoom = fcn_INTERNAL_titleRoom(demoFigure);
+    fprintf(1,'   figure %.0f pixels tall: %.1f pixels between the title and the narration\n', demoFigure.Position(4), titleRoom);
+    assert(titleRoom >= 0, 'the title reaches into the narration in a short figure');
+    close(demoFigure);
+end
 
 %% TEST case: A legend with four rows stays clear of the x label
 figNum = 20019;
@@ -1175,6 +1206,62 @@ fprintf(1,'   one step: %.0f ms early, %.0f ms late\n', 1000*earlyStep, 1000*lat
 assert(lateStep < 4*earlyStep, 'steps get slower as the animation goes on');
 close(demoFigure);
 
+%% BUG case: A color bar does not make the plot narrower at every step
+% A color bar makes the plot narrower to fit beside it. The next step used
+% to start from that narrower plot, so the plot shrank at every step until
+% almost nothing was left (PlotRoad's request W040).
+figNum = 90005;
+titleString = sprintf('BUG case: A color bar does not make the plot narrower at every step');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+% Panel 1 has a color bar at each of its 6 steps; panel 2 has none
+numSteps = 6;
+panels = struct('Lines', {{'With a color bar'}, {'Without a color bar'}}, 'Nsteps', {numSteps, 1}, 'Seconds', 0.1, ...
+    'DrawFcn', {@(axesHandle, stepIndex) fcn_INTERNAL_drawWithColorbar(axesHandle, true), ...
+    @(axesHandle, stepIndex) fcn_INTERNAL_drawWithColorbar(axesHandle, false)});
+
+% First in a figure too short for the plot to be placed between the text and
+% the controls (300 pixels), then at the usual height. Each is a new figure:
+% resizing one with a color bar in it lays the plot out again, at a moment
+% the test cannot choose
+set(figure(figNum), 'Position', [100 100 760 300]);
+drawnow; pause(0.5); % the new size is settled before the demo opens
+demoFigure = fcn_AStar_demoPanels(panels, AutoPlay=false, WaitAtEnd=false, FigNum=figNum);
+plotWidths = fcn_INTERNAL_widthsOfSteps(demoFigure, numSteps);
+fprintf(1,'   short figure, plot width at each step: %s\n', sprintf('%.3f ', plotWidths));
+flagShortKept = max(abs(plotWidths - plotWidths(1))) < 1E-6;
+
+close(demoFigure);
+set(figure(figNum), 'Position', [100 100 760 720]);
+drawnow; pause(0.5);
+demoFigure = fcn_AStar_demoPanels(panels, AutoPlay=false, WaitAtEnd=false, FigNum=figNum);
+state = getappdata(demoFigure, 'demoPanelsState');
+plotWidths = fcn_INTERNAL_widthsOfSteps(demoFigure, numSteps);
+fprintf(1,'   usual figure, plot width at each step: %s\n', sprintf('%.3f ', plotWidths));
+assert(max(abs(plotWidths - plotWidths(1))) < 1E-6, 'the plot changes width from step to step');
+assert(flagShortKept, 'in a short figure, the plot changes width from step to step');
+assert(plotWidths(1) < 0.8 - 1E-6, 'the color bar took no room, so this case tests nothing');
+
+% The next panel, without a color bar, gets the whole plot box back
+fcn_INTERNAL_press(demoFigure, 'demoPanels_nextStep');
+assert(isequal(fcn_INTERNAL_where(demoFigure), [2 1]));
+plotBox = get(state.Axes, 'InnerPosition');
+assert(abs(plotBox(3) - 0.8) < 1E-6, 'the plot did not get its full width back');
+
+% The reader widens the figure while a color bar is shown: the plot still
+% leaves room for the bar, at once and at the next step (before, the plot
+% took its full width, and the bar's label was cut off at the figure's edge)
+fcn_INTERNAL_press(demoFigure, 'demoPanels_previousStep');
+set(demoFigure, 'Position', [100 100 900 720]);
+drawnow; pause(0.5);
+plotBox = get(state.Axes, 'InnerPosition');
+widthResized = plotBox(3);
+fcn_INTERNAL_press(demoFigure, 'demoPanels_previousStep');
+plotBox = get(state.Axes, 'InnerPosition');
+fprintf(1,'   after a resize: %.3f, and at the next step drawn: %.3f\n', widthResized, plotBox(3));
+assert(widthResized < 0.77 && plotBox(3) < 0.77, 'after a resize, the plot leaves no room for the color bar');
+close(demoFigure);
+
 %% Fail conditions
 if 1==0
 
@@ -1322,6 +1409,21 @@ title(axesHandle, 'A title of its own');
 stepLines = {};
 end % Ends fcn_INTERNAL_drawChangedLook
 
+%% fcn_INTERNAL_titleRoom
+function titleRoom = fcn_INTERNAL_titleRoom(demoFigure)
+% The pixels between the top of the plot's own title and the bottom of the
+% narration's box; negative if the title reaches into the box
+drawnow;
+mainAxes = getappdata(demoFigure, 'demoPanelsState').Axes;
+titleHandle = get(mainAxes, 'Title');
+set(titleHandle, 'Units', 'pixels');
+axesPixels = getpixelposition(mainAxes);
+titleTop = axesPixels(2) + titleHandle.Extent(2) + titleHandle.Extent(4);
+narrationPosition = get(findall(demoFigure,'Tag','demoPanels_narration'), 'Position');
+figurePixels = getpixelposition(demoFigure);
+titleRoom = narrationPosition(2)*figurePixels(4) - titleTop;
+end % Ends fcn_INTERNAL_titleRoom
+
 %% fcn_INTERNAL_drawManyEntries
 function stepLines = fcn_INTERNAL_drawManyEntries(axesHandle)
 % Eight lines with names so long that only two fit side by side, even with
@@ -1381,6 +1483,31 @@ end
 plot(axesHandle, [0 1], [0 1]);
 stepLines = {};
 end % Ends fcn_INTERNAL_drawAndClose
+
+%% fcn_INTERNAL_drawWithColorbar
+function stepLines = fcn_INTERNAL_drawWithColorbar(axesHandle, flagColorbar)
+% Dots colored by their height, and (if asked) a color bar beside the plot
+scatter(axesHandle, 1:10, 1:10, 40, 1:10, 'filled');
+if flagColorbar
+    colorbar(axesHandle);
+end
+stepLines = {};
+end % Ends fcn_INTERNAL_drawWithColorbar
+
+%% fcn_INTERNAL_widthsOfSteps
+function plotWidths = fcn_INTERNAL_widthsOfSteps(demoFigure, numSteps)
+% The plot's width (as a share of the figure's) at steps 1 to numSteps,
+% pressing the next-step button in between
+state = getappdata(demoFigure, 'demoPanelsState');
+plotWidths = zeros(1, numSteps);
+for ith_step = 1:numSteps
+    if ith_step > 1
+        fcn_INTERNAL_press(demoFigure, 'demoPanels_nextStep');
+    end
+    plotBox = get(state.Axes, 'InnerPosition');
+    plotWidths(ith_step) = plotBox(3);
+end
+end % Ends fcn_INTERNAL_widthsOfSteps
 
 %% fcn_INTERNAL_recordFrame
 function frameLines = fcn_INTERNAL_recordFrame(frameLog, stepIndex, fraction)

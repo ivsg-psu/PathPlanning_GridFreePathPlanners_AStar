@@ -15,7 +15,7 @@ Next IDs: Q024 · S001 · W017 · D012 · T004 · B003 · L003 · R001
 - **VGraph**: another path-planning repo, the lab's home for "which points can see each other".
 
 ## Priorities
-*As of: 2026-12-24 21:12*
+*As of: 2026-12-24 22:23*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 BoundedAStar uses AStar's functions instead of its own copies
@@ -34,23 +34,6 @@ Next IDs: Q024 · S001 · W017 · D012 · T004 · B003 · L003 · R001
 - **Waits on:** Sean's go in BoundedAStar, then BoundedAStar's Done
 - **As of:** 2026-12-24 21:12
 - **ID:** W006
-
-### #2 The demo player's test does not fail just because the computer is busy
-*One test of the demo player, which is a copy from the Templates repo, wants 3 pictures in 0.3 s. It failed in 1 of 2 release checks on 2026-12-24, and in 3 of 20 repeats, mostly right after MATLAB started. Templates has repaired it (its W054), waiting for its next release: the test plays again with longer steps before it fails. Template release v1.9, already out, only changes how the player draws color bars, which no demo here uses, so both changes can come here together.*
-- **Status:** Waiting
-- **Goal:** G2
-- **What:** Copy the repaired test case 20017 here, once Templates has released it.
-- **Why:** A test that sometimes fails for no fault hides real ones, and it can stop a release check.
-- **How:** Templates' session answers with a receipt in the shared requests folder. The copy here is not changed by hand.
-- **Then:** Claude copies the new version at the next template update.
-- **Next by:** Templates
-- **Next:** Publish the release that holds the repair.
-- **Sean's part:** Unattended: nothing here
-- **Duration:** Claude 5 min
-- **Can start:** when Templates reports Done
-- **Waits on:** Templates' next release
-- **As of:** 2026-12-24 21:12
-- **ID:** W015
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
@@ -76,6 +59,7 @@ Next IDs: Q024 · S001 · W017 · D012 · T004 · B003 · L003 · R001
 - **W001**: BoundedAStar and VGraph answered REQ_AStar_W001 on 2026-12-23. Newer versions of the four missing helpers exist there, with the same argument order. BoundedAStar also reported that its own planner returned a route through obstacles in a test on 2026-12-22, cause unknown; AStar's test case 20005 checks for exactly that, and passes.
 
 ## Finished (newest first)
+- 2026-12-24 W015 AStar follows IVSG template release v1.10. The demo player's timed test no longer fails just because the computer is busy: 0 of 20 repeats with three other MATLABs running (it was 3 of 20). All 228 test sections pass, and all eight demos play. Not released yet.
 - 2026-12-24 W007 Third release published by Sean: AStar_2026_12_24c, a full release on main (pull request 4, ada1e23), identical to the tested branch. AStar finds what can be seen with the VGraph library.
 - 2026-12-24 W014 BoundedAStar repaired three faults in its A* functions (d2a6c0e on its main). Checked here by running the request's examples again: all three are right. The fourth, the early stop, goes with W006.
 - 2026-12-24 W016, T003 Sean on demo 8, "Planning with time": "All clear". Every core capability has a demo now, as goal G1 asks. It goes out with the release AStar_2026_12_24c (W007).
