@@ -110,7 +110,7 @@ On 2026-12-24 `fcn_AStar_findVisiblePoints` was changed to ask the VGraph librar
 
 ## 9. Plan
 
-(nothing planned: the switch to VGraph goes out with the release AStar_2026_12_24c)
+(nothing planned: the switch to VGraph was released in AStar_2026_12_24c)
 
 Planning on a graph made beforehand is a separate function, `fcn_AStar_planPath`: see `Documentation_AStar_graphPlanner.md`.
 

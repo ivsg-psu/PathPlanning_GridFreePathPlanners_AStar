@@ -43,7 +43,7 @@ They were run from BoundedAStar's folder, in fast mode, on 2026-12-24.
 - With the phantom goal, fault 4 goes away: 0 of 800 wrong.
 - The environment flags in all four are MapGen's (`MATLABFLAG_MAPGEN_…`), copied from another repo.
 
-BoundedAStar has been told (request REQ_AStar_W014).
+BoundedAStar has been told (request REQ_AStar_W014). It has repaired faults 1, 2 and 5 of this table (d2a6c0e on its main); running the examples again here on 2026-12-24 confirms it. Faults 3 and 4, the early stop, are left for its move to AStar's functions.
 
 ## 4. The design: one graph planner (Sean, Q016 A)
 

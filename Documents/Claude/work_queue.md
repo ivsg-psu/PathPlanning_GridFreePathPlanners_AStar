@@ -15,11 +15,11 @@ Next IDs: Q024 · S001 · W017 · D012 · T004 · B003 · L003 · R001
 - **VGraph**: another path-planning repo, the lab's home for "which points can see each other".
 
 ## Priorities
-*As of: 2026-12-24 20:57*
+*As of: 2026-12-24 21:12*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 BoundedAStar uses AStar's functions instead of its own copies
-*AStar's part is done: Sean published the release AStar_2026_12_24b on 2026-12-24, with two functions that replace BoundedAStar's four. BoundedAStar still uses its own, and was told in the request REQ_AStar_W006.*
+*AStar's part is done: Sean published the release AStar_2026_12_24b on 2026-12-24, with two functions that replace BoundedAStar's four. BoundedAStar still uses its own. It has taken the request REQ_AStar_W006 (its W022), and starts on Sean's go. One known fault waits for this step: its search can stop too early and miss the cheapest route.*
 - **Status:** Blocked
 - **Goal:** G1
 - **What:** BoundedAStar makes its old function names call AStar's new functions.
@@ -31,58 +31,25 @@ Next IDs: Q024 · S001 · W017 · D012 · T004 · B003 · L003 · R001
 - **Sean's part:** Light: one go, there
 - **Duration:** Sean 5 min
 - **Can start:** now
-- **Waits on:** Sean's go in BoundedAStar, then BoundedAStar's receipt
-- **As of:** 2026-12-24 18:23
+- **Waits on:** Sean's go in BoundedAStar, then BoundedAStar's Done
+- **As of:** 2026-12-24 21:12
 - **ID:** W006
 
-### #2 AStar uses VGraph to find which points can see each other
-*The switch is made on the work branch: `fcn_AStar_findVisiblePoints` asks the VGraph library now. The first run was checked in a fresh copy on 2026-12-24: it downloaded VGraph and its libraries, and every demo and test passed on them. Only the release is left: AStar_2026_12_24c, with demo 8. The release check passed on 2026-12-24.*
-- **Status:** Now
-- **Goal:** G2
-- **What:** Publish the release AStar_2026_12_24c.
-- **Why:** One home for this code, so a fix is made once.
-- **How:** Sean merges the branch `claude/2026-12-24-after-second-release`, then publishes a full release with the notes from README.md.
-- **Then:** Claude checks that main is the tested branch, and closes this card.
-- **Next by:** Sean
-- **Next:** Merge, then publish; both boxes are in the chat.
-- **Sean's part:** Light: one merge and one release
-- **Duration:** Sean 5 min
-- **Can start:** now
-- **As of:** 2026-12-24 20:57
-- **ID:** W007
-
-### #3 BoundedAStar knows the faults found in the A* functions that will move here
-*Running them on 2026-12-24 showed four faults, among them a search that never ends when there is no route. BoundedAStar confirmed three and repaired them on its own branch, on Sean's word, and brought its move plan up to date about AStar. The fourth, the early stop, waits for the move to AStar's functions.*
-- **Status:** Waiting
-- **Goal:** G1
-- **What:** Hear that BoundedAStar's repairs are merged.
-- **Why:** Its scripts can hang on a map without a route until then.
-- **How:** BoundedAStar's session answers with a receipt in the shared requests folder.
-- **Then:** Claude closes this card.
-- **Next by:** Sean
-- **Next:** Merge BoundedAStar's branch `claude/2026-12-23-b014-3d-demo`, when its session asks for it.
-- **Sean's part:** Light: one merge, there
-- **Duration:** Claude 1 min
-- **Can start:** when BoundedAStar reports Done
-- **Waits on:** the merge in BoundedAStar
-- **As of:** 2026-12-24 19:17
-- **ID:** W014
-
-### #4 The demo player's test does not fail just because the computer is busy
-*One test of the demo player, which is a copy from the Templates repo, wants 3 pictures in 0.3 s. It failed in 1 of 2 release checks on 2026-12-24, and in 3 of 20 repeats, mostly right after MATLAB started. Templates has taken the request REQ_AStar_W015 (its W054). Template release v1.9, already out, only changes how the player draws color bars, which no demo here uses, so both changes can come here together.*
+### #2 The demo player's test does not fail just because the computer is busy
+*One test of the demo player, which is a copy from the Templates repo, wants 3 pictures in 0.3 s. It failed in 1 of 2 release checks on 2026-12-24, and in 3 of 20 repeats, mostly right after MATLAB started. Templates has repaired it (its W054), waiting for its next release: the test plays again with longer steps before it fails. Template release v1.9, already out, only changes how the player draws color bars, which no demo here uses, so both changes can come here together.*
 - **Status:** Waiting
 - **Goal:** G2
-- **What:** Hear what Templates decides about its test case 20017, then copy its new version here.
+- **What:** Copy the repaired test case 20017 here, once Templates has released it.
 - **Why:** A test that sometimes fails for no fault hides real ones, and it can stop a release check.
 - **How:** Templates' session answers with a receipt in the shared requests folder. The copy here is not changed by hand.
 - **Then:** Claude copies the new version at the next template update.
 - **Next by:** Templates
-- **Next:** Release a change, or say why not.
+- **Next:** Publish the release that holds the repair.
 - **Sean's part:** Unattended: nothing here
 - **Duration:** Claude 5 min
 - **Can start:** when Templates reports Done
-- **Waits on:** Templates
-- **As of:** 2026-12-24 18:23
+- **Waits on:** Templates' next release
+- **As of:** 2026-12-24 21:12
 - **ID:** W015
 
 ## Waiting on the user
@@ -109,6 +76,8 @@ Next IDs: Q024 · S001 · W017 · D012 · T004 · B003 · L003 · R001
 - **W001**: BoundedAStar and VGraph answered REQ_AStar_W001 on 2026-12-23. Newer versions of the four missing helpers exist there, with the same argument order. BoundedAStar also reported that its own planner returned a route through obstacles in a test on 2026-12-22, cause unknown; AStar's test case 20005 checks for exactly that, and passes.
 
 ## Finished (newest first)
+- 2026-12-24 W007 Third release published by Sean: AStar_2026_12_24c, a full release on main (pull request 4, ada1e23), identical to the tested branch. AStar finds what can be seen with the VGraph library.
+- 2026-12-24 W014 BoundedAStar repaired three faults in its A* functions (d2a6c0e on its main). Checked here by running the request's examples again: all three are right. The fourth, the early stop, goes with W006.
 - 2026-12-24 W016, T003 Sean on demo 8, "Planning with time": "All clear". Every core capability has a demo now, as goal G1 asks. It goes out with the release AStar_2026_12_24c (W007).
 - 2026-12-24 W013 VGraph corrected the line through a touching obstacle, in its release VGraph_v2026_12_24b. Checked here on the same 150 maps: 0 routes through an obstacle, where it was 27.
 - 2026-12-24 Second release published by Sean: AStar_2026_12_24b, a full release on main (pull request 3, 9a5fe73), identical to the tested branch. W006's AStar part is done with it.
