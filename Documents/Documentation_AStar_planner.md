@@ -91,7 +91,7 @@ A* is this quick when the way to the finish is fairly direct. When there is no r
 
 On 2026-12-24 `fcn_AStar_findVisiblePoints` was changed to ask the VGraph library (W007; Sean, Q021 A). It keeps its name, inputs and outputs, so nothing that calls it changed. All the test scripts and all eight demos pass with it, and no route in the demos changed its length. Two demos show fewer lines, since lines past a corner no longer count: 101 of 325 pairs in demo 2 (it was 105), and 118 legs in demo 7 (it was 121).
 
-Not checked yet: the installer downloading VGraph and its libraries into an empty folder. The tests ran against the VGraph copy on Sean's PC.
+**The first run was checked too** (2026-12-24; Sean, Q023 A), in a fresh copy with no `Utilities/` folder. `script_demo_AStar` downloaded seven libraries in under half a minute: DebugTools, VGraph (VGraph_v2026_12_24b), and the five they need in turn (MapGenClass, PathClass, PlotRoad, GeometryClass, GPSClass). Its menu then played all eight demos. A second start found everything installed and took 7 s. All 224 test sections passed in that copy. Checked on Sean's PC only, in MATLAB R2025b, without windows.
 
 **The trial before it.** A copy of the planner was run with VGraph's `fcn_VGraph_clearAndBlockedPoints` in place of `fcn_AStar_findVisiblePoints` (W011), on 750 random maps: 150 of each kind. VGraph's function has two modes.
 
@@ -110,7 +110,7 @@ Not checked yet: the installer downloading VGraph and its libraries into an empt
 
 ## 9. Plan
 
-1. Check the install into an empty folder (section 8), then release.
+1. Release, once Sean has judged demo 8 (T003, in `Documentation_AStar_graphPlanner.md`).
 
 Planning on a graph made beforehand is a separate function, `fcn_AStar_planPath`: see `Documentation_AStar_graphPlanner.md`.
 
@@ -132,6 +132,7 @@ Planning on a graph made beforehand is a separate function, `fcn_AStar_planPath`
 - 2026-12-24 13:52, Claude (W010): the last gap of section 7, obstacles whose own sides cross, was a fault (B002): a bow tie of area 10 was accepted with area 6. `fcn_AStar_definePolytopes` now refuses such an obstacle.
 - 2026-12-24 14:02, Claude (W011; Sean, Q015 A): section 8 added, the trial with VGraph; the Plan is section 9 now.
 - 2026-12-24 19:15, Claude (W007; Sean, Q021 A, "Switch now"): visibility comes from VGraph. Sections 2, 4, 6, 7 and 8 follow, with new planning times.
+- 2026-12-24 20:41, Claude (W007; Sean, Q023 A, "Yes, download"): the first run, with its downloads, checked in a fresh copy (section 8).
 
 ## Sources
 

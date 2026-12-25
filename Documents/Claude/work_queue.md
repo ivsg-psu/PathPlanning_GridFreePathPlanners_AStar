@@ -1,5 +1,5 @@
 # Work queue: AStar   (updated 2026-12-24)
-Next IDs: Q024 · S001 · W017 · D011 · T004 · B003 · L003 · R001
+Next IDs: Q024 · S001 · W017 · D012 · T004 · B003 · L003 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,7 +15,7 @@ Next IDs: Q024 · S001 · W017 · D011 · T004 · B003 · L003 · R001
 - **VGraph**: another path-planning repo, the lab's home for "which points can see each other".
 
 ## Priorities
-*As of: 2026-12-24 19:17*
+*As of: 2026-12-24 20:41*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 BoundedAStar uses AStar's functions instead of its own copies
@@ -36,20 +36,20 @@ Next IDs: Q024 · S001 · W017 · D011 · T004 · B003 · L003 · R001
 - **ID:** W006
 
 ### #2 AStar uses VGraph to find which points can see each other
-*The switch is made on the work branch: `fcn_AStar_findVisiblePoints` asks the VGraph library now, and every test and demo passes against the VGraph copy on Sean's PC. Not checked yet: the first run on an empty folder, which downloads VGraph and its libraries.*
-- **Status:** Blocked
+*The switch is made on the work branch: `fcn_AStar_findVisiblePoints` asks the VGraph library now. The first run was checked in a fresh copy on 2026-12-24: it downloaded VGraph and its libraries, and every demo and test passed on them. Only the release is left.*
+- **Status:** Waiting
 - **Goal:** G2
-- **What:** Check that the install works, then release.
+- **What:** Release it, together with demo 8.
 - **Why:** One home for this code, so a fix is made once.
-- **How:** In a fresh copy in a temporary folder, run `script_demo_AStar` as a new user would. It downloads from the lab's GitHub only.
-- **Then:** Claude runs the release check and writes the notes; Sean merges and publishes.
+- **How:** Claude runs the release check and writes the notes, as for the two releases before.
+- **Then:** Sean merges and publishes, and this card closes.
 - **Next by:** Sean
-- **Next:** Answer Q023: may Claude do the downloads for this check?
-- **Sean's part:** Light: one answer, then one merge and one release
+- **Next:** Play demo 8 (T003), so that one release holds both.
+- **Sean's part:** Light: one merge and one release
 - **Duration:** Claude 10 min, Sean 5 min
-- **Can start:** now
-- **Waits on:** Q023
-- **As of:** 2026-12-24 19:15
+- **Can start:** after T003
+- **Waits on:** T003
+- **As of:** 2026-12-24 20:41
 - **ID:** W007
 
 ### #3 A demo shows planning with time, around something that moves
@@ -106,7 +106,7 @@ Next IDs: Q024 · S001 · W017 · D011 · T004 · B003 · L003 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q023** (2026-12-24) May Claude download VGraph and its libraries from the lab's GitHub (ivsg-psu) into a temporary copy of AStar, to check the first run as a new user sees it? (A) *Recommended.* Yes; the copy goes on the delete-ready list afterwards. (B) No; Sean runs `script_demo_AStar` on the work branch, which installs into this repo's own `Utilities/`, and reports what it prints.
+- (none)
 
 ### Tests to run
 *T-step ranges and the design file they are in.*

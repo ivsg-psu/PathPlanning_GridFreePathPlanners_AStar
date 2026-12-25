@@ -71,3 +71,7 @@ Affects: W006, README.md ("Release notes"), script_demo_AStar.m.
 - "Switch now (Recommended)": AStar uses the VGraph library for visibility now. Known when chosen: a user's first run then downloads VGraph and the libraries it lists, and VGraph lets a line dip into an obstacle by up to 0.01% of its size.  ← Q021 A
 - "Yes, build it (Recommended)": a demo that plans with time.  ← Q022 A
 Affects: W007, W016.
+
+## D011 · 2026-12-24 20:35 ET · Sean Brennan
+"Yes, download": Claude may download VGraph and its libraries from the lab's GitHub (ivsg-psu) into a temporary copy of AStar, to check the first run. For that check only; other downloads still need an OK.  ← Q023 A
+Affects: W007.
