@@ -7,7 +7,7 @@ Next step: nothing Claude can start here. When Templates releases its repair (W0
 Requests: REQ_AStar_W006 is taken by BoundedAStar (its W022) and starts on Sean's go there; REQ_AStar_W015 is repaired in Templates (its W054), waiting for its next release
 Merge requests (L001, Sean): send none unless a day has passed since the last merge (2026-12-24, about 9:10 PM), a release is about to happen, or at least 6 commits, better more than 10, are pending.
 Open questions: none
-Waiting on the user: the go in BoundedAStar for step 3 of its move plan (W006); the review of delete_ready.txt (two temporary copies)
-Gotchas found this session: script_demo_AStar downloads libraries if Utilities/ lacks them, so hidden runs in the repo put the folders on the path instead; the release check without downloads is scratch\claudeRun_releaseCheckC.m. gh works only for read-only checks of this repo, without --repo (kit rule W113). Test 20017 of demoPanels can fail on a busy computer (W015)
+Waiting on the user: the go in BoundedAStar for step 3 of its move plan (W006)
+Gotchas found this session: script_demo_AStar downloads libraries if Utilities/ lacks them, so hidden runs in the repo put the folders on the path instead; the release check without downloads is scratch\claudeRun_releaseCheckC.m. gh works only for read-only checks of this repo, without --repo (kit rule W113). Test copies go in the work folder's scratch\, never in the Windows temp folder: what the Claude app makes there, only the app sees, so Sean cannot delete it. Test 20017 of demoPanels can fail on a busy computer (W015)
 Commit message ready: none
 Context not carried over: the repo's own files are the source, so do not rebuild from scratch\src
