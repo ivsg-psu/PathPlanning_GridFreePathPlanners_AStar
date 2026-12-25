@@ -17,8 +17,8 @@
 % obstacles, not from cell to cell of a grid. The first version was written
 % by Seth Tau in 2018.
 %
-% This repo needs no libraries: it installs nothing, and runs on its own
-% folders and MATLAB.
+% This repo uses the VGraph library. The first run downloads it, and the
+% libraries it needs, from GitHub into the Utilities folder.
 
 % REVISION HISTORY:
 %
@@ -40,13 +40,15 @@
 % (new release, in progress)
 % - Added script_demo_AStar_planInTime, demo 8 in the menu: planning with
 %   % time as a coordinate
+% - In fcn_AStar_findVisiblePoints:
+%   % * The VGraph library does the calculation. Same inputs and outputs; a
+%   %   line that goes on past a corner it touches is not visible any more
+% - The first run now installs VGraph (dependencies.json)
 
 % TO-DO:
 %
-% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Use the VGraph library for visibility, in place of
-%   % fcn_AStar_findVisiblePoints, when VGraph is ready (W007 in
-%   % Documents/Claude/work_queue.md)
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu
+% - (fill in items here)
 
 
 %% Make sure we are running out of root directory
@@ -88,7 +90,7 @@ repoSettings.FlagClassRepo = false;
 
 
 %% Settings for installed libraries (EDIT HERE)
-% (none: this repo installs no libraries)
+% (none: VGraph's defaults are used)
 
 
 %% START OF STANDARD INSTALLER CODE %%%%%%%%%

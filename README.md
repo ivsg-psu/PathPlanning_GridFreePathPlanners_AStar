@@ -66,7 +66,7 @@ This repo finds the shortest route from a start point to a finish point around p
 ![Six grey obstacles, with the shortest route around them in blue and the points the search explored circled in orange](Images/fcn_AStar_planPathAroundPolytopes.png)
 
 * It finds the shortest route, or says that there is none.
-* It runs on MATLAB alone: nothing to install, and no internet needed.
+* It uses the lab's VGraph library to find what can be seen from where. The main script installs it on the first run, which needs the internet once.
 * Any length unit works, if every input uses the same one. The demos use meters.
 * The route touches the obstacles' corners. To keep a distance from them, make the obstacles bigger first.
 
@@ -91,7 +91,7 @@ To get a local copy up and running follow these simple steps.
    git clone https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_AStar
    ```
 
-3. Run the main script in the root of the folder, script_demo_AStar.m. It puts this repo's folders on the MATLAB path, for this session.
+3. Run the main script in the root of the folder, script_demo_AStar.m. On the first run it downloads the libraries it needs from GitHub into a Utilities folder. It puts them and this repo's folders on the MATLAB path, for this session.
 
 4. Confirm it works! If the code works, script_demo_AStar starts without errors, then opens a menu of demos in its own window. Click a demo (or type its number) to watch it: it plays as panels, with buttons along the bottom to step back and forward, pause, change speed, and close. Press Enter in the menu to run the next demo not yet shown; close the menu with its cross button or q.
 
@@ -109,7 +109,8 @@ The following are the top level directories within the repository:
  <li>/Documents folder: How the planner works, and an explanation of each demo.</li>
  <li>/Functions folder: All functions of the library, each named fcn_AStar_&lt;verbNoun&gt; and each with a test script named script_test_fcn_AStar_&lt;verbNoun&gt;. (One exception: fcn_Astar_path_plan, the planner's old name.)</li>
  <li>/Images folder: The images this README and the documents use. Rules: Images/README_IMAGES.md.</li>
- <li>/Installer folder: The IVSG installer function. It is used only if dependencies.json lists libraries, or for the release check.</li>
+ <li>/Installer folder: The IVSG installer function, which script_demo_AStar uses to install the libraries in dependencies.json.</li>
+ <li>/Utilities folder: Made by the first run. It holds the installed libraries, and is not part of the repo.</li>
 </ul>
 
 <a href="#pathplanning_gridfreepathplanners_astar">Back to top</a>
@@ -118,7 +119,9 @@ The following are the top level directories within the repository:
 
 ### Dependencies
 
-This repo needs no libraries: its dependencies.json is `[]`, so script_demo_AStar installs nothing and runs on its own folders and MATLAB. No MATLAB toolbox is needed.
+This repo uses one library directly, listed in dependencies.json. script_demo_AStar installs it, with the libraries it needs in turn and DebugTools, which holds the installer.
+
+* [PathPlanning_GridFreePathPlanners_VGraph](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_VGraph) - finds which points can see each other. fcn_AStar_findVisiblePoints calls it, and it is needed for every plan around obstacles. Release VGraph_v2026_12_24b or later.
 
 <a href="#pathplanning_gridfreepathplanners_astar">Back to top</a>
 
@@ -151,7 +154,7 @@ The planner. Returns the length of the shortest route and its points, or `Inf` a
 
 #### fcn_AStar_findVisiblePoints
 
-Finds which points can be reached from one point in a straight line without passing through an obstacle. The planner uses it at every step.
+Finds which points can be reached from one point in a straight line without passing through an obstacle. The planner uses it at every step. The VGraph library does the calculation.
 
 #### fcn_AStar_planPath
 

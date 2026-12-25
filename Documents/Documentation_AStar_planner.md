@@ -18,7 +18,7 @@ Finding the shortest route from a start to a finish around polygon obstacles ("p
 |---|---|
 | `fcn_AStar_definePolytopes` | makes the obstacle structure from lists of corners |
 | `fcn_AStar_makePointsTable` | numbers every corner, the start and the finish |
-| `fcn_AStar_findVisiblePoints` | says which points can be reached from one point in a straight line |
+| `fcn_AStar_findVisiblePoints` | says which points can be reached from one point in a straight line, by asking the VGraph library |
 | `fcn_AStar_planPathAroundPolytopes` | finds the shortest route |
 
 `fcn_Astar_path_plan`, the planner's old name, only calls the new one.
@@ -36,13 +36,15 @@ The straight line is never longer than the real way, so an estimate is never too
 
 ## 4. What counts as blocked
 
-- A line is blocked only if part of it is **inside** an obstacle.
-- Touching a corner, or running along a side, is clear. So two obstacles that only touch leave a gap of zero width that a route can use. Let walls overlap to close it.
+The VGraph library decides, through `fcn_VGraph_clearAndBlockedPoints` in its concave mode:
+
+- A line with a part **inside** an obstacle is blocked.
+- A line may run along a side, and may end at a corner. If it touches a corner and goes on, it is blocked: a route stops at that corner and goes on from there, with the same length.
+- So two obstacles that only touch leave a gap of zero width that a route can use. Let walls overlap to close it.
+- A line may dip into an obstacle by up to 0.01% of the obstacle's size. VGraph counts that as rounding, since the corners of maps made by MapGen are rounded. On 1 of 150 random maps of star-like obstacles this gave a route 0.8% shorter than the exact one: it cut 0.07 mm deep through an obstacle about 3 m across.
 - Obstacles may be concave (have corners that point inward), and may overlap. An obstacle's own sides may touch but not cross: the point where they cross is not a corner, so no route could turn there.
 - A start or finish inside an obstacle has no route.
 - The route touches the obstacles. The planner knows nothing about the size of a vehicle: make the obstacles bigger first if it must keep a distance.
-
-VGraph's `fcn_VGraph_clearAndBlockedPoints` differs in one way: there, a line that only touches a corner is blocked. The shortest length is the same, because the route can stop at that corner and go on.
 
 ## 5. Units
 
@@ -51,12 +53,14 @@ Any length unit works, if every input uses the same one. The demos use meters, w
 ## 6. What changed from the 2018 planner
 
 - **A bug is fixed (B001).** When the finish and a corner tied for the lowest estimate, and the corner had been found later, the planner stopped with "Index in position 1 exceeds array bounds". Reproduced with the original file on 2026-12-23; kept as test case 90001.
-- **It runs from this repo alone.** It called four functions that were never here. `fcn_AStar_findVisiblePoints` replaces two of them, one line of MATLAB replaces the third, and the result of the fourth was never used.
+- **Every function it needs is found.** It called four functions that were never here. `fcn_AStar_findVisiblePoints` replaces two of them (with its own calculation until 2026-12-24, with VGraph's since), one line of MATLAB replaces the third, and the result of the fourth was never used.
 - **Less memory.** Costs and parents are one column each, where they were square tables with only the first column in use.
 - **New:** the `HeuristicWeight` and `FigNum` options, the `searchHistory` output, and input checks, including the point numbering the 2018 code relied on without saying so.
 - **Same:** the first four inputs, the first two outputs, and the answers (section 7).
 
 ## 7. How it was checked
+
+The checks marked "run once" were made with this repo's own visibility calculation, before the switch to VGraph (section 8). The kept test cases all pass with VGraph too.
 
 | Check | Result (2026-12-23; the last four rows 2026-12-24) | Where |
 |---|---|---|
@@ -75,17 +79,21 @@ Not checked: an obstacle whose outline crosses itself exactly at one of its own 
 
 | Obstacles | Corners (about) | A* | Dijkstra's method |
 |---|---|---|---|
-| 9 | 40 | under 0.01 s | 0.01 s |
-| 25 | 120 | under 0.01 s | 0.05 s |
-| 49 | 220 | 0.01 s | 0.25 s |
-| 100 | 450 | 0.03 s | 1.9 s |
-| 196 | 860 | 0.13 s | 12 s |
+| 9 | 40 | under 0.01 s | under 0.01 s |
+| 25 | 120 | under 0.01 s | 0.03 s |
+| 49 | 220 | under 0.01 s | 0.08 s |
+| 100 | 450 | 0.02 s | 0.7 s |
+| 196 | 860 | 0.06 s | 5 s |
 
 A* is this quick when the way to the finish is fairly direct. When there is no route, it must explore every point it can reach, so it takes about as long as Dijkstra's method.
 
-## 8. A trial with VGraph
+## 8. The switch to VGraph
 
-On 2026-12-24 a copy of the planner was run with VGraph's `fcn_VGraph_clearAndBlockedPoints` in place of `fcn_AStar_findVisiblePoints` (W011), on 750 random maps: 150 of each kind. VGraph's function has two modes.
+On 2026-12-24 `fcn_AStar_findVisiblePoints` was changed to ask the VGraph library (W007; Sean, Q021 A). It keeps its name, inputs and outputs, so nothing that calls it changed. All the test scripts and all eight demos pass with it, and no route in the demos changed its length. Two demos show fewer lines, since lines past a corner no longer count: 101 of 325 pairs in demo 2 (it was 105), and 118 legs in demo 7 (it was 121).
+
+Not checked yet: the installer downloading VGraph and its libraries into an empty folder. The tests ran against the VGraph copy on Sean's PC.
+
+**The trial before it.** A copy of the planner was run with VGraph's `fcn_VGraph_clearAndBlockedPoints` in place of `fcn_AStar_findVisiblePoints` (W011), on 750 random maps: 150 of each kind. VGraph's function has two modes.
 
 | Obstacles | VGraph's concave mode | VGraph's convex mode (its default) |
 |---|---|---|
@@ -95,16 +103,14 @@ On 2026-12-24 a copy of the planner was run with VGraph's `fcn_VGraph_clearAndBl
 | whole-number boxes, corners in line | same length; more points on 72 routes | the same as concave mode |
 | touching | same length; more points on 86 routes | **27 routes go through an obstacle** |
 
-- **Use concave mode.** In convex mode a line can cross an obstacle from corner to corner, if the far corner is listed as a neighbor's that touches there. Confirmed with `polyshape`, and with two squares that share one corner. VGraph has been told (request REQ_AStar_W013).
+- **Use concave mode.** In convex mode a line can cross an obstacle from corner to corner, if the far corner is listed as a neighbor's that touches there. Confirmed with `polyshape`, and with two squares that share one corner. VGraph corrected this in its release VGraph_v2026_12_24b; on the same 150 maps no route goes through an obstacle now. Concave mode is still the one to use, since it is right for every shape.
 - **The extra points** are corners the route only touches: VGraph blocks a line that touches a corner, so the route stops there and goes on. Its length is the same.
 - **It is faster.** With VGraph's concave mode, planning 9 to 196 obstacles took between a third and three quarters of the time (52 ms against 140 ms with 196 obstacles; the middle of 5 maps).
-- **A map with no obstacles** given as `[]` stops VGraph's function with an error, so the planner must handle that case itself.
-
-Not checked: this repo's own test scripts with VGraph in place. Tests that name the exact points of a route may need changing.
+- **A map with no obstacles** given as `[]` stopped VGraph's function with an error. That is corrected in the same release.
 
 ## 9. Plan
 
-1. Use the VGraph library for visibility, in concave mode, in place of `fcn_AStar_findVisiblePoints` (W007). It is a step of its own (Sean, Q017 A).
+1. Check the install into an empty folder (section 8), then release.
 
 Planning on a graph made beforehand is a separate function, `fcn_AStar_planPath`: see `Documentation_AStar_graphPlanner.md`.
 
@@ -125,6 +131,7 @@ Planning on a graph made beforehand is a separate function, `fcn_AStar_planPath`
 - 2026-12-24 03:16, Claude (W009, unattended; Sean, Q014 A): the test gaps of section 7 closed, with test cases 20008 and 20009. No planner error was found, so no function changed. Planning times added.
 - 2026-12-24 13:52, Claude (W010): the last gap of section 7, obstacles whose own sides cross, was a fault (B002): a bow tie of area 10 was accepted with area 6. `fcn_AStar_definePolytopes` now refuses such an obstacle.
 - 2026-12-24 14:02, Claude (W011; Sean, Q015 A): section 8 added, the trial with VGraph; the Plan is section 9 now.
+- 2026-12-24 19:15, Claude (W007; Sean, Q021 A, "Switch now"): visibility comes from VGraph. Sections 2, 4, 6, 7 and 8 follow, with new planning times.
 
 ## Sources
 

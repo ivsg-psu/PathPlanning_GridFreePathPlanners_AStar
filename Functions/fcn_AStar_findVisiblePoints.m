@@ -1,10 +1,18 @@
 function isVisible = fcn_AStar_findVisiblePoints(fromPoint, toPoints, polytopes, options)
 % fcn_AStar_findVisiblePoints
 % Finds which points can be reached from one point in a straight line,
-% without passing through the inside of any obstacle. Moving along an
-% obstacle's side, or touching its corner, is allowed. So two obstacles that
-% touch still leave a gap of zero width between them: to close it, let them
-% overlap, or make them one obstacle.
+% without passing through the inside of any obstacle. The answer comes from
+% the VGraph library, fcn_VGraph_clearAndBlockedPoints; this function only
+% puts the question to it and plots the answer.
+%
+% A line may run along an obstacle's side, and may end at a corner. A line
+% that goes on past a corner it touches is not visible: a route stops at
+% that corner and goes on from there, with the same length. So two obstacles
+% that touch still leave a gap of zero width between them: to close it, let
+% them overlap, or make them one obstacle.
+%
+% A line between corners may dip into an obstacle by up to 0.01% of the
+% obstacle's size: VGraph counts that as rounding.
 %
 % FORMAT:
 %
@@ -40,7 +48,8 @@ function isVisible = fcn_AStar_findVisiblePoints(fromPoint, toPoints, polytopes,
 %
 % DEPENDENCIES:
 %
-%      (none outside base MATLAB)
+%      fcn_VGraph_clearAndBlockedPoints (the VGraph library, release
+%      VGraph_v2026_12_24b or later)
 %
 % EXAMPLES:
 %
@@ -66,12 +75,14 @@ function isVisible = fcn_AStar_findVisiblePoints(fromPoint, toPoints, polytopes,
 %
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In the plot, blocked lines are thin, pale solid lines, not dotted
+% - The VGraph library does the calculation now. What changes: a line that
+%   % goes on past a corner it touches is not visible any more, and a line may
+%   % dip into an obstacle by up to 0.01% of its size
 
 % TO-DO:
 %
-% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Replace this function with the VGraph library when VGraph is ready
-%   % (W007 in Documents/Claude/work_queue.md)
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu
+% - (fill in items here)
 
 
 
@@ -168,17 +179,29 @@ end
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% Each obstacle blocks some of the lines; a line stays visible only if no
-% obstacle blocks it. A line already blocked is not tested again.
-isVisible = true(size(toPoints,1),1);
-for ith_polytope = 1:numel(polytopes)
-    stillVisible = find(isVisible);
-    if isempty(stillVisible)
-        break;
+numPoints = size(toPoints,1);
+if isempty(polytopes) || 0==numPoints
+    isVisible = true(numPoints,1); % nothing can block, or nothing to ask
+else
+    % VGraph wants each point as a row of 5 numbers. In its concave mode it
+    % reads only x and y, so the point and obstacle IDs can be zero here. That
+    % mode is right for every obstacle, convex ones too. The sixth output
+    % counts what blocks each line
+    isConcave = 1;
+    idColumns = zeros(numPoints,3);
+    try
+        [~,~,~,~,~,numBlocking] = fcn_VGraph_clearAndBlockedPoints(polytopes, ...
+            [fromPoint(1:2) 0 0 0], [toPoints(:,1:2) idColumns], isConcave, -1);
+    catch ME
+        % Looking for the library before every call would take longer than
+        % the call, so look only after an error
+        if isempty(which('fcn_VGraph_clearAndBlockedPoints'))
+            error('AStar:findVisiblePoints:noVGraph', ...
+                'The VGraph library is not on the MATLAB path. Run script_demo_AStar once: it installs VGraph and puts it on the path.');
+        end
+        rethrow(ME);
     end
-    isBlocked = fcn_INTERNAL_isBlockedByOne(fromPoint(1:2), toPoints(stillVisible,1:2), ...
-        polytopes(ith_polytope).xv(:)', polytopes(ith_polytope).yv(:)');
-    isVisible(stillVisible(isBlocked)) = false;
+    isVisible = numBlocking==0;
 end
 
 %% Plot the results (for debugging)?
@@ -240,67 +263,6 @@ end % Ends main function
 %
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-%% fcn_INTERNAL_isBlockedByOne
-function isBlocked = fcn_INTERNAL_isBlockedByOne(fromXY, toXY, cornersX, cornersY)
-% Which of the lines from fromXY to each row of toXY pass through the
-% inside of one obstacle.
-%
-% The method: cut each line wherever it meets a side of the obstacle. No
-% piece between two neighboring cuts can go from outside to inside, so one
-% test point, the middle of the piece, decides for all of it. The line is
-% blocked if any middle is strictly inside. A piece that runs along a side
-% has its middle on the side, not inside, so it does not block.
-nextX = cornersX([2:end 1]);
-nextY = cornersY([2:end 1]);
-sidesX = nextX - cornersX;
-sidesY = nextY - cornersY;
-linesX = toXY(:,1) - fromXY(1);
-linesY = toXY(:,2) - fromXY(2);
-
-% Distances below this count as zero: small next to the map's own size
-sizeOfMap = max(abs([cornersX-fromXY(1), cornersY-fromXY(2), linesX', linesY']));
-tolerance = 1e-9*sizeOfMap;
-
-% Where each line (rows) meets each side (columns): a fraction along the
-% line, and a fraction along the side. A line parallel to a side never
-% meets it (0/0 or x/0), and the comparisons below leave it out; if it runs
-% along the side, the neighboring sides give the cuts at the two corners.
-denominator = linesX.*sidesY - linesY.*sidesX;
-gapX = cornersX - fromXY(1);
-gapY = cornersY - fromXY(2);
-alongLine = (gapX.*sidesY - gapY.*sidesX)./denominator;
-alongSide = (gapX.*linesY - gapY.*linesX)./denominator;
-isMeeting = alongLine>0 & alongLine<1 & alongSide>=-1e-9 & alongSide<=1+1e-9;
-alongLine(~isMeeting) = 1; % no cut: put it at the line's end, where it does nothing
-
-% The middle of each piece
-numLines = size(toXY,1);
-cuts = sort([zeros(numLines,1) alongLine ones(numLines,1)],2);
-middles = (cuts(:,1:end-1) + cuts(:,2:end))/2;
-middlesX = fromXY(1) + middles.*linesX;
-middlesY = fromXY(2) + middles.*linesY;
-
-% Is a middle inside? Count the sides crossed by a ray going right from it:
-% an odd number means inside. A middle on a side (within the tolerance) is
-% not inside.
-isInside = false(size(middles));
-isOnSide = false(size(middles));
-for ith_side = 1:numel(cornersX)
-    isBetween = (cornersY(ith_side)>middlesY) ~= (nextY(ith_side)>middlesY);
-    crossingX = cornersX(ith_side) + sidesX(ith_side)*(middlesY-cornersY(ith_side))/sidesY(ith_side);
-    isInside = xor(isInside, isBetween & middlesX<crossingX);
-
-    % The distance from the middle to the nearest point of this side
-    sideLengthSquared = sidesX(ith_side)^2 + sidesY(ith_side)^2;
-    fraction = ((middlesX-cornersX(ith_side))*sidesX(ith_side) + (middlesY-cornersY(ith_side))*sidesY(ith_side))/sideLengthSquared;
-    fraction = min(max(fraction,0),1);
-    distanceSquared = (middlesX-cornersX(ith_side)-fraction*sidesX(ith_side)).^2 + ...
-        (middlesY-cornersY(ith_side)-fraction*sidesY(ith_side)).^2;
-    isOnSide = isOnSide | distanceSquared<=tolerance^2;
-end
-isBlocked = any(isInside & ~isOnSide,2);
-end % Ends fcn_INTERNAL_isBlockedByOne
 
 %% fcn_INTERNAL_linesToPlot
 function [linesX, linesY] = fcn_INTERNAL_linesToPlot(fromPoint, toPoints)

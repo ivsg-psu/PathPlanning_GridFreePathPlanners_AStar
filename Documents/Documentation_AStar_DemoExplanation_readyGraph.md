@@ -18,7 +18,7 @@ demoStartPanel = 4; script_demo_AStar_readyGraph
 | Panel | What it shows | What to notice |
 |---|---|---|
 | 1 of 6 | The goal: reach the finish that costs least, A, B or C | |
-| 2 of 6 | The graph: 121 straight lines between 28 points | It is made once |
+| 2 of 6 | The graph: 118 straight lines between 28 points | It is made once |
 | 3 of 6 | One search for all three finishes, one point per step | C is the best, for 13.78 m |
 | 4 of 6 | Soft ground around C: a meter there costs 3 times as much | The graph is the same; only costs change |
 | 5 of 6 | The search again | A is the best now, for 20.64 |

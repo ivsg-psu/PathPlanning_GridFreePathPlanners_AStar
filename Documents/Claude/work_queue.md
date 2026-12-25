@@ -1,5 +1,5 @@
 # Work queue: AStar   (updated 2026-12-24)
-Next IDs: Q023 · S001 · W017 · D011 · T003 · B003 · L003 · R001
+Next IDs: Q024 · S001 · W017 · D011 · T004 · B003 · L003 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,7 +15,7 @@ Next IDs: Q023 · S001 · W017 · D011 · T003 · B003 · L003 · R001
 - **VGraph**: another path-planning repo, the lab's home for "which points can see each other".
 
 ## Priorities
-*As of: 2026-12-24 18:23*
+*As of: 2026-12-24 19:15*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 BoundedAStar uses AStar's functions instead of its own copies
@@ -36,35 +36,36 @@ Next IDs: Q023 · S001 · W017 · D011 · T003 · B003 · L003 · R001
 - **ID:** W006
 
 ### #2 AStar uses VGraph to find which points can see each other
-*AStar has its own small function for this now, so that it runs with no libraries. Sean wants it to use the VGraph library instead. VGraph's release of 2026-12-24 has every fix this waited for, and Sean said to switch now.*
-- **Status:** Now
+*The switch is made on the work branch: `fcn_AStar_findVisiblePoints` asks the VGraph library now, and every test and demo passes against the VGraph copy on Sean's PC. Not checked yet: the first run on an empty folder, which downloads VGraph and its libraries.*
+- **Status:** Blocked
 - **Goal:** G2
-- **What:** Replace `fcn_AStar_findVisiblePoints` with the VGraph library.
+- **What:** Check that the install works, then release.
 - **Why:** One home for this code, so a fix is made once.
-- **How:** List VGraph in `dependencies.json`, call it in concave mode from the planner and demo 2, and check that the tests still pass. A trial on 750 maps gave the same lengths, faster; some routes list more points (planner documentation, section 8). VGraph allows a line to dip into an obstacle by up to 0.01% of its size, so tests of exact lengths need a small allowance.
-- **Then:** The first run of the demo installs VGraph and the libraries it lists (five others on 2026-12-23), so the README's "nothing to install" changes too.
-- **Next by:** Claude
-- **Next:** Call VGraph's function from `fcn_AStar_findVisiblePoints`, and run every test and demo against the VGraph copy on this PC.
-- **Sean's part:** Light: review, then one merge and one release
-- **Duration:** Claude 15 min, Sean 5 min
+- **How:** In a fresh copy in a temporary folder, run `script_demo_AStar` as a new user would. It downloads from the lab's GitHub only.
+- **Then:** Claude runs the release check and writes the notes; Sean merges and publishes.
+- **Next by:** Sean
+- **Next:** Answer Q023: may Claude do the downloads for this check?
+- **Sean's part:** Light: one answer, then one merge and one release
+- **Duration:** Claude 10 min, Sean 5 min
 - **Can start:** now
-- **As of:** 2026-12-24 18:23
+- **Waits on:** Q023
+- **As of:** 2026-12-24 19:15
 - **ID:** W007
 
 ### #3 A demo shows planning with time, around something that moves
-*`fcn_AStar_planPath` can plan with time and is tested for it, but no demo shows it. It is the last core capability without one. Sean said to build it now.*
+*Demo 8 is built on the work branch: a gate opens at a set time, and the route waits for it or goes around the wall. With it, every core capability has a demo.*
 - **Status:** Now
 - **Goal:** G1
-- **What:** Demo 8 in the menu, played as panels like the others.
+- **What:** Get Sean's judgment on demo 8.
 - **Why:** Goal G1 asks for a clear demonstration of each core capability.
-- **How:** A small map with a gate that opens and closes, and a route that has to choose between waiting and going around.
-- **Then:** Sean plays it and judges it.
-- **Next by:** Claude
-- **Next:** Write the demo and look at pictures of its panels.
+- **How:** T003, in `Documents/Documentation_AStar_graphPlanner.md`, "Tests for the user".
+- **Then:** Claude changes what Sean names, and it goes into the next release.
+- **Next by:** Sean
+- **Next:** Play demo 8 (T003).
 - **Sean's part:** Light: play one demo
-- **Duration:** Claude 15 min, Sean 2 min
+- **Duration:** Sean 2 min
 - **Can start:** now
-- **As of:** 2026-12-24 18:23
+- **As of:** 2026-12-24 19:15
 - **ID:** W016
 
 ### #4 BoundedAStar knows the faults found in the A* functions that will move here
@@ -105,11 +106,11 @@ Next IDs: Q023 · S001 · W017 · D011 · T003 · B003 · L003 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- (none)
+- **Q023** (2026-12-24) May Claude download VGraph and its libraries from the lab's GitHub (ivsg-psu) into a temporary copy of AStar, to check the first run as a new user sees it? (A) *Recommended.* Yes; the copy goes on the delete-ready list afterwards. (B) No; Sean runs `script_demo_AStar` on the work branch, which installs into this repo's own `Utilities/`, and reports what it prints.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- (none)
+- T003: play demo 8, "Planning with time" (`Documents/Documentation_AStar_graphPlanner.md`, "Tests for the user")
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
