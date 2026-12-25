@@ -37,7 +37,7 @@ if isinf(cost)
 end
 ```
 
-**Walls must overlap to close a gap.** Touching a corner and moving along a side are allowed, so two obstacles that only touch leave a gap of zero width that a route can go through.
+**Walls must overlap to close a gap.** A route may turn at a corner and move along a side, so two obstacles that only touch leave a gap of zero width that a route can go through.
 
 ## The last panel
 

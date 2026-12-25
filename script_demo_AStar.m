@@ -17,8 +17,8 @@
 % obstacles, not from cell to cell of a grid. The first version was written
 % by Seth Tau in 2018.
 %
-% This repo needs no libraries: it installs nothing, and runs on its own
-% folders and MATLAB.
+% This repo uses the VGraph library. The first run downloads it, and the
+% libraries it needs, from GitHub into the Utilities folder.
 
 % REVISION HISTORY:
 %
@@ -35,13 +35,15 @@
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Planning on a graph made beforehand, to the best of several finishes; see
 %   % README.md, "Release notes", release AStar_2026_12_24b
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Demo 8, planning with time, and visibility from the VGraph library; see
+%   % README.md, "Release notes", release AStar_2026_12_24c
 
 % TO-DO:
 %
-% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Use the VGraph library for visibility, in place of
-%   % fcn_AStar_findVisiblePoints, when VGraph is ready (W007 in
-%   % Documents/Claude/work_queue.md)
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu
+% - (fill in items here)
 
 
 %% Make sure we are running out of root directory
@@ -83,7 +85,7 @@ repoSettings.FlagClassRepo = false;
 
 
 %% Settings for installed libraries (EDIT HERE)
-% (none: this repo installs no libraries)
+% (none: VGraph's defaults are used)
 
 
 %% START OF STANDARD INSTALLER CODE %%%%%%%%%
@@ -173,6 +175,7 @@ demoList = {
 	'script_demo_AStar_equalRoutes',    'Two equal routes: which one is chosen',              'about 10 s';
 	'script_demo_AStar_heuristicHelps', 'Why the heuristic helps: fewer points to explore',   'about 25 s';
 	'script_demo_AStar_readyGraph',     'One graph, several finishes: plan again as costs change', 'about 25 s';
+	'script_demo_AStar_planInTime',     'Planning with time: wait for a gate, or go around',   'about 30 s';
 	};
 
 if flagShowDemoMenu

@@ -6,7 +6,7 @@
 
 ## Review now
 
-- Nothing waiting: T002 is answered (see the Change log).
+- Nothing waiting: T003 passed (2026-12-24; see the Change log).
 
 ## 1. What it is for
 
@@ -84,13 +84,11 @@ Not checked: large graphs. The two graphs are full N x N matrices, so memory gro
 
 ## 6. Plan
 
-1. Sean publishes a release that holds the two functions.
-2. BoundedAStar moves to that release and makes its old names call the new functions (step 3 of its plan, on Sean's go).
-3. If wanted: a demo with a moving obstacle, to show time as a coordinate. It is tested, but no demo shows it.
+1. BoundedAStar moves to the release AStar_2026_12_24b, which holds the two functions, and makes its old names call them (step 3 of its plan, on Sean's go; request REQ_AStar_W006).
 
 ## Tests for the user
 
-(none open)
+(none open: T002 and T003 passed 2026-12-24; see the Change log)
 
 ## Open questions
 
@@ -104,6 +102,8 @@ Not checked: large graphs. The two graphs are full N x N matrices, so memory gro
 - 2026-12-24 14:07, Sean Brennan, Q016 (how should the four functions arrive in AStar?), answered (A), "merge into two": one graph planner that takes one or several finishes, with or without time, and the cost-graph maker. Not chosen: (B) the four as they are, with faults 1, 2 and 5 repaired; (C) the four unchanged. Decision D007.
 - 2026-12-24 14:22, Claude (W006; Sean, Q017 A, "Yes, those two"): built, with tests and demo 7. Sections 4 to 6 rewritten from a plan to what is there.
 - 2026-12-24 14:35, Sean Brennan, T002 (play demo 7, "One graph, several finishes"; judge the pace, the colors, the graph panel and the story), passed with one change: "Avoid dotted lines in demos. Otherwise, the demo was very clear and well done". Claude made the dotted and dashed lines solid in demos 1, 2, 5 and 7 and in the plot of `fcn_AStar_findVisiblePoints`.
+- 2026-12-24 19:15, Claude (W016; Sean, Q022 A, "Yes, build it"): demo 8 shows planning with time. The functions were released in AStar_2026_12_24b.
+- 2026-12-24 20:55, Sean Brennan, T003 (play demo 8, "Planning with time"; judge the pace, the chart in panel 3 and the story), passed: "All clear".
 
 ## Sources
 

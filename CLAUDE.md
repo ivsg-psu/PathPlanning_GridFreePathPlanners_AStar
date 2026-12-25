@@ -25,8 +25,8 @@ Grid-free path planning with the A* algorithm, first started by Seth Tau in 2018
 - Using the Claude app instead of Claude Code: paste `Documents/Claude/claude_app_project_instructions.md` into the app project's instructions.
 
 ## Commands
-- Demo: `script_demo_AStar` in the repo root; it opens a menu of seven demos. Under `matlab -batch` the menu is skipped, unless `MATLABFLAG_ASTAR_DEMO_MENU_RESPONSES` holds answers, such as `1|2|q`.
-- Test suite: every `Functions/script_test_fcn_*.m`, with `Functions/` on the path, each run with `run(testsuite('<script name>'))`. That runs every section on its own, as the release check does; running a script top to bottom hides a section that uses another one's variables (found 2026-12-24). All 10 take about 90 s one after another, 45 s of it `demoPanels`: run that one on its own, beside the others. Its case 20017 is timed by the clock and may fail in a MATLAB that has just started or on a busy computer (W015): repeat it before looking for a fault. Before a release, run the release check with nothing beside it.
+- Demo: `script_demo_AStar` in the repo root; it opens a menu of eight demos. Under `matlab -batch` the menu is skipped, unless `MATLABFLAG_ASTAR_DEMO_MENU_RESPONSES` holds answers, such as `1|2|q`.
+- Test suite: every `Functions/script_test_fcn_*.m`, with `Functions/` and VGraph's `Functions/` on the path (the local VGraph copy will do), each run with `run(testsuite('<script name>'))`. That runs every section on its own, as the release check does; running a script top to bottom hides a section that uses another one's variables (found 2026-12-24). All 10 take about 90 s one after another, 45 s of it `demoPanels`: run that one on its own, beside the others. Its case 20017 is timed by the clock and may fail in a MATLAB that has just started or on a busy computer (W015): repeat it before looking for a fault. Before a release, run the release check with nothing beside it.
 - Hidden demo runs play in real time. `setappdata(groot,'demoPanelsSessionSpeed',1000)` first draws every step with almost no pause.
 
 ## Layout (only what differs from the profile's standard)
@@ -40,22 +40,23 @@ Grid-free path planning with the A* algorithm, first started by Seth Tau in 2018
 - A point is one row of 5 numbers: x, y, point ID, obstacle ID (-1 for the start and finish), and 1 for an obstacle's first or last corner, else 0.
 - Point IDs must be row numbers: corners 1 to P, the start P+1, the finish P+2. `fcn_AStar_makePointsTable` makes them; the planner checks them.
 - No dotted or dashed lines in demos and plots (Sean, L002): tell lines apart by width and color, the main one thick, the others thin and pale.
-- No libraries: `dependencies.json` is `[]`. New code uses MATLAB only, until VGraph is used (W007).
+- One library, VGraph (`dependencies.json`), called in one place: `fcn_AStar_findVisiblePoints`. Other new code uses MATLAB only.
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
-- BoundedAStar: its plain A* functions will move here once Sean approves the move plan (D002, W006). Read only from here.
-- VGraph: will replace `fcn_AStar_findVisiblePoints` when it is ready (W007). Read only from here.
+- BoundedAStar: `fcn_AStar_planPath` and `fcn_AStar_generateCostGraph` replace four of its functions; it does not call them yet (W006). Read only from here.
+- VGraph: `fcn_AStar_findVisiblePoints` calls its `fcn_VGraph_clearAndBlockedPoints`, in concave mode. Read only from here.
 - Templates (Errata_MATLAB_Templates): the layout, the demo menu, panels and icons, and the bootstrap come from it. Fix those there, not here. Read only from here.
 
 ## Glossary
 - polytope: one polygon obstacle, a structure with fields `vertices`, `xv`, `yv`, `distances`, `mean`, `area`, `max_radius`.
-- visible: reachable in a straight line that does not pass through the inside of an obstacle. Touching a corner or a side is allowed.
+- visible: reachable in a straight line that does not pass through the inside of an obstacle. It may run along a side and end at a corner, but not go on past a corner it touches.
 - open / closed points: found and waiting to be explored / already explored.
 - cost: the length of the shortest route; `Inf`, with an empty `route`, when there is none.
 
 ## Gotchas
 - `fcn_Astar_...` (lower-case s) is only the planner's old name; everything else is `fcn_AStar_...`.
 - Two obstacles that only touch leave a zero-width gap a route can use: let walls overlap.
-- VGraph's visibility function blocks a line that touches a corner; this repo's does not. Route lengths are the same, but the points along a route may differ.
-- Files changed by running: the main demo writes only `Data/answersSoFar_AStar_demo.mat` (git-ignored).
+- VGraph lets a line dip into an obstacle by up to 0.01% of its size, so a route can be a little shorter than the exact one (test case 20008 of `fcn_AStar_findVisiblePoints`).
+- `script_demo_AStar` downloads libraries if `Utilities/` lacks them. In hidden runs, put the folders on the path instead of running it.
+- Files changed by running: the main demo writes `Data/answersSoFar_AStar_demo.mat` and `Utilities/` (both git-ignored), and the installer may update itself in `Installer/`.

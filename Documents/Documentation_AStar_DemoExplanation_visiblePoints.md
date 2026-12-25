@@ -21,12 +21,12 @@ demoStartPanel = 3; script_demo_AStar_visiblePoints
 | 2 of 6 | The setup: a line from the start to each of the 24 corners | Most of them pass through something |
 | 3 of 6 | The same lines, clear (green) or blocked (red) | Only 4 are clear |
 | 4 of 6 | The view from three corners, one per step | Along an obstacle's own sides is clear; across its inside is not |
-| 5 of 6 | Every clear line between any two points | 105 of 325 pairs |
-| 6 of 6 | The summary | Touching a corner counts as clear |
+| 5 of 6 | Every clear line between any two points | 101 of 325 pairs |
+| 6 of 6 | The summary | A line ends at the first corner it touches; a route can go on from there |
 
 ## The idea
 
-A line is cut wherever it meets a side of an obstacle. Between two cuts, the line is either all inside or all outside, so testing the middle of each piece is enough. If any middle is inside, the line is blocked.
+The VGraph library answers the question (`fcn_VGraph_clearAndBlockedPoints`). A line that crosses a side of an obstacle is blocked. A line that crosses none can still run inside an obstacle, from corner to corner; then its middle is inside, so testing the middle finds it.
 
 ```matlab
 polytopes = fcn_AStar_definePolytopes({[2 -1; 4 -1; 4 1; 2 1], [6 -1; 8 -1; 8 1; 6 1]});

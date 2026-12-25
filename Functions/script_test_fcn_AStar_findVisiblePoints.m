@@ -11,6 +11,8 @@
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Each section now makes its own inputs: MATLAB's test runner, which the
 %   % release check uses, runs every section on its own
+% - The VGraph library answers now: case 20001 follows its rule at corners,
+%   % and cases 20008 (its allowance) and 20009 (no library) are new
 
 % TO-DO:
 %
@@ -96,17 +98,18 @@ assert(~isempty(findobj(figHandle,'Type','axes')));
 close all;
 fprintf(1,'Figure: 2XXXXXX: TEST cases\n');
 
-%% TEST case: Along a side, and touching a corner, are clear
+%% TEST case: A line may end at a corner, but not go on past it
 figNum = 20001;
-titleString = sprintf('TEST case: Along a side, and touching a corner, are clear');
+titleString = sprintf('TEST case: A line may end at a corner, but not go on past it');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 figure(figNum); close(figNum);
 
 square = fcn_AStar_definePolytopes({[0 0; 2 0; 2 2; 0 2]});
-% Corner to next corner; the whole side and beyond; the diagonal; past one
-% corner at 45 degrees; just inside that corner
-fromTo = [0 0  2 0;  -1 0  3 0;  0 0  2 2;  1 3  3 1;  1 2.9  2.9 1];
-expected = logical([1 1 0 1 0]);
+% Corner to next corner; part of a side; from outside to a corner; the whole
+% side and beyond; the diagonal; past one corner at 45 degrees; just inside
+% that corner
+fromTo = [0 0  2 0;  0.5 0  1.5 0;  -1 -1  0 0;  -1 0  3 0;  0 0  2 2;  1 3  3 1;  1 2.9  2.9 1];
+expected = logical([1 1 1 0 0 0 0]);
 for ith_line = 1:size(fromTo,1)
     isVisible = fcn_AStar_findVisiblePoints(fromTo(ith_line,1:2), fromTo(ith_line,3:4), square, FigNum=[]);
     assert(isequal(isVisible,expected(ith_line)), 'line %.0f', ith_line);
@@ -221,6 +224,51 @@ for ith_case = 1:size(badCases,1)
     end
     assert(flag_errored, 'case %.0f did not error', ith_case);
 end
+
+% Make sure plot did NOT open up
+figHandles = get(groot, 'Children');
+assert(~any(figHandles==figNum));
+
+%% TEST case: A line may dip into an obstacle by 0.01% of its size, no more
+% VGraph counts that much as rounding. If this test fails, VGraph has changed
+% its allowance: correct the number in the function's header too
+figNum = 20008;
+titleString = sprintf('TEST case: A line may dip into an obstacle by 0.01%% of its size, no more');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+figure(figNum); close(figNum);
+
+% A square of side 1 with a low peak on its top side. From one top corner to
+% the other, the line runs just under the peak
+for isDeeper = [false true]
+    peakHeight = 0.9e-4 + 0.2e-4*isDeeper;
+    squareWithPeak = fcn_AStar_definePolytopes({[0 0; 1 0; 1 1; 0.5 1+peakHeight; 0 1]});
+    assert(~isDeeper==fcn_AStar_findVisiblePoints([1 1], [0 1], squareWithPeak, FigNum=[]));
+end
+
+% Make sure plot did NOT open up
+figHandles = get(groot, 'Children');
+assert(~any(figHandles==figNum));
+
+%% TEST case: Without the VGraph library, the error says what to do
+figNum = 20009;
+titleString = sprintf('TEST case: Without the VGraph library, the error says what to do');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+figure(figNum); close(figNum);
+
+% For automatic testing only: take VGraph off the path, and put it back
+% whatever happens
+square = fcn_AStar_definePolytopes({[0 0; 2 0; 2 2; 0 2]});
+pathBefore = path;
+rmpath(fileparts(which('fcn_VGraph_clearAndBlockedPoints')));
+errorID = '';
+try
+    fcn_AStar_findVisiblePoints([-1 -1], [3 3], square, FigNum=-1);
+catch ME
+    errorID = ME.identifier;
+end
+path(pathBefore);
+assert(strcmp(errorID,'AStar:findVisiblePoints:noVGraph'));
+assert(~fcn_AStar_findVisiblePoints([-1 -1], [3 3], square, FigNum=-1)); % it works again
 
 % Make sure plot did NOT open up
 figHandles = get(groot, 'Children');

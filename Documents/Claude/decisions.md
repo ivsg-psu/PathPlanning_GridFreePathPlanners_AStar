@@ -66,3 +66,12 @@ Affects: W006, W007.
 ## D009 · 2026-12-24 14:53 ET · Sean Brennan
 "Prepare release": the second release, AStar_2026_12_24b, with the planner for ready-made graphs, demo 7, the check on obstacles whose sides cross, and solid lines in the demos.  ← Q020
 Affects: W006, README.md ("Release notes"), script_demo_AStar.m.
+
+## D010 · 2026-12-24, about 18:23 ET · Sean Brennan
+- "Switch now (Recommended)": AStar uses the VGraph library for visibility now. Known when chosen: a user's first run then downloads VGraph and the libraries it lists, and VGraph lets a line dip into an obstacle by up to 0.01% of its size.  ← Q021 A
+- "Yes, build it (Recommended)": a demo that plans with time.  ← Q022 A
+Affects: W007, W016.
+
+## D011 · 2026-12-24 20:35 ET · Sean Brennan
+"Yes, download": Claude may download VGraph and its libraries from the lab's GitHub (ivsg-psu) into a temporary copy of AStar, to check the first run. For that check only; other downloads still need an OK.  ← Q023 A
+Affects: W007.
