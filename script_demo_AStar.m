@@ -37,13 +37,8 @@
 %   % README.md, "Release notes", release AStar_2026_12_24b
 %
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% (new release, in progress)
-% - Added script_demo_AStar_planInTime, demo 8 in the menu: planning with
-%   % time as a coordinate
-% - In fcn_AStar_findVisiblePoints:
-%   % * The VGraph library does the calculation. Same inputs and outputs; a
-%   %   line that goes on past a corner it touches is not visible any more
-% - The first run now installs VGraph (dependencies.json)
+% - Demo 8, planning with time, and visibility from the VGraph library; see
+%   % README.md, "Release notes", release AStar_2026_12_24c
 
 % TO-DO:
 %

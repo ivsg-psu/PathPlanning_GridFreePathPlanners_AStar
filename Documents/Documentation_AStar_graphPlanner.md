@@ -6,7 +6,7 @@
 
 ## Review now
 
-- T003 (below): play demo 8, planning with time.
+- Nothing waiting: T003 passed (2026-12-24; see the Change log).
 
 ## 1. What it is for
 
@@ -85,19 +85,10 @@ Not checked: large graphs. The two graphs are full N x N matrices, so memory gro
 ## 6. Plan
 
 1. BoundedAStar moves to the release AStar_2026_12_24b, which holds the two functions, and makes its old names call them (step 3 of its plan, on Sean's go; request REQ_AStar_W006).
-2. Sean plays demo 8 (T003).
 
 ## Tests for the user
 
-**T003.** Play demo 8, "Planning with time: wait for a gate, or go around" (about 30 s), and judge: is the pace right, is the chart in panel 3 (time to the right, one row per place) easy to read, and does the story make sense? Demo 8 is on the branch `claude/2026-12-24-after-second-release`, so that branch must be the one shown in GitHub Desktop. The first run on it installs VGraph and its libraries into `Utilities/`.
-```matlab
-close all; clear functions; clc
-cd('C:\Users\snb10\Desktop\GitHubRepos\IVSG\PathPlanning\GridFreePathPlanners\AStar')
-script_demo_AStar
-```
-Then choose 8 in the menu.
-- (A) All clear.
-- (B) Something to change: say which panel, and what.
+(none open: T002 and T003 passed 2026-12-24; see the Change log)
 
 ## Open questions
 
@@ -112,6 +103,7 @@ Then choose 8 in the menu.
 - 2026-12-24 14:22, Claude (W006; Sean, Q017 A, "Yes, those two"): built, with tests and demo 7. Sections 4 to 6 rewritten from a plan to what is there.
 - 2026-12-24 14:35, Sean Brennan, T002 (play demo 7, "One graph, several finishes"; judge the pace, the colors, the graph panel and the story), passed with one change: "Avoid dotted lines in demos. Otherwise, the demo was very clear and well done". Claude made the dotted and dashed lines solid in demos 1, 2, 5 and 7 and in the plot of `fcn_AStar_findVisiblePoints`.
 - 2026-12-24 19:15, Claude (W016; Sean, Q022 A, "Yes, build it"): demo 8 shows planning with time. The functions were released in AStar_2026_12_24b.
+- 2026-12-24 20:55, Sean Brennan, T003 (play demo 8, "Planning with time"; judge the pace, the chart in panel 3 and the story), passed: "All clear".
 
 ## Sources
 

@@ -251,6 +251,30 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 Releases are listed newest first.
 
+### AStar_2026_12_24c: Planning with time, and the VGraph library
+
+A new demo shows planning around something that moves. What can be seen from where now comes from the lab's VGraph library, which the main script installs.
+
+**What's new**
+
+* **An eighth demo.** "Planning with time" has a gate that opens at a set time. `fcn_AStar_planPath` either waits for it or goes around the wall, whichever arrives first.
+
+**Changed**
+
+* **`fcn_AStar_findVisiblePoints` uses VGraph.** Its name, inputs and outputs are the same, and planning is faster.
+* **A line stops at a corner it touches.** A point behind that corner, on the same line, does not count as visible any more. Shortest routes keep their length, but may list such a corner as one more point.
+
+**How to update**
+
+* Run `script_demo_AStar` once, with the internet on. It downloads VGraph and the libraries VGraph needs into the Utilities folder, in about half a minute.
+
+**What may break**
+
+* **The planner needs the VGraph library.** Without it on the MATLAB path, the planner stops with an error that says so. If another repo uses AStar, its installer adds VGraph by itself, from AStar's dependencies.json.
+* **A route may cut a corner very slightly.** VGraph lets a line dip into an obstacle by up to 0.01% of the obstacle's size, so a route can be a little shorter than the exact one.
+
+This release follows IVSG template release v1.8.
+
 ### AStar_2026_12_24b: Several finishes, and any costs
 
 Plan on a graph made beforehand: to the best of several finishes, with any cost for each leg. There is still nothing to install.
