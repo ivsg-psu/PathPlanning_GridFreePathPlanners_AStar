@@ -184,7 +184,7 @@ The demo menu, the player that steps through a demo's panels, and the icons on t
 
 ## Demos
 
-The menu of script_demo_AStar has seven demos. Each link explains one, panel by panel.
+The menu of script_demo_AStar has eight demos. Each link explains one, panel by panel.
 
 1. [Find the shortest route around obstacles](Documents/Documentation_AStar_DemoExplanation_shortestRoute.md)
 2. [See which corners can be reached in a straight line](Documents/Documentation_AStar_DemoExplanation_visiblePoints.md)
@@ -193,6 +193,7 @@ The menu of script_demo_AStar has seven demos. Each link explains one, panel by 
 5. [Two equal routes: which one is chosen](Documents/Documentation_AStar_DemoExplanation_equalRoutes.md)
 6. [Why the heuristic helps: fewer points to explore](Documents/Documentation_AStar_DemoExplanation_heuristicHelps.md)
 7. [One graph, several finishes: plan again as costs change](Documents/Documentation_AStar_DemoExplanation_readyGraph.md)
+8. [Planning with time: wait for a gate, or go around](Documents/Documentation_AStar_DemoExplanation_planInTime.md)
 
 <a href="#pathplanning_gridfreepathplanners_astar">Back to top</a>
 

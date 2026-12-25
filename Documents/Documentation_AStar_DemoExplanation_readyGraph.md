@@ -47,4 +47,4 @@ Costs may be raised freely. The heuristic must never be more than the real cost,
 
 ## Where it is tested
 
-`Functions/script_test_fcn_AStar_planPath.m`: "The best of several finishes", "A direct leg that costs more than the way around is not taken", and the random graphs. The same script also plans with time as a coordinate, which this demo does not show.
+`Functions/script_test_fcn_AStar_planPath.m`: "The best of several finishes", "A direct leg that costs more than the way around is not taken", and the random graphs. Demo 8 shows the same planner with time as a coordinate.
