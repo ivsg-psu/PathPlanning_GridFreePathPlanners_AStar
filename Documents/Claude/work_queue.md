@@ -1,5 +1,5 @@
 # Work queue: AStar   (updated 2026-12-24)
-Next IDs: Q024 · S001 · W017 · D012 · T004 · B003 · L003 · R001
+Next IDs: Q024 · S001 · W017 · D012 · T004 · B003 · L004 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,25 +15,10 @@ Next IDs: Q024 · S001 · W017 · D012 · T004 · B003 · L003 · R001
 - **VGraph**: another path-planning repo, the lab's home for "which points can see each other".
 
 ## Priorities
-*As of: 2026-12-24 22:40*
+*As of: 2026-12-24 22:44*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 BoundedAStar uses AStar's functions instead of its own copies
-*AStar's part is done: Sean published the release AStar_2026_12_24b on 2026-12-24, with two functions that replace BoundedAStar's four. BoundedAStar reported on 2026-12-24 that its old names call them now (its W022, commit 1245e9f). Checked here: 1,000 random graphs through the old names, all with the best cost, so its search no longer stops too early. It is on a branch there, not on its main yet.*
-- **Status:** Waiting
-- **Goal:** G1
-- **What:** See the change merged into BoundedAStar's main.
-- **Why:** One home for A* code, so other repos do not keep their own copies.
-- **How:** Sean merges the branch `claude/2026-12-24-astar-release` in BoundedAStar, when its session asks for it.
-- **Then:** Claude closes this card. Nothing else is needed from AStar.
-- **Next by:** Sean
-- **Next:** Merge that branch in BoundedAStar.
-- **Sean's part:** Light: one merge, there
-- **Duration:** Sean 2 min
-- **Can start:** when BoundedAStar's session asks for the merge
-- **Waits on:** the merge in BoundedAStar
-- **As of:** 2026-12-24 22:40
-- **ID:** W006
+(no open cards)
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
@@ -53,12 +38,14 @@ Next IDs: Q024 · S001 · W017 · D012 · T004 · B003 · L003 · R001
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
 - L001 (Sean, 2026-12-24 13:46) "Do not send merge requests unless one of the following conditions applies. Either it's been a day since a merge has occurred, or there's about to be a release, or there's a significant number of commits that are pending, where significant is at least 6, but generally more than 10." → proposed layer: skill (git-workflow §1, "Merge or just commit?"). In force in this repo now.
 - L002 (Sean, 2026-12-24 14:35) "Avoid dotted lines in demos." → proposed layer: skill (matlab-ivsg-style) and the demo rules in the Templates repo. In force in this repo now (CLAUDE.md, Conventions); dashed lines are taken to be meant too.
+- L003 (Sean, 2026-12-24 22:44) "a close-out in this repo is being held up by merges in another, for a code that has been confirmed here. BoundedAStar might not merge for a while, and so this "wait for another agent" process is not appropriate in this case." → proposed layer: skill (change-requests, "Reading receipts"): once the receiver reports Done and the change is confirmed here, close the card; its merge is not waited for. Sean said it of W006; whether it holds for every repo is for the kit's weekly review.
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
 - **W001**: BoundedAStar and VGraph answered REQ_AStar_W001 on 2026-12-23. Newer versions of the four missing helpers exist there, with the same argument order. BoundedAStar also reported that its own planner returned a route through obstacles in a test on 2026-12-22, cause unknown; AStar's test case 20005 checks for exactly that, and passes.
 
 ## Finished (newest first)
+- 2026-12-24 W006 BoundedAStar's old planner names call AStar's two functions (its W022, commit 1245e9f, on a branch there when this was closed). Checked here through the old names: 1,000 random graphs, all with the best cost. Closed on Sean's word, without waiting for the merge there (L003).
 - 2026-12-24 W015 AStar follows IVSG template release v1.10. The demo player's timed test no longer fails just because the computer is busy: 0 of 20 repeats with three other MATLABs running (it was 3 of 20). All 228 test sections pass, and all eight demos play. Not released yet.
 - 2026-12-24 W007 Third release published by Sean: AStar_2026_12_24c, a full release on main (pull request 4, ada1e23), identical to the tested branch. AStar finds what can be seen with the VGraph library.
 - 2026-12-24 W014 BoundedAStar repaired three faults in its A* functions (d2a6c0e on its main). Checked here by running the request's examples again: all three are right. The fourth, the early stop, goes with W006.

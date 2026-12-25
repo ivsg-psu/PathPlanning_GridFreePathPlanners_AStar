@@ -2,7 +2,7 @@
 
 *How `fcn_AStar_planPath` and `fcn_AStar_generateCostGraph` work, which four functions of BoundedAStar they replace, and why. To read beside sections 4.2 and 5 of BoundedAStar's move plan (`Documents/Documentation_BoundedAStar_functionMoves.md` in that repo). Layout from `Documentation_AStar_template.md`.*
 
-**Status:** BUILT, 2026-12-24, Sean Brennan (drafted with Claude). BoundedAStar's old names call them, on a branch there that waits for its merge (section 6).
+**Status:** BUILT, 2026-12-24, Sean Brennan (drafted with Claude). BoundedAStar's old names call them (section 6).
 
 ## Review now
 
@@ -84,7 +84,7 @@ Not checked: large graphs. The two graphs are full N x N matrices, so memory gro
 
 ## 6. Plan
 
-1. BoundedAStar's old names `Astar`, `Astar3d` and `generateCostGraph` call the two functions (its commit 1245e9f, on Sean's go there; request REQ_AStar_W006). `createPhantomGoal` stays there, marked as not needed. Checked here on 2026-12-24 against MATLAB's own `distances`, through the old names: 1,000 random graphs with uneven costs, half of them with three finishes, no wrong cost and no bad route. What is left is the merge into BoundedAStar's main.
+Nothing is left to do here. BoundedAStar's old names `Astar`, `Astar3d` and `generateCostGraph` call the two functions (its commit 1245e9f of 2026-12-24, on a branch there at the time; request REQ_AStar_W006). `createPhantomGoal` stays there, marked as not needed. Checked here on 2026-12-24 against MATLAB's own `distances`, through the old names: 1,000 random graphs with uneven costs, half of them with three finishes, no wrong cost and no bad route.
 
 ## Tests for the user
 
