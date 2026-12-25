@@ -4,7 +4,7 @@ Branch: claude/2026-12-24-after-second-release (3 commits after the release ASta
 Files touched (uncommitted): none once this commit is made
 Running now: nothing
 Next step: on Sean's yes to Q023, check the first run in a fresh copy (it downloads VGraph and its libraries), then the release check. When Sean has judged demo 8 (T003), prepare the next release.
-Requests: REQ_AStar_W006 and REQ_AStar_W014 (BoundedAStar) have no receipt yet; REQ_AStar_W015 is taken by Templates (its W054), take its change together with template v1.9; REQ_AStar_W013 (VGraph) is done and closed
+Requests: REQ_AStar_W006 (BoundedAStar) has no receipt yet; REQ_AStar_W014 (BoundedAStar) is taken (its W020) and repaired on its branch, Done follows its merge; REQ_AStar_W015 is taken by Templates (its W054), take its change together with template v1.9; REQ_AStar_W013 (VGraph) is done and closed
 Merge requests (L001, Sean): send none unless a day has passed since the last merge (2026-12-24, 3:11 PM), a release is about to happen, or at least 6 commits, better more than 10, are pending.
 Open questions: Q023
 Waiting on the user: Q023; T003; the go in BoundedAStar for step 3 of its move plan (W006); the review of delete_ready.txt (one temporary folder)

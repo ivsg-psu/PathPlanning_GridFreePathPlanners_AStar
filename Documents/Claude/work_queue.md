@@ -15,7 +15,7 @@ Next IDs: Q024 · S001 · W017 · D011 · T004 · B003 · L003 · R001
 - **VGraph**: another path-planning repo, the lab's home for "which points can see each other".
 
 ## Priorities
-*As of: 2026-12-24 19:15*
+*As of: 2026-12-24 19:17*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 BoundedAStar uses AStar's functions instead of its own copies
@@ -69,20 +69,20 @@ Next IDs: Q024 · S001 · W017 · D011 · T004 · B003 · L003 · R001
 - **ID:** W016
 
 ### #4 BoundedAStar knows the faults found in the A* functions that will move here
-*Running them on 2026-12-24 showed four faults, among them a search that never ends when there is no route. BoundedAStar was told in the request REQ_AStar_W014, also that its move plan is out of date about AStar.*
+*Running them on 2026-12-24 showed four faults, among them a search that never ends when there is no route. BoundedAStar confirmed three and repaired them on its own branch, on Sean's word, and brought its move plan up to date about AStar. The fourth, the early stop, waits for the move to AStar's functions.*
 - **Status:** Waiting
 - **Goal:** G1
-- **What:** Hear whether BoundedAStar repairs them now or leaves them for the move.
-- **Why:** Its scripts can hang until then, and Sean is to review a plan that says AStar has no tests.
+- **What:** Hear that BoundedAStar's repairs are merged.
+- **Why:** Its scripts can hang on a map without a route until then.
 - **How:** BoundedAStar's session answers with a receipt in the shared requests folder.
-- **Then:** Claude updates the design in `Documents/Documentation_AStar_graphPlanner.md` and closes this card.
-- **Next by:** BoundedAStar
-- **Next:** Answer the request.
-- **Sean's part:** Unattended: nothing here
-- **Duration:** Claude 5 min
-- **Can start:** when BoundedAStar's receipt arrives
-- **Waits on:** BoundedAStar's receipt
-- **As of:** 2026-12-24 14:02
+- **Then:** Claude closes this card.
+- **Next by:** Sean
+- **Next:** Merge BoundedAStar's branch `claude/2026-12-23-b014-3d-demo`, when its session asks for it.
+- **Sean's part:** Light: one merge, there
+- **Duration:** Claude 1 min
+- **Can start:** when BoundedAStar reports Done
+- **Waits on:** the merge in BoundedAStar
+- **As of:** 2026-12-24 19:17
 - **ID:** W014
 
 ### #5 The demo player's test does not fail just because the computer is busy
