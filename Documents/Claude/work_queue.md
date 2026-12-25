@@ -15,24 +15,24 @@ Next IDs: Q024 · S001 · W017 · D012 · T004 · B003 · L003 · R001
 - **VGraph**: another path-planning repo, the lab's home for "which points can see each other".
 
 ## Priorities
-*As of: 2026-12-24 22:23*
+*As of: 2026-12-24 22:40*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 BoundedAStar uses AStar's functions instead of its own copies
-*AStar's part is done: Sean published the release AStar_2026_12_24b on 2026-12-24, with two functions that replace BoundedAStar's four. BoundedAStar still uses its own. It has taken the request REQ_AStar_W006 (its W022), and starts on Sean's go. One known fault waits for this step: its search can stop too early and miss the cheapest route.*
-- **Status:** Blocked
+*AStar's part is done: Sean published the release AStar_2026_12_24b on 2026-12-24, with two functions that replace BoundedAStar's four. BoundedAStar reported on 2026-12-24 that its old names call them now (its W022, commit 1245e9f). Checked here: 1,000 random graphs through the old names, all with the best cost, so its search no longer stops too early. It is on a branch there, not on its main yet.*
+- **Status:** Waiting
 - **Goal:** G1
-- **What:** BoundedAStar makes its old function names call AStar's new functions.
+- **What:** See the change merged into BoundedAStar's main.
 - **Why:** One home for A* code, so other repos do not keep their own copies.
-- **How:** In BoundedAStar's own session, as step 3 of its move plan. The request holds the table of old and new calls.
-- **Then:** Claude notes it in `Documents/Documentation_AStar_graphPlanner.md` and closes this card.
+- **How:** Sean merges the branch `claude/2026-12-24-astar-release` in BoundedAStar, when its session asks for it.
+- **Then:** Claude closes this card. Nothing else is needed from AStar.
 - **Next by:** Sean
-- **Next:** In BoundedAStar's session, say go for step 3 of its move plan.
-- **Sean's part:** Light: one go, there
-- **Duration:** Sean 5 min
-- **Can start:** now
-- **Waits on:** Sean's go in BoundedAStar, then BoundedAStar's Done
-- **As of:** 2026-12-24 21:12
+- **Next:** Merge that branch in BoundedAStar.
+- **Sean's part:** Light: one merge, there
+- **Duration:** Sean 2 min
+- **Can start:** when BoundedAStar's session asks for the merge
+- **Waits on:** the merge in BoundedAStar
+- **As of:** 2026-12-24 22:40
 - **ID:** W006
 
 ## Waiting on the user

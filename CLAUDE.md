@@ -44,7 +44,7 @@ Grid-free path planning with the A* algorithm, first started by Seth Tau in 2018
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
-- BoundedAStar: `fcn_AStar_planPath` and `fcn_AStar_generateCostGraph` replace four of its functions; it does not call them yet (W006). Read only from here.
+- BoundedAStar: `fcn_AStar_planPath` and `fcn_AStar_generateCostGraph` do the work of four of its functions, whose old names call them (W006). So a change to their inputs or outputs also needs a request to BoundedAStar. Read only from here.
 - VGraph: `fcn_AStar_findVisiblePoints` calls its `fcn_VGraph_clearAndBlockedPoints`, in concave mode. Read only from here.
 - Templates (Errata_MATLAB_Templates): the layout, the demo menu, panels and icons, and the bootstrap come from it. Fix those there, not here. Read only from here.
 

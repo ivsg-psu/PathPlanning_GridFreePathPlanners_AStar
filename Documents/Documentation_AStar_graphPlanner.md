@@ -2,7 +2,7 @@
 
 *How `fcn_AStar_planPath` and `fcn_AStar_generateCostGraph` work, which four functions of BoundedAStar they replace, and why. To read beside sections 4.2 and 5 of BoundedAStar's move plan (`Documents/Documentation_BoundedAStar_functionMoves.md` in that repo). Layout from `Documentation_AStar_template.md`.*
 
-**Status:** BUILT, 2026-12-24, Sean Brennan (drafted with Claude). BoundedAStar still has and uses its own four functions.
+**Status:** BUILT, 2026-12-24, Sean Brennan (drafted with Claude). BoundedAStar's old names call them, on a branch there that waits for its merge (section 6).
 
 ## Review now
 
@@ -43,7 +43,7 @@ They were run from BoundedAStar's folder, in fast mode, on 2026-12-24.
 - With the phantom goal, fault 4 goes away: 0 of 800 wrong.
 - The environment flags in all four are MapGen's (`MATLABFLAG_MAPGEN_…`), copied from another repo.
 
-BoundedAStar has been told (request REQ_AStar_W014). It has repaired faults 1, 2 and 5 of this table (d2a6c0e on its main); running the examples again here on 2026-12-24 confirms it. Faults 3 and 4, the early stop, are left for its move to AStar's functions.
+BoundedAStar has been told (request REQ_AStar_W014). It has repaired faults 1, 2 and 5 of this table (d2a6c0e on its main); running the examples again here on 2026-12-24 confirms it. Faults 3 and 4, the early stop, went away with its move to AStar's functions (section 6).
 
 ## 4. The design: one graph planner (Sean, Q016 A)
 
@@ -84,7 +84,7 @@ Not checked: large graphs. The two graphs are full N x N matrices, so memory gro
 
 ## 6. Plan
 
-1. BoundedAStar moves to the release AStar_2026_12_24b, which holds the two functions, and makes its old names call them (step 3 of its plan, on Sean's go; request REQ_AStar_W006).
+1. BoundedAStar's old names `Astar`, `Astar3d` and `generateCostGraph` call the two functions (its commit 1245e9f, on Sean's go there; request REQ_AStar_W006). `createPhantomGoal` stays there, marked as not needed. Checked here on 2026-12-24 against MATLAB's own `distances`, through the old names: 1,000 random graphs with uneven costs, half of them with three finishes, no wrong cost and no bad route. What is left is the merge into BoundedAStar's main.
 
 ## Tests for the user
 
@@ -104,8 +104,9 @@ Not checked: large graphs. The two graphs are full N x N matrices, so memory gro
 - 2026-12-24 14:35, Sean Brennan, T002 (play demo 7, "One graph, several finishes"; judge the pace, the colors, the graph panel and the story), passed with one change: "Avoid dotted lines in demos. Otherwise, the demo was very clear and well done". Claude made the dotted and dashed lines solid in demos 1, 2, 5 and 7 and in the plot of `fcn_AStar_findVisiblePoints`.
 - 2026-12-24 19:15, Claude (W016; Sean, Q022 A, "Yes, build it"): demo 8 shows planning with time. The functions were released in AStar_2026_12_24b.
 - 2026-12-24 20:55, Sean Brennan, T003 (play demo 8, "Planning with time"; judge the pace, the chart in panel 3 and the story), passed: "All clear".
+- 2026-12-24 22:40, Claude (W006): BoundedAStar reports that its old names call the two functions; checked here (section 6).
 
 ## Sources
 
 - The four functions in BoundedAStar's `Functions/ToAstar/`, as on 2026-12-24.
-- The runs, on Sean's PC in Claude's work folder: `scratch\claudeRun_w012.m`, `scratch\claudeRun_w012Prototype.m` and `scratch\claudeRun_oldVersusNew.m`.
+- The runs, on Sean's PC in Claude's work folder: `scratch\claudeRun_w012.m`, `scratch\claudeRun_w012Prototype.m`, `scratch\claudeRun_oldVersusNew.m` and `scratch\claudeRun_w006Done.m`.
